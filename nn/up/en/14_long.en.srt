@@ -1,0 +1,483 @@
+1
+00:00:00,870 --> 00:00:05,411
+In a twenty layer network, the last layer receives a clear learning signal.
+
+2
+00:00:05,431 --> 00:00:08,816
+By the time that signal travels back to the first layer,
+
+3
+00:00:08,836 --> 00:00:13,195
+it is almost a trillion times weaker. The first layer is basically deaf.
+
+4
+00:00:13,665 --> 00:00:17,090
+Today: why gradients vanish or explode in deep networks,
+
+5
+00:00:17,110 --> 00:00:21,519
+and the three fixes that made networks with hundreds of layers possible.
+
+6
+00:00:25,589 --> 00:00:30,232
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:31,652 --> 00:00:32,325
+Last time,
+
+8
+00:00:32,345 --> 00:00:38,004
+we saw that the starting weights decide whether the forward signal survives a deep
+
+9
+00:00:38,024 --> 00:00:40,636
+network. Xavier for tanh, He for ReLU.
+
+10
+00:00:41,106 --> 00:00:45,475
+The homework: a ReLU layer with 256 inputs.
+
+11
+00:00:45,495 --> 00:00:53,538
+He initialization gives the square root of two over 256, which is about 0.0884.
+
+12
+00:00:54,008 --> 00:00:58,339
+Today we follow the other direction: the gradient, travelling backwards.
+
+13
+00:00:58,359 --> 00:01:01,904
+Because a network that can see but cannot learn is useless.
+
+14
+00:01:01,924 --> 00:01:06,074
+And the deeper the network, the longer this backward journey becomes.
+
+15
+00:01:07,494 --> 00:01:12,388
+Remember backpropagation. To find how the loss depends on a weight in layer one,
+
+16
+00:01:12,408 --> 00:01:17,303
+the chain rule multiplies one factor for every layer between that weight and the
+
+17
+00:01:17,323 --> 00:01:17,733
+output.
+
+18
+00:01:18,203 --> 00:01:22,966
+Each of those factors is roughly the slope of the activation, times a weight.
+
+19
+00:01:22,986 --> 00:01:27,190
+So the gradient that reaches layer one is a long product of numbers.
+
+20
+00:01:27,210 --> 00:01:29,675
+And long products do something dramatic.
+
+21
+00:01:30,145 --> 00:01:31,823
+Let's do it by hand.
+
+22
+00:01:31,843 --> 00:01:38,787
+Suppose each layer has a sigmoid slope of zero point two five and a weight of 0.8.
+
+23
+00:01:38,807 --> 00:01:43,797
+Each factor is zero point two five times 0.8, which is 0.2.
+
+24
+00:01:43,817 --> 00:01:48,807
+Through just five layers: 0.2 to the power five is 0.00032.
+
+25
+00:01:49,277 --> 00:01:53,102
+Five layers, and less than a thousandth of the gradient is left.
+
+26
+00:01:53,122 --> 00:01:57,248
+Every layer whispers the message more quietly to the layer before it,
+
+27
+00:01:57,268 --> 00:02:01,874
+like a game of telephone where each person speaks at one fifth of the volume.
+
+28
+00:02:03,294 --> 00:02:10,079
+Look at the slope of the sigmoid. Its highest value, at z equals zero, is 0.25.
+
+29
+00:02:10,099 --> 00:02:15,937
+At z equals two, it is already 0.105. At z equals five, only 0.0066.
+
+30
+00:02:15,957 --> 00:02:21,450
+The sigmoid always shrinks the gradient, at best to one quarter.
+
+31
+00:02:21,920 --> 00:02:23,637
+So even in the best case,
+
+32
+00:02:23,657 --> 00:02:29,264
+ten sigmoid layers multiply the gradient by zero point two five to the power ten,
+
+33
+00:02:29,284 --> 00:02:32,599
+about ten to the power minus six. Twenty layers:
+
+34
+00:02:32,619 --> 00:02:35,100
+about ten to the power minus twelve.
+
+35
+00:02:35,570 --> 00:02:41,056
+And it works in the other direction too. If every factor is bigger than one,
+
+36
+00:02:41,076 --> 00:02:46,344
+the product explodes instead. One point five to the power twenty is 3325.
+
+37
+00:02:46,364 --> 00:02:51,053
+Gradients that big throw the weights into chaos in a single step.
+
+38
+00:02:51,523 --> 00:02:56,289
+If you have ever trained a network and suddenly seen the loss print as N a N,
+
+39
+00:02:56,309 --> 00:02:59,831
+not a number, this is usually why. One gradient exploded,
+
+40
+00:02:59,851 --> 00:03:04,120
+the weights jumped to enormous values, and the arithmetic overflowed.
+
+41
+00:03:04,590 --> 00:03:07,576
+Vanishing and exploding are the same disease:
+
+42
+00:03:07,596 --> 00:03:12,987
+a product of many numbers that are not close to one. Below one, the signal fades.
+
+43
+00:03:13,007 --> 00:03:14,523
+Above one, it blows up.
+
+44
+00:03:15,943 --> 00:03:18,268
+That was by hand. Now let's measure it.
+
+45
+00:03:18,288 --> 00:03:23,139
+We build a digit network with twenty hidden layers of thirty two sigmoid neurons,
+
+46
+00:03:23,159 --> 00:03:26,506
+with Xavier weights, run one batch forward and backward,
+
+47
+00:03:26,526 --> 00:03:29,513
+and print the size of the gradient in every layer.
+
+48
+00:03:29,983 --> 00:03:34,850
+By gradient size I mean the length of the gradient of that layer's weight matrix:
+
+49
+00:03:34,870 --> 00:03:39,134
+square every partial derivative, add them up, and take the square root.
+
+50
+00:03:39,154 --> 00:03:42,694
+A big number means the layer is being told to change a lot.
+
+51
+00:03:42,714 --> 00:03:45,832
+A tiny number means it is being told almost nothing.
+
+52
+00:03:46,302 --> 00:03:50,892
+Layer twenty: about 1.8 times ten to the power minus 1. Layer one:
+
+53
+00:03:50,912 --> 00:03:53,686
+about 2 times ten to the power minus 13.
+
+54
+00:03:53,706 --> 00:03:59,274
+The first layer gets a gradient about ten to the power 11 times smaller than the
+
+55
+00:03:59,294 --> 00:04:02,906
+last one. Its weights will not move in our lifetime.
+
+56
+00:04:03,376 --> 00:04:09,077
+We train it for ten epochs anyway. Test accuracy: 7.8 percent. Worse than guessing.
+
+57
+00:04:09,097 --> 00:04:14,591
+The early layers never learned, so all the later layers were working with noise.
+
+58
+00:04:15,061 --> 00:04:17,840
+This is exactly why, for about twenty years,
+
+59
+00:04:17,860 --> 00:04:21,467
+deep networks were considered nearly impossible to train.
+
+60
+00:04:21,487 --> 00:04:23,757
+People stuck to two or three layers.
+
+61
+00:04:25,177 --> 00:04:27,916
+Fix number one: change the activation.
+
+62
+00:04:27,936 --> 00:04:33,871
+ReLU has a slope of exactly one for every positive input. Not zero point two five,
+
+63
+00:04:33,891 --> 00:04:38,591
+not smaller. One. So the activations stop shrinking the gradient.
+
+64
+00:04:39,061 --> 00:04:42,528
+Same twenty layers, now ReLU with He weights.
+
+65
+00:04:42,548 --> 00:04:47,100
+Layer twenty gets about 1.7 times ten to the power minus 2,
+
+66
+00:04:47,120 --> 00:04:51,750
+and layer one gets about 9.5 times ten to the power minus 2.
+
+67
+00:04:51,770 --> 00:04:54,772
+The gradient survives all the way back.
+
+68
+00:04:55,242 --> 00:05:00,023
+ReLU has one weakness of its own. For negative inputs its slope is zero,
+
+69
+00:05:00,043 --> 00:05:05,491
+so a neuron that always receives negative inputs never gets any gradient. It dies.
+
+70
+00:05:05,511 --> 00:05:10,293
+Variants like Leaky ReLU keep a tiny slope, such as zero point zero one,
+
+71
+00:05:10,313 --> 00:05:13,627
+on the negative side, so dead neurons can recover.
+
+72
+00:05:14,097 --> 00:05:19,852
+But after ten epochs, the accuracy is only 55.8 percent. Better, but still bad.
+
+73
+00:05:19,872 --> 00:05:25,481
+A very deep plain stack is fragile: small errors in each layer still pile up,
+
+74
+00:05:25,501 --> 00:05:27,016
+and training wobbles.
+
+75
+00:05:28,436 --> 00:05:32,576
+Fix number two is one of the most important ideas in deep learning.
+
+76
+00:05:32,596 --> 00:05:35,184
+Instead of each layer replacing its input,
+
+77
+00:05:35,204 --> 00:05:37,917
+let each layer add a small correction to it.
+
+78
+00:05:37,937 --> 00:05:41,456
+The output is the input plus whatever the layer computed.
+
+79
+00:05:41,926 --> 00:05:45,069
+Think of a tall building. Without skip connections,
+
+80
+00:05:45,089 --> 00:05:49,285
+a message from the roof must be passed down by hand, floor by floor,
+
+81
+00:05:49,305 --> 00:05:50,774
+and it fades on the way.
+
+82
+00:05:50,794 --> 00:05:54,928
+A skip connection is an elevator shaft running through every floor.
+
+83
+00:05:54,948 --> 00:05:57,533
+The message can always ride straight down.
+
+84
+00:05:58,003 --> 00:06:02,612
+In code, that is literally one line: a equals a plus the previous h.
+
+85
+00:06:02,632 --> 00:06:06,629
+This is called a skip connection, or a residual connection.
+
+86
+00:06:07,099 --> 00:06:11,196
+Now look at the derivative. The derivative of a plus f of a is one,
+
+87
+00:06:11,216 --> 00:06:14,146
+plus the derivative of f. That one is a highway.
+
+88
+00:06:14,166 --> 00:06:18,140
+The gradient can always flow straight back through it, untouched,
+
+89
+00:06:18,160 --> 00:06:20,352
+no matter how many layers there are.
+
+90
+00:06:20,822 --> 00:06:26,271
+Measured: layer twenty gets about 9.4 times ten to the power minus 1,
+
+91
+00:06:26,291 --> 00:06:31,344
+layer one gets about 1.2 times ten to the power 0. Almost equal.
+
+92
+00:06:31,364 --> 00:06:36,734
+And after ten epochs, the twenty layer network reaches 93.6 percent.
+
+93
+00:06:37,204 --> 00:06:39,813
+This idea, published as ResNet in 2015,
+
+94
+00:06:39,833 --> 00:06:44,061
+let researchers train networks with a hundred fifty two layers,
+
+95
+00:06:44,081 --> 00:06:49,252
+and won the ImageNet competition that year. Today almost every large network,
+
+96
+00:06:49,272 --> 00:06:54,106
+including the transformers behind chatbots, is full of skip connections.
+
+97
+00:06:55,526 --> 00:07:00,237
+And for explosions, there is a simple emergency brake called gradient clipping.
+
+98
+00:07:00,257 --> 00:07:04,369
+Before each update, if the gradient is longer than a limit, say five,
+
+99
+00:07:04,389 --> 00:07:07,722
+we shrink it back to length five, keeping its direction.
+
+100
+00:07:08,192 --> 00:07:12,318
+The step still points downhill, it just cannot be catastrophically big.
+
+101
+00:07:12,338 --> 00:07:16,289
+This is standard in recurrent networks and in large language models,
+
+102
+00:07:16,309 --> 00:07:21,136
+where one bad batch could otherwise ruin days of training. It costs almost nothing,
+
+103
+00:07:21,156 --> 00:07:25,691
+and it can save an entire experiment. Think of it as a seat belt for training.
+
+104
+00:07:26,161 --> 00:07:31,219
+So our toolbox against vanishing and exploding gradients now has five tools.
+
+105
+00:07:31,239 --> 00:07:36,832
+Good initialization from the last episode. ReLU instead of sigmoid in hidden layers.
+
+106
+00:07:36,852 --> 00:07:42,178
+Skip connections. Gradient clipping. And one more we will build in two episodes:
+
+107
+00:07:42,198 --> 00:07:43,514
+batch normalization.
+
+108
+00:07:44,934 --> 00:07:48,945
+Recap. One: backpropagation multiplies one factor per layer,
+
+109
+00:07:48,965 --> 00:07:52,707
+so gradients shrink or grow exponentially. With sigmoid,
+
+110
+00:07:52,727 --> 00:07:58,149
+the first of twenty layers got a gradient of about 2 times ten to the power minus
+
+111
+00:07:58,169 --> 00:07:58,351
+13.
+
+112
+00:07:58,821 --> 00:08:02,429
+Two: ReLU has slope one, so the gradient survives,
+
+113
+00:08:02,449 --> 00:08:07,072
+but the deep plain stack still only reached 55.8 percent. Three:
+
+114
+00:08:07,092 --> 00:08:10,337
+skip connections give the gradient a highway,
+
+115
+00:08:10,357 --> 00:08:13,820
+and the same twenty layers reached 93.6 percent.
+
+116
+00:08:14,290 --> 00:08:18,453
+Homework: if every layer multiplies the gradient by zero point nine,
+
+117
+00:08:18,473 --> 00:08:22,882
+which sounds harmless, how much of the gradient is left after 50 layers?
+
+118
+00:08:22,902 --> 00:08:24,851
+Put your answer in the comments.
+
+119
+00:08:26,271 --> 00:08:30,128
+Now our networks can go deep. Next episode, a new danger:
+
+120
+00:08:30,148 --> 00:08:35,433
+a network that memorizes the training images perfectly, and fails on new ones.
+
+121
+00:08:35,453 --> 00:08:40,126
+Dropout and regularization to the rescue. Subscribe and tap the bell.

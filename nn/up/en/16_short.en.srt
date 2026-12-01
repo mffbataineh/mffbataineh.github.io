@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:04,458
+Six layers deep, this network is stuck at 8.9 percent.
+
+2
+00:00:04,478 --> 00:00:07,715
+Watch what four lines of arithmetic do to it.
+
+3
+00:00:08,185 --> 00:00:13,479
+Batch norm. Take a neuron's values over the batch: two, four, six, eight.
+
+4
+00:00:13,499 --> 00:00:18,210
+Subtract the mean, five. Divide by the standard deviation, 2.236.
+
+5
+00:00:18,230 --> 00:00:21,486
+Now the mean is zero and the variance is one.
+
+6
+00:00:21,956 --> 00:00:28,929
+Do that in every layer, and the same network jumps to 82.5 percent after one epoch,
+
+7
+00:00:28,949 --> 00:00:30,530
+and 95.6 after ten.
+
+8
+00:00:31,000 --> 00:00:35,751
+Same network, same data. Only the normalization changed. Full episode,
+
+9
+00:00:35,771 --> 00:00:40,044
+every step by hand, on the channel. Subscribe and tap the bell.

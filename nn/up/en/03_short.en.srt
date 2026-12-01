@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:05,695
+How does a machine actually learn? Watch one single neuron fix its own mistakes,
+
+2
+00:00:05,715 --> 00:00:07,367
+with no human help at all.
+
+3
+00:00:07,837 --> 00:00:12,472
+The rule: if it is wrong, nudge each weight by the learning rate, times the error,
+
+4
+00:00:12,492 --> 00:00:13,380
+times the input.
+
+5
+00:00:13,850 --> 00:00:17,970
+Repeat it over and over. It even gets worse for a moment. Then,
+
+6
+00:00:17,990 --> 00:00:22,110
+after 20 small updates, all ten students are on the right side.
+
+7
+00:00:22,850 --> 00:00:27,459
+No human chose the final weights. The neuron found them from its mistakes.
+
+8
+00:00:27,479 --> 00:00:32,525
+That is learning. The full episode, with every update by hand, is on the channel.

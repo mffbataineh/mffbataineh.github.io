@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:04,556
+We show two networks one signal, then fourteen steps of silence.
+
+2
+00:00:04,576 --> 00:00:06,622
+Which network still remembers it?
+
+3
+00:00:07,092 --> 00:00:13,345
+A plain RNN: zero. An LSTM: 0.465, about half the signal.
+
+4
+00:00:13,815 --> 00:00:21,380
+The secret is one plus sign. New memory equals forget gate times old memory,
+
+5
+00:00:21,400 --> 00:00:27,068
+plus what's written. Here: 0.585 plus 0.419 equals 1.004.
+
+6
+00:00:27,538 --> 00:00:32,651
+Along that belt, the gradient survives too: 0.382 after twenty steps,
+
+7
+00:00:32,671 --> 00:00:36,073
+where a plain RNN keeps less than a millionth.
+
+8
+00:00:36,543 --> 00:00:40,887
+Every gate, computed by hand, is in the full episode on the channel.
+
+9
+00:00:40,907 --> 00:00:42,620
+Subscribe and tap the bell.

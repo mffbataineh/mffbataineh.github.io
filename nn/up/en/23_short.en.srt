@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:05,585
+This is the idea behind ChatGPT, computed by hand in thirty seconds.
+
+2
+00:00:05,605 --> 00:00:10,101
+Every word asks every other word: how relevant are you to me?
+
+3
+00:00:10,571 --> 00:00:16,403
+The word Arabic dots its query with every key: 3, 1, 4. Divide by root two,
+
+4
+00:00:16,423 --> 00:00:17,495
+apply softmax.
+
+5
+00:00:17,965 --> 00:00:22,929
+Weights: 0.306, 0.074, 0.62. They add up to one,
+
+6
+00:00:22,949 --> 00:00:28,535
+and the word becomes a mix of the words it attends to.
+
+7
+00:00:29,005 --> 00:00:32,904
+Every number, step by step, is in the full episode on the channel.
+
+8
+00:00:32,924 --> 00:00:36,526
+Subscribe and tap the bell so you don't miss the transformer.

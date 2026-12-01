@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:04,530
+This four point puzzle froze AI research for over a decade.
+
+2
+00:00:04,550 --> 00:00:07,768
+Try to split the colours with one straight line.
+
+3
+00:00:08,238 --> 00:00:12,463
+Impossible. The best any line can do is 3 of 4. That is XOR,
+
+4
+00:00:12,483 --> 00:00:14,868
+and one neuron can never solve it.
+
+5
+00:00:15,338 --> 00:00:19,341
+The fix? Two lines, built from two hidden neurons, OR and NAND,
+
+6
+00:00:19,361 --> 00:00:22,790
+and one more neuron to combine them. Four out of four.
+
+7
+00:00:23,260 --> 00:00:25,922
+That middle layer is called a hidden layer,
+
+8
+00:00:25,942 --> 00:00:29,665
+and it is the reason deep learning exists. The full episode,
+
+9
+00:00:29,685 --> 00:00:32,409
+with the four line proof, is on the channel.

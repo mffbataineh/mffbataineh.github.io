@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:04,106
+Our network is 99.8 percent sure this is a three.
+
+2
+00:00:04,126 --> 00:00:07,953
+Watch what happens when I change it, just a tiny bit.
+
+3
+00:00:08,423 --> 00:00:13,415
+Now I nudge every pixel by at most 2.4 brightness levels out of sixteen,
+
+4
+00:00:13,435 --> 00:00:17,453
+in exactly the direction the network is most sensitive to.
+
+5
+00:00:17,923 --> 00:00:23,486
+To you and me it still looks like a three. The network now says nine,
+
+6
+00:00:23,506 --> 00:00:24,943
+89.0 percent sure.
+
+7
+00:00:25,413 --> 00:00:30,831
+Random noise of the same size? Almost no effect. The attack is aimed,
+
+8
+00:00:30,851 --> 00:00:36,900
+and it drops accuracy from 98.9 to 30.8 percent. Full episode on the channel.

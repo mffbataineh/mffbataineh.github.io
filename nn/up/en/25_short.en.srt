@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:05,326
+This digit has 64 pixels. A network squeezes it into 2 numbers.
+
+2
+00:00:05,796 --> 00:00:08,854
+Then it draws the digit back from those two numbers alone.
+
+3
+00:00:09,324 --> 00:00:14,494
+It is called an autoencoder, and its target is its own input. No labels at all.
+
+4
+00:00:14,964 --> 00:00:20,755
+Plot every image as a point, and the digits sort themselves into islands.
+
+5
+00:00:20,775 --> 00:00:24,019
+Its error is 46.1 percent lower than PCA.
+
+6
+00:00:24,489 --> 00:00:28,436
+Walk across that map, and it dreams new digits nobody ever drew.
+
+7
+00:00:28,906 --> 00:00:34,080
+Train it on noisy pictures with clean targets, and it becomes a noise remover.
+
+8
+00:00:34,100 --> 00:00:38,609
+Banks use the same idea to catch fraud. Full episode on the channel.

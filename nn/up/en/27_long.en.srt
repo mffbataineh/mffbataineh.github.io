@@ -1,0 +1,479 @@
+1
+00:00:00,870 --> 00:00:06,109
+Here are a thousand random dots. Pure static, like an old TV with no signal.
+
+2
+00:00:06,579 --> 00:00:11,951
+Now a neural network nudges every dot, a little at a time. Forty small nudges.
+
+3
+00:00:11,971 --> 00:00:13,264
+Watch what appears.
+
+4
+00:00:13,734 --> 00:00:15,478
+A spiral, born from noise.
+
+5
+00:00:15,498 --> 00:00:20,025
+This is exactly how today's famous image generators paint pictures,
+
+6
+00:00:20,045 --> 00:00:23,825
+only with millions of pixels instead of two coordinates.
+
+7
+00:00:23,845 --> 00:00:25,997
+Today we build one from scratch.
+
+8
+00:00:30,067 --> 00:00:34,710
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:35,180 --> 00:00:39,880
+Last time I asked for the detective's loss at the perfect balance.
+
+10
+00:00:39,900 --> 00:00:44,671
+With D equal to one half everywhere, the loss is two times log two,
+
+11
+00:00:44,691 --> 00:00:46,888
+which is log four, about 1.386.
+
+12
+00:00:47,358 --> 00:00:52,395
+Last time two networks fought a war, and we saw how fragile that war can be.
+
+13
+00:00:52,415 --> 00:00:57,186
+Today there is no war. One network, one simple job, repeated many times:
+
+14
+00:00:57,206 --> 00:00:58,650
+remove a little noise.
+
+15
+00:01:00,070 --> 00:01:05,145
+Drop ink into a glass of water. It spreads until the water is evenly gray.
+
+16
+00:01:05,165 --> 00:01:07,969
+That is diffusion. Going forward is easy.
+
+17
+00:01:07,989 --> 00:01:11,136
+Nobody can make the ink jump back into a drop.
+
+18
+00:01:11,606 --> 00:01:16,397
+But here is the insight from Sohl-Dickstein and colleagues in 2015,
+
+19
+00:01:16,417 --> 00:01:22,357
+made practical by Ho, Jain and Abbeel in 2020. If each step of destruction is tiny,
+
+20
+00:01:22,377 --> 00:01:27,024
+then each step can be undone. And a neural network can learn how.
+
+21
+00:01:27,494 --> 00:01:29,855
+So the plan has two halves. Forward:
+
+22
+00:01:29,875 --> 00:01:33,690
+destroy the data with noise in many small steps. Backward:
+
+23
+00:01:33,710 --> 00:01:36,468
+train a network to reverse one small step,
+
+24
+00:01:36,488 --> 00:01:40,700
+then chain those steps from pure noise all the way to a picture.
+
+25
+00:01:42,120 --> 00:01:45,257
+Our data is a spiral of points in two dimensions.
+
+26
+00:01:45,277 --> 00:01:49,638
+Every point is one training example, just like every image would be.
+
+27
+00:01:50,108 --> 00:01:52,020
+We destroy it in 40 steps.
+
+28
+00:01:52,040 --> 00:01:57,446
+At each step we shrink the points a little and add a little random noise.
+
+29
+00:01:57,466 --> 00:02:00,716
+The amount of noise per step is called beta.
+
+30
+00:02:00,736 --> 00:02:04,952
+It grows from 0.001 at the first step to 0.2 at the last.
+
+31
+00:02:05,422 --> 00:02:09,365
+By step twenty the spiral is a blurry cloud. By step forty,
+
+32
+00:02:09,385 --> 00:02:11,112
+nothing of it can be seen.
+
+33
+00:02:11,582 --> 00:02:16,345
+This curve shows how much of the original signal survives,
+
+34
+00:02:16,365 --> 00:02:21,788
+a number called alpha bar. It starts near one and falls to 0.0133.
+
+35
+00:02:21,808 --> 00:02:26,653
+Only 1.33 percent of the spiral is left. The rest is noise.
+
+36
+00:02:28,073 --> 00:02:31,838
+There is a shortcut. We do not need to add noise forty times.
+
+37
+00:02:31,858 --> 00:02:35,064
+We can jump straight to any step t with one formula:
+
+38
+00:02:35,084 --> 00:02:38,043
+keep the square root of alpha bar of the signal,
+
+39
+00:02:38,063 --> 00:02:42,386
+and add the square root of one minus alpha bar of fresh noise epsilon.
+
+40
+00:02:42,856 --> 00:02:51,340
+Take one point, x zero equals (1.0, 0.5), and one noise sample, epsilon equals (0.3,
+
+41
+00:02:51,360 --> 00:02:57,921
+-1.2). At step ten, alpha bar is 0.784. Its square root is 0.885,
+
+42
+00:02:57,941 --> 00:03:00,958
+and the noise weight is 0.465.
+
+43
+00:03:01,428 --> 00:03:07,564
+So x ten is (1.02, -0.12). Still close to where it started,
+
+44
+00:03:07,584 --> 00:03:12,155
+because 78.4 percent of the signal survives.
+
+45
+00:03:12,625 --> 00:03:20,010
+At step twenty: (0.84, -0.66), with 35.9 percent signal. At step forty: (0.41,
+
+46
+00:03:20,030 --> 00:03:25,136
+-1.13). Look, that is almost exactly the noise itself.
+
+47
+00:03:25,156 --> 00:03:29,218
+The point has forgotten where it came from.
+
+48
+00:03:30,638 --> 00:03:35,597
+Now the clever part. What should the network learn? Not the clean spiral directly.
+
+49
+00:03:35,617 --> 00:03:39,422
+Instead, we show it a noisy point and the step number, and ask:
+
+50
+00:03:39,442 --> 00:03:40,697
+what noise was added?
+
+51
+00:03:41,167 --> 00:03:44,981
+We know the right answer, because we added that noise ourselves.
+
+52
+00:03:45,001 --> 00:03:46,299
+So the loss is simple:
+
+53
+00:03:46,319 --> 00:03:50,493
+the squared difference between the predicted noise and the true noise.
+
+54
+00:03:50,963 --> 00:03:54,857
+Why noise and not the picture? Because once you know the noise,
+
+55
+00:03:54,877 --> 00:04:00,075
+removing it is just subtraction. And predicting noise turns out to be a much easier,
+
+56
+00:04:00,095 --> 00:04:02,808
+steadier task for the network at every step.
+
+57
+00:04:03,278 --> 00:04:09,286
+Our network is small: the point, plus eight numbers that encode the step,
+
+58
+00:04:09,306 --> 00:04:14,240
+then two hidden layers of 128 ReLU neurons, and two outputs.
+
+59
+00:04:14,260 --> 00:04:16,470
+18,178 parameters in total.
+
+60
+00:04:17,890 --> 00:04:22,261
+Here is the code. The schedule is three lines: beta grows linearly,
+
+61
+00:04:22,281 --> 00:04:26,325
+alpha is one minus beta, and alpha bar is the running product.
+
+62
+00:04:26,795 --> 00:04:29,450
+The noisy function is our shortcut formula,
+
+63
+00:04:29,470 --> 00:04:34,241
+and the embed function turns the step number into waves the network can read.
+
+64
+00:04:34,711 --> 00:04:39,890
+Training: take real spiral points, pick a random step for each, pick random noise,
+
+65
+00:04:39,910 --> 00:04:43,758
+make the noisy points, and ask the network to name the noise.
+
+66
+00:04:43,778 --> 00:04:46,294
+Then backpropagate and update with Adam.
+
+67
+00:04:46,764 --> 00:04:53,012
+We train for 6,000 steps with batches of 512 points. Here is the printed loss.
+
+68
+00:04:54,432 --> 00:05:00,528
+The loss starts at 2.8, because the untrained network shouts random answers.
+
+69
+00:05:00,548 --> 00:05:07,046
+A lazy network that always says zero noise would score one. Ours ends near 0.324.
+
+70
+00:05:07,516 --> 00:05:12,309
+Why not zero? At the noisiest steps, the exact noise really cannot be known,
+
+71
+00:05:12,329 --> 00:05:15,032
+so some error always remains. That is fine.
+
+72
+00:05:15,052 --> 00:05:19,212
+We only need a good guess of the direction back toward the spiral.
+
+73
+00:05:20,632 --> 00:05:28,119
+Now we generate. One reverse step by hand. Take a noisy point at step forty:
+
+74
+00:05:28,139 --> 00:05:35,626
+x equals (0.4, -0.9). The trained network predicts its noise: (0.47, -0.97).
+
+75
+00:05:36,096 --> 00:05:43,745
+Subtract 0.201 times that noise, and divide by the square root of alpha,
+
+76
+00:05:43,765 --> 00:05:50,561
+which means multiply by 1.118. The point moves to (0.34, -0.79).
+
+77
+00:05:51,031 --> 00:05:56,244
+Then, surprisingly, we add a bit of fresh noise back, with size 0.447.
+
+78
+00:05:56,264 --> 00:06:00,953
+Keep that in mind, it will matter. Now repeat this forty times,
+
+79
+00:06:00,973 --> 00:06:03,196
+for a thousand points at once.
+
+80
+00:06:03,666 --> 00:06:08,370
+Step forty. Pure static. Step thirty. Still a cloud, but it is pulling inward.
+
+81
+00:06:08,840 --> 00:06:13,630
+Step twenty one. An arm appears. Step eleven. The spiral is clearly there.
+
+82
+00:06:14,100 --> 00:06:19,032
+And the final steps sharpen every point onto the curve. From noise to a spiral,
+
+83
+00:06:19,052 --> 00:06:22,041
+using nothing but a network that predicts noise.
+
+84
+00:06:23,461 --> 00:06:26,651
+Let us measure. We generated 1,000 points.
+
+85
+00:06:26,671 --> 00:06:32,612
+90.9 percent of them land within one tenth of the true spiral. For comparison,
+
+86
+00:06:32,632 --> 00:06:36,663
+pure noise lands there only 23.3 percent of the time.
+
+87
+00:06:37,133 --> 00:06:42,092
+And the generated points are not copies. Every run starts from different noise,
+
+88
+00:06:42,112 --> 00:06:46,314
+so every run draws a new spiral, with points the network never saw.
+
+89
+00:06:47,734 --> 00:06:52,468
+Now the twist. Remember the fresh noise we added back at every reverse step?
+
+90
+00:06:52,488 --> 00:06:55,471
+That seems silly. We are trying to remove noise.
+
+91
+00:06:55,491 --> 00:06:58,223
+So let us delete that line and sample again.
+
+92
+00:06:58,693 --> 00:07:03,497
+At first it looks better: 97.4 percent of points land on the spiral.
+
+93
+00:07:03,517 --> 00:07:05,413
+But look at where they are.
+
+94
+00:07:05,883 --> 00:07:12,545
+They all crowd into the small center. The typical distance from the middle is 0.4,
+
+95
+00:07:12,565 --> 00:07:18,901
+while the real spiral reaches 1.35. And they pile onto only 53 distinct spots,
+
+96
+00:07:18,921 --> 00:07:20,775
+against 346 with noise.
+
+97
+00:07:21,245 --> 00:07:25,860
+Without fresh noise, every point slides to the safest, most average place,
+
+98
+00:07:25,880 --> 00:07:30,057
+and the variety dies. The small random kicks keep points exploring,
+
+99
+00:07:30,077 --> 00:07:33,753
+so they spread along the whole spiral. In image generators,
+
+100
+00:07:33,773 --> 00:07:36,822
+this noise is what makes every picture different.
+
+101
+00:07:38,242 --> 00:07:42,736
+To make images, replace our two coordinates with every pixel of a picture,
+
+102
+00:07:42,756 --> 00:07:47,432
+and our small network with a large one built from convolutions and attention,
+
+103
+00:07:47,452 --> 00:07:50,482
+the ideas from parts four and five of this series.
+
+104
+00:07:50,952 --> 00:07:55,506
+Many generators also work in the small latent space of an autoencoder,
+
+105
+00:07:55,526 --> 00:07:59,949
+like the map from episode twenty five, which makes them much faster.
+
+106
+00:07:59,969 --> 00:08:05,176
+And to follow a text prompt, the text is fed in as an extra input at every step.
+
+107
+00:08:06,596 --> 00:08:10,835
+Let us recap. One: a diffusion model destroys data with noise in small steps.
+
+108
+00:08:10,855 --> 00:08:14,209
+After 40 steps only 1.33 percent of our spiral survived. Two:
+
+109
+00:08:14,229 --> 00:08:17,527
+one network learns a single job, predicting the added noise,
+
+110
+00:08:17,547 --> 00:08:20,680
+and running it backwards turned pure noise into a spiral,
+
+111
+00:08:20,700 --> 00:08:23,334
+with 90.9 percent of points on the curve. Three:
+
+112
+00:08:23,354 --> 00:08:27,040
+the fresh noise in each reverse step keeps the variety. Without it,
+
+113
+00:08:27,060 --> 00:08:28,644
+points crowded into 53 spots.
+
+114
+00:08:29,114 --> 00:08:34,421
+Your homework. Our schedule leaves only 1.33 percent of the signal at the last step.
+
+115
+00:08:34,441 --> 00:08:38,797
+Why do we want almost nothing left at the end of the forward process?
+
+116
+00:08:38,817 --> 00:08:42,475
+Think about where sampling starts. Answer in the comments.
+
+117
+00:08:42,945 --> 00:08:46,350
+That completes the part on networks that create. Next,
+
+118
+00:08:46,370 --> 00:08:51,552
+we leave the art studio and enter the engineering lab: radio signals, power grids,
+
+119
+00:08:51,572 --> 00:08:55,929
+and a network that recognizes how a signal was modulated. Episode 28:
+
+120
+00:08:55,949 --> 00:08:59,671
+neural networks in engineering. Subscribe and tap the bell.

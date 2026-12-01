@@ -1,0 +1,443 @@
+1
+00:00:00,870 --> 00:00:06,140
+We show two networks a single signal, then fourteen steps of silence. Then we ask:
+
+2
+00:00:06,160 --> 00:00:07,753
+do you still remember it?
+
+3
+00:00:08,223 --> 00:00:14,371
+The plain RNN from last episode drops to 0.052 after five steps,
+
+4
+00:00:14,391 --> 00:00:17,166
+and to zero by the end. Gone.
+
+5
+00:00:17,636 --> 00:00:23,045
+The second network still holds 0.465, about 51 percent of the signal.
+
+6
+00:00:23,065 --> 00:00:27,530
+Today we open that network and compute its gates by hand.
+
+7
+00:00:31,600 --> 00:00:36,243
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:37,663 --> 00:00:42,889
+Last episode we built a recurrent network with a hidden state, and I asked you:
+
+9
+00:00:42,909 --> 00:00:45,811
+what happens with no memory, when W is zero?
+
+10
+00:00:46,281 --> 00:00:53,608
+With W equal to zero, y at step two is 1.407, compared with 1.509 with memory.
+
+11
+00:00:53,628 --> 00:00:57,093
+The first input was simply forgotten.
+
+12
+00:00:57,563 --> 00:01:02,766
+We also found the real problem: gradients shrink as they travel back in time,
+
+13
+00:01:02,786 --> 00:01:08,192
+so plain RNNs have a short memory. Today's cell fixes that with a clever design.
+
+14
+00:01:09,612 --> 00:01:14,483
+LSTM stands for long short term memory. Its big idea is a second state,
+
+15
+00:01:14,503 --> 00:01:16,136
+called the cell state c.
+
+16
+00:01:16,156 --> 00:01:20,476
+Think of it as a conveyor belt that runs straight through time.
+
+17
+00:01:20,946 --> 00:01:26,592
+Information rides on the belt almost untouched. Nothing squashes it at every step,
+
+18
+00:01:26,612 --> 00:01:30,392
+which is exactly what killed the memory in a plain RNN.
+
+19
+00:01:30,862 --> 00:01:34,486
+Three gates control the belt. A gate is just a sigmoid,
+
+20
+00:01:34,506 --> 00:01:38,262
+a number between zero and one, that multiplies something.
+
+21
+00:01:38,282 --> 00:01:42,370
+Zero means block everything. One means let everything through.
+
+22
+00:01:42,840 --> 00:01:46,593
+The forget gate decides how much of the old memory to keep.
+
+23
+00:01:46,613 --> 00:01:50,237
+The input gate decides how much new information to write.
+
+24
+00:01:50,257 --> 00:01:55,097
+The output gate decides how much of the memory to show to the outside world.
+
+25
+00:01:56,517 --> 00:02:00,012
+Let's see the gates at work in a sentence. The engineers,
+
+26
+00:02:00,032 --> 00:02:04,761
+who designed the bridge that crosses the river near the old city, were proud.
+
+27
+00:02:05,231 --> 00:02:10,649
+To choose were and not was, the network must remember that the subject is plural,
+
+28
+00:02:10,669 --> 00:02:15,685
+across ten words. When it reads engineers, the input gate opens and writes:
+
+29
+00:02:15,705 --> 00:02:16,692
+plural subject.
+
+30
+00:02:17,162 --> 00:02:20,869
+Through the middle words, the forget gate stays close to one,
+
+31
+00:02:20,889 --> 00:02:24,534
+so that fact rides the belt untouched. And at the word were,
+
+32
+00:02:24,554 --> 00:02:26,611
+the output gate opens and uses it.
+
+33
+00:02:27,081 --> 00:02:31,581
+Remember, nobody programs these rules. The gates learn them from data.
+
+34
+00:02:31,601 --> 00:02:34,486
+Now let's compute one step with real numbers.
+
+35
+00:02:35,906 --> 00:02:40,485
+Let's compute one step with real numbers. One hidden unit,
+
+36
+00:02:40,505 --> 00:02:45,640
+so everything is a single number. The old memory is c equals 0.8,
+
+37
+00:02:45,660 --> 00:02:50,874
+the old output is h equals 0.5, and the new input is x equals 1.0.
+
+38
+00:02:51,344 --> 00:02:56,004
+Every gate looks at the same two numbers, h and x.
+
+39
+00:02:56,024 --> 00:03:03,678
+The forget gate has weights 0.4 and 0.6, and a bias of 0.2. So z is 0.4 times 0.5,
+
+40
+00:03:03,698 --> 00:03:10,510
+plus 0.6 times one, plus 0.2, which is 1.0. The sigmoid of that is 0.731.
+
+41
+00:03:10,980 --> 00:03:18,576
+So we keep 0.731 of the old memory. 0.731 times 0.8 is 0.585.
+
+42
+00:03:18,596 --> 00:03:23,070
+That is what survives from the past.
+
+43
+00:03:23,540 --> 00:03:28,262
+Next, what do we write? The candidate memory g uses tanh,
+
+44
+00:03:28,282 --> 00:03:34,168
+so it can be positive or negative. Its z is 1.15, and tanh gives 0.818.
+
+45
+00:03:34,188 --> 00:03:40,656
+The input gate decides how much of it to accept: its z is 0.05, so i is 0.512,
+
+46
+00:03:40,676 --> 00:03:41,571
+about half.
+
+47
+00:03:42,041 --> 00:03:48,696
+So we write 0.419 of new information. Now the beautiful part.
+
+48
+00:03:48,716 --> 00:03:56,903
+The new memory is just a sum: 0.585 kept, plus 0.419 written, equals 1.004.
+
+49
+00:03:57,373 --> 00:04:03,020
+Notice there is no multiplication by a weight matrix and no squashing on this path.
+
+50
+00:04:03,040 --> 00:04:07,800
+Just a gate and an addition. That plus sign is the secret of the LSTM.
+
+51
+00:04:08,270 --> 00:04:15,224
+Finally, the output. The output gate has z equals 0.7, so o is 0.668.
+
+52
+00:04:15,244 --> 00:04:23,713
+tanh of the new memory is 0.763. Multiply them, and the new output is h equals 0.51.
+
+53
+00:04:25,133 --> 00:04:30,197
+In 2014 a simpler cousin appeared: the GRU, the gated recurrent unit.
+
+54
+00:04:30,217 --> 00:04:36,165
+It merges the cell state and the output into one vector, and uses only two gates.
+
+55
+00:04:36,635 --> 00:04:44,851
+Same inputs as before. The update gate z is sigmoid of 0.35, which is 0.587.
+
+56
+00:04:44,871 --> 00:04:50,377
+The reset gate r is sigmoid of 0.6, which is 0.646.
+
+57
+00:04:50,847 --> 00:04:56,958
+The reset gate scales the old memory before making the candidate:
+
+58
+00:04:56,978 --> 00:05:02,146
+r times h is 0.323, and the candidate h tilde is 0.744.
+
+59
+00:05:02,616 --> 00:05:10,319
+Then the update gate blends old and new. With z equal to 0.587, the new h is 0.643.
+
+60
+00:05:10,339 --> 00:05:15,623
+One equation does the job of both forget and input gates.
+
+61
+00:05:16,093 --> 00:05:23,242
+Is GRU better? Often they perform about the same. But the GRU is lighter.
+
+62
+00:05:23,262 --> 00:05:30,705
+With 128 hidden units and 64 inputs, a plain RNN layer has 24704 parameters,
+
+63
+00:05:30,725 --> 00:05:34,535
+an LSTM has 98816, and a GRU has 74112.
+
+64
+00:05:35,955 --> 00:05:40,819
+In Python, each gate is one line: a sigmoid of a dot product plus a bias.
+
+65
+00:05:40,839 --> 00:05:44,498
+Then two lines build the new memory and the new output.
+
+66
+00:05:44,968 --> 00:05:50,022
+Run it, and every printed number matches what we just computed by hand,
+
+67
+00:05:50,042 --> 00:05:55,381
+for the LSTM and for the GRU. The famous LSTM, which sounds so complicated,
+
+68
+00:05:55,401 --> 00:05:56,810
+fits in a few lines.
+
+69
+00:05:58,230 --> 00:06:03,667
+Back to our opening test. One signal at step one, then zeros. In this LSTM,
+
+70
+00:06:03,687 --> 00:06:09,633
+the forget gate is set high, and the input gate opens only when something arrives.
+
+71
+00:06:10,103 --> 00:06:15,586
+Here the forget gate is 0.953. So at every quiet step,
+
+72
+00:06:15,606 --> 00:06:22,924
+the cell keeps 0.953 of what it had. After one step the memory is 0.918,
+
+73
+00:06:22,944 --> 00:06:27,001
+after five it is 0.756, after ten 0.593.
+
+74
+00:06:27,471 --> 00:06:32,289
+The plain RNN, at the same step ten, holds only 0.002.
+
+75
+00:06:32,309 --> 00:06:35,515
+The two curves tell the whole story.
+
+76
+00:06:36,935 --> 00:06:42,042
+The same path that keeps the memory alive going forward also keeps the gradient
+
+77
+00:06:42,062 --> 00:06:44,443
+alive going backward. Along the belt,
+
+78
+00:06:44,463 --> 00:06:48,597
+the gradient is multiplied only by the forget gate at each step.
+
+79
+00:06:49,067 --> 00:06:58,036
+With a forget gate of 0.953, after ten steps back, 0.618 of the gradient survives.
+
+80
+00:06:58,056 --> 00:07:03,517
+After twenty, 0.382. Even after fifty steps, 0.09.
+
+81
+00:07:03,987 --> 00:07:06,066
+Compare that with last episode,
+
+82
+00:07:06,086 --> 00:07:11,008
+where a factor of one half left less than a millionth after twenty steps.
+
+83
+00:07:11,028 --> 00:07:15,206
+This is why LSTMs can learn connections across long sentences.
+
+84
+00:07:15,676 --> 00:07:17,974
+And the network learns the gates itself.
+
+85
+00:07:17,994 --> 00:07:22,493
+It discovers when a word matters and should be remembered, and when to let go.
+
+86
+00:07:23,913 --> 00:07:28,758
+So is the memory problem solved? Not quite. Two limits remain. First,
+
+87
+00:07:28,778 --> 00:07:33,906
+an LSTM still reads one step at a time. Step ten must wait for step nine.
+
+88
+00:07:33,926 --> 00:07:38,560
+On a modern GPU with thousands of cores, that is a terrible waste.
+
+89
+00:07:39,030 --> 00:07:43,922
+Second, everything about the past must squeeze into one fixed size vector.
+
+90
+00:07:43,942 --> 00:07:49,232
+For a sentence of five words that is fine. For a whole page, it is a bottleneck.
+
+91
+00:07:49,702 --> 00:07:54,407
+To be fair, LSTMs are far from dead. They are small, fast at inference,
+
+92
+00:07:54,427 --> 00:07:58,068
+and excellent for sensor data, speech on small devices,
+
+93
+00:07:58,088 --> 00:08:02,393
+and time series like power demand or wireless channel prediction.
+
+94
+00:08:02,413 --> 00:08:05,588
+But for long texts, something better was needed.
+
+95
+00:08:06,058 --> 00:08:09,268
+What if, instead of carrying everything in one memory,
+
+96
+00:08:09,288 --> 00:08:13,755
+the network could simply look back at any word it wants, whenever it wants?
+
+97
+00:08:13,775 --> 00:08:17,165
+That idea is called attention, and it changed everything.
+
+98
+00:08:18,585 --> 00:08:25,136
+The LSTM was published in 1997 by Sepp Hochreiter and Jurgen Schmidhuber. In 2000,
+
+99
+00:08:25,156 --> 00:08:30,104
+Felix Gers and colleagues added the forget gate we used today.
+
+100
+00:08:30,574 --> 00:08:34,917
+In 2014, Kyunghyun Cho and colleagues introduced the GRU,
+
+101
+00:08:34,937 --> 00:08:41,347
+and LSTMs became the engine of machine translation and speech recognition for years.
+
+102
+00:08:42,767 --> 00:08:48,234
+Recap. One: an LSTM keeps a cell state, a conveyor belt controlled by forget,
+
+103
+00:08:48,254 --> 00:08:52,866
+input and output gates. Two: by hand, we kept 0.585, wrote 0.419,
+
+104
+00:08:52,886 --> 00:08:57,070
+and got a new memory of 1.004 and an output of 0.51. Three:
+
+105
+00:08:57,090 --> 00:08:59,707
+along the belt the gradient survives,
+
+106
+00:08:59,727 --> 00:09:03,341
+0.382 after twenty steps instead of almost nothing.
+
+107
+00:09:04,761 --> 00:09:09,395
+Homework. Keep every number from today, but change the forget gate to one half.
+
+108
+00:09:09,415 --> 00:09:14,284
+What is the new cell state c? Answer in the comments, and check the pinned comment.
+
+109
+00:09:15,704 --> 00:09:21,456
+Next episode, we compute attention by hand: queries, keys and values, every number.
+
+110
+00:09:21,476 --> 00:09:24,516
+It is the idea behind every modern AI model.
+
+111
+00:09:24,536 --> 00:09:27,854
+Subscribe and tap the bell so you don't miss it.

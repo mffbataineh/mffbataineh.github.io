@@ -1,0 +1,491 @@
+1
+00:00:00,870 --> 00:00:05,494
+Every word ChatGPT has ever written came from one simple question,
+
+2
+00:00:05,514 --> 00:00:08,660
+asked again and again: what is the next word?
+
+3
+00:00:09,130 --> 00:00:15,393
+Give a trained model the words I love, and it answers with probabilities. Arabic,
+
+4
+00:00:15,413 --> 00:00:19,194
+46 percent. Math, 23 percent. Coffee, 14 percent.
+
+5
+00:00:19,664 --> 00:00:24,757
+The machine that produces those numbers is the transformer. Today we build one,
+
+6
+00:00:24,777 --> 00:00:26,958
+block by block, with real numbers.
+
+7
+00:00:31,028 --> 00:00:35,671
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:37,091 --> 00:00:39,624
+Last time we computed attention by hand,
+
+9
+00:00:39,644 --> 00:00:43,198
+and I asked you for the attention weights of the word I.
+
+10
+00:00:43,668 --> 00:00:48,265
+The exponentials are 2.028, one, and 2.028.
+
+11
+00:00:48,285 --> 00:00:54,923
+Dividing by their sum gives weights of 0.401, 0.198 and 0.401.
+
+12
+00:00:54,943 --> 00:01:00,185
+The word I looks equally at itself and at Arabic.
+
+13
+00:01:00,655 --> 00:01:04,288
+We also discovered that attention ignores word order.
+
+14
+00:01:04,308 --> 00:01:07,872
+Fixing that is the first job of today's transformer.
+
+15
+00:01:09,292 --> 00:01:13,050
+Here is the whole machine on one screen. Words become tokens,
+
+16
+00:01:13,070 --> 00:01:17,942
+and tokens become vectors called embeddings. We add the position of each token.
+
+17
+00:01:17,962 --> 00:01:23,145
+Then the vectors pass through a block: attention, then a small feed forward network,
+
+18
+00:01:23,165 --> 00:01:25,622
+each followed by an add and a normalize.
+
+19
+00:01:26,092 --> 00:01:29,145
+Stack that block many times, and at the very end,
+
+20
+00:01:29,165 --> 00:01:34,413
+turn the last vector into a probability for every word in the vocabulary. That's it.
+
+21
+00:01:34,433 --> 00:01:36,294
+Let's walk through each piece.
+
+22
+00:01:37,714 --> 00:01:43,394
+First, tokens. A tokenizer cuts text into pieces: whole words, or parts of words.
+
+23
+00:01:43,414 --> 00:01:49,024
+Each piece gets an ID number. Our sentence, I love Arabic, becomes three tokens.
+
+24
+00:01:49,494 --> 00:01:53,491
+Then each ID looks up a row in an embedding table.
+
+25
+00:01:53,511 --> 00:02:00,239
+In our toy model every token is a vector of four numbers. The word I is (1.35, 0.34,
+
+26
+00:02:00,259 --> 00:02:05,782
+-1.16, -0.19). In real models it is hundreds or thousands of numbers,
+
+27
+00:02:05,802 --> 00:02:07,790
+and the table is learned.
+
+28
+00:02:09,210 --> 00:02:10,129
+Now positions.
+
+29
+00:02:10,149 --> 00:02:15,760
+The original transformer adds a pattern of sine and cosine waves to every embedding.
+
+30
+00:02:15,780 --> 00:02:19,515
+Even dimensions get a sine, odd dimensions get a cosine,
+
+31
+00:02:19,535 --> 00:02:21,392
+each with a different speed.
+
+32
+00:02:21,862 --> 00:02:28,614
+With d equal to four, by hand. Position zero gives zero, one, zero, one.
+
+33
+00:02:28,634 --> 00:02:34,164
+Position one gives sine of one, 0.841, cosine of one, 0.54,
+
+34
+00:02:34,184 --> 00:02:38,867
+then sine and cosine of one hundredth: 0.01 and 1.
+
+35
+00:02:39,337 --> 00:02:41,941
+Each position gets its own fingerprint,
+
+36
+00:02:41,961 --> 00:02:45,506
+like the hands of a clock moving at different speeds.
+
+37
+00:02:45,526 --> 00:02:50,283
+Fast waves tell nearby positions apart, slow waves tell far ones apart.
+
+38
+00:02:50,753 --> 00:02:57,924
+We simply add it. The word Arabic, in position two, becomes (1.879, -1.546, -0.17,
+
+39
+00:02:57,944 --> 00:03:03,975
+1.89). Now the same word at a different place has a different vector,
+
+40
+00:03:03,995 --> 00:03:06,869
+and order is no longer invisible.
+
+41
+00:03:08,289 --> 00:03:13,850
+Next, attention, exactly as last episode, with two upgrades. Upgrade one: the mask.
+
+42
+00:03:13,870 --> 00:03:19,028
+When predicting text, a word may only look at itself and the words before it,
+
+43
+00:03:19,048 --> 00:03:20,373
+never at the future.
+
+44
+00:03:20,843 --> 00:03:24,886
+We add minus infinity to every future score. After softmax,
+
+45
+00:03:24,906 --> 00:03:30,394
+those become exactly zero. That is why the first word can only attend to itself,
+
+46
+00:03:30,414 --> 00:03:31,840
+with a weight of one.
+
+47
+00:03:32,310 --> 00:03:35,755
+Upgrade two: many heads. Instead of one attention,
+
+48
+00:03:35,775 --> 00:03:41,577
+we run several small ones in parallel, each with its own matrices. In our toy model,
+
+49
+00:03:41,597 --> 00:03:46,775
+head one makes the word Arabic look mostly at love, with a weight of 0.889.
+
+50
+00:03:47,245 --> 00:03:52,821
+Head two makes the same word look mostly at I, with a weight of 0.871. Two heads,
+
+51
+00:03:52,841 --> 00:03:57,104
+two different relationships, at the same time. In real models,
+
+52
+00:03:57,124 --> 00:04:00,835
+one head may track grammar, another may track meaning.
+
+53
+00:04:01,305 --> 00:04:04,534
+The outputs of all heads are placed side by side,
+
+54
+00:04:04,554 --> 00:04:09,705
+and one more matrix mixes them back into a single vector of the original size.
+
+55
+00:04:11,125 --> 00:04:16,381
+Now, add and norm. Add means a residual connection:
+
+56
+00:04:16,401 --> 00:04:23,311
+we add the attention output back to the input. For the word Arabic,
+
+57
+00:04:23,331 --> 00:04:27,656
+the sum is (0.795, -1.258, -0.305, 2.536).
+
+58
+00:04:28,126 --> 00:04:32,903
+This shortcut is the same trick that made very deep networks trainable back in
+
+59
+00:04:32,923 --> 00:04:37,269
+episode fourteen. The gradient can flow straight through the plus sign.
+
+60
+00:04:37,739 --> 00:04:44,314
+Then layer normalization. Take the four numbers, find their mean: 0.442.
+
+61
+00:04:44,334 --> 00:04:49,535
+Their variance: 1.989, so the standard deviation is 1.41.
+
+62
+00:04:50,005 --> 00:04:55,725
+Subtract the mean from each number and divide by the standard deviation.
+
+63
+00:04:55,745 --> 00:05:02,263
+The result is (0.25, -1.205, -0.53, 1.485). Centred at zero, with a spread of one.
+
+64
+00:05:02,283 --> 00:05:08,561
+Every block keeps its numbers in this calm range, no matter how deep the stack.
+
+65
+00:05:09,981 --> 00:05:14,424
+The second half of the block is something you already know very well:
+
+66
+00:05:14,444 --> 00:05:18,369
+a small two layer network, applied to every token on its own.
+
+67
+00:05:18,389 --> 00:05:23,284
+Ours goes from four numbers to 8 hidden neurons with ReLU, and back to four.
+
+68
+00:05:23,754 --> 00:05:27,098
+For the word Arabic, 5 of the 8 hidden neurons fire.
+
+69
+00:05:27,118 --> 00:05:29,621
+Attention lets words share information.
+
+70
+00:05:29,641 --> 00:05:33,956
+The feed forward layer lets each word think about what it gathered.
+
+71
+00:05:34,426 --> 00:05:39,212
+One more add and norm, and our block is complete.
+
+72
+00:05:39,232 --> 00:05:45,686
+The word Arabic leaves the block as (-0.827, 0.141, -0.894, 1.58):
+
+73
+00:05:45,706 --> 00:05:50,591
+the same size it came in, but now full of context.
+
+74
+00:05:52,011 --> 00:05:58,542
+Because the output has the same shape as the input, we can stack blocks like Lego.
+
+75
+00:05:58,562 --> 00:06:04,373
+GPT two small stacks 12 blocks, with vectors of 768 numbers and 12 heads,
+
+76
+00:06:04,393 --> 00:06:08,927
+about 124 million parameters. Our toy block has just 128.
+
+77
+00:06:09,397 --> 00:06:15,024
+At the top, the last vector is multiplied by the embedding table one final time,
+
+78
+00:06:15,044 --> 00:06:19,260
+giving one score, a logit, for every word in the vocabulary.
+
+79
+00:06:19,280 --> 00:06:22,366
+Softmax turns the logits into probabilities.
+
+80
+00:06:22,836 --> 00:06:29,453
+Back to our opening. Picture a fully trained model reading I love.
+
+81
+00:06:29,473 --> 00:06:36,694
+Its logits give Arabic a probability of 0.459, math 0.228, coffee 0.138.
+
+82
+00:06:38,114 --> 00:06:42,953
+To write, the model picks a word from these probabilities, adds it to the input,
+
+83
+00:06:42,973 --> 00:06:46,050
+and runs the whole stack again. One word at a time,
+
+84
+00:06:46,070 --> 00:06:48,419
+every word you have ever seen it write.
+
+85
+00:06:48,889 --> 00:06:54,389
+And there is a dial called temperature. We divide the logits by it before softmax.
+
+86
+00:06:54,409 --> 00:06:58,226
+At a temperature of one half, Arabic jumps to 71 percent.
+
+87
+00:06:58,246 --> 00:07:01,188
+The model becomes confident and predictable.
+
+88
+00:07:01,658 --> 00:07:04,985
+At a temperature of two, Arabic drops to 31 percent,
+
+89
+00:07:05,005 --> 00:07:09,618
+and the other words get more chances. The writing becomes more creative,
+
+90
+00:07:09,638 --> 00:07:10,648
+and more random.
+
+91
+00:07:12,068 --> 00:07:16,578
+Here is a complete transformer block in about thirty lines of NumPy:
+
+92
+00:07:16,598 --> 00:07:21,308
+positional encoding, causal multi head attention, residual connections,
+
+93
+00:07:21,328 --> 00:07:23,973
+layer norm and the feed forward network.
+
+94
+00:07:24,443 --> 00:07:29,602
+The block itself is just a few lines. Embed plus position. Attention with a mask,
+
+95
+00:07:29,622 --> 00:07:33,694
+for each head. Add and norm. Feed forward. Add and norm. Run it,
+
+96
+00:07:33,714 --> 00:07:38,426
+and it prints the same vector for the word Arabic that we traced together.
+
+97
+00:07:39,846 --> 00:07:43,936
+Now the catch, and it matters for everyone who uses these models.
+
+98
+00:07:43,956 --> 00:07:49,057
+A transformer is trained to produce the most likely next word. Not the true word.
+
+99
+00:07:49,077 --> 00:07:50,069
+The likely word.
+
+100
+00:07:50,539 --> 00:07:52,981
+Usually, likely and true are the same.
+
+101
+00:07:53,001 --> 00:07:58,035
+But when the model has not seen enough about a topic, it can produce a fluent,
+
+102
+00:07:58,055 --> 00:08:02,571
+confident sentence that is simply wrong. This is called hallucination.
+
+103
+00:08:03,041 --> 00:08:07,609
+So treat every answer like a smart student's answer: often brilliant,
+
+104
+00:08:07,629 --> 00:08:10,800
+always worth checking. Now you know exactly why.
+
+105
+00:08:12,220 --> 00:08:19,546
+The transformer was introduced in 2017. In 2018 came BERT and the first GPT.
+
+106
+00:08:19,566 --> 00:08:27,182
+GPT two followed in 2019, and in 2020 GPT three reached 175 billion parameters.
+
+107
+00:08:27,202 --> 00:08:31,048
+In 2022, ChatGPT brought it to everyone.
+
+108
+00:08:31,518 --> 00:08:34,398
+The same block now reads images, writes code,
+
+109
+00:08:34,418 --> 00:08:37,943
+translates speech and even predicts protein structures.
+
+110
+00:08:37,963 --> 00:08:41,165
+All of it built from the pieces we computed today.
+
+111
+00:08:42,585 --> 00:08:47,530
+Recap. One: a transformer is tokens, embeddings plus positions,
+
+112
+00:08:47,550 --> 00:08:53,835
+then blocks of attention and feed forward, each with add and norm. Two: by hand,
+
+113
+00:08:53,855 --> 00:08:56,987
+position one was (0.841, 0.54, 0.01, 1),
+
+114
+00:08:57,007 --> 00:09:02,819
+and layer norm turned our vector into (0.25, -1.205, -0.53, 1.485). Three:
+
+115
+00:09:02,839 --> 00:09:07,548
+the model outputs probabilities, like 46 percent for Arabic,
+
+116
+00:09:07,568 --> 00:09:10,464
+and writes one likely word at a time.
+
+117
+00:09:11,884 --> 00:09:17,199
+Homework. Apply layer normalization, by hand, to the vector two, four, six, eight.
+
+118
+00:09:17,219 --> 00:09:20,648
+Find the mean, the standard deviation and the result.
+
+119
+00:09:20,668 --> 00:09:22,990
+The answer is in the pinned comment.
+
+120
+00:09:24,410 --> 00:09:29,110
+That completes networks that remember. Next, part six: networks that create.
+
+121
+00:09:29,130 --> 00:09:30,787
+We start with autoencoders,
+
+122
+00:09:30,807 --> 00:09:34,701
+networks that squeeze an image into two numbers and rebuild it.
+
+123
+00:09:34,721 --> 00:09:37,744
+Subscribe and tap the bell, so you don't miss it.

@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:05,121
+How does a neural network learn from a mistake? It passes the blame backward.
+
+2
+00:00:05,591 --> 00:00:10,165
+Our network said 0.5466, but the answer was one.
+
+3
+00:00:10,185 --> 00:00:16,098
+The output neuron gets the first share of blame: minus 0.1124.
+
+4
+00:00:16,568 --> 00:00:24,766
+Then the blame flows back along every wire: minus 0.0180 for one hidden neuron,
+
+5
+00:00:24,786 --> 00:00:26,951
+0.0168 for the other.
+
+6
+00:00:27,421 --> 00:00:32,447
+Every weight steps against its blame. One step,
+
+7
+00:00:32,467 --> 00:00:40,284
+and the loss drops from 0.1028 to 0.0919. Twenty steps, and it is 0.0212.
+
+8
+00:00:40,754 --> 00:00:43,790
+That is backpropagation. Full episode on the channel.

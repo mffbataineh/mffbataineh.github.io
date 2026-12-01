@@ -1,0 +1,27 @@
+1
+00:00:00,570 --> 00:00:06,182
+How does ChatGPT actually write? It asks one simple question, over and over again,
+
+2
+00:00:06,202 --> 00:00:09,066
+thousands of times: what is the next word?
+
+3
+00:00:09,536 --> 00:00:15,846
+After I love, a trained model gives Arabic 46 percent, math 23, coffee 14.
+
+4
+00:00:16,316 --> 00:00:21,183
+Turn the temperature down to one half, and Arabic jumps to 71 percent.
+
+5
+00:00:21,203 --> 00:00:25,582
+Turn it up to two, and it falls to 31. That dial is creativity.
+
+6
+00:00:26,052 --> 00:00:31,550
+Then it adds the chosen word and asks again. The whole transformer, block by block,
+
+7
+00:00:31,570 --> 00:00:36,203
+with every number, is in the full episode. Subscribe and tap the bell.

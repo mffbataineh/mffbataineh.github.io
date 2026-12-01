@@ -1,0 +1,491 @@
+1
+00:00:00,870 --> 00:00:06,363
+Our network looks at this digit and says: three. It is 99.8 percent sure.
+
+2
+00:00:06,833 --> 00:00:12,399
+Now I change every pixel a tiny bit. To you, it still looks like a three.
+
+3
+00:00:12,419 --> 00:00:16,761
+The network now says: nine, with 89.0 percent confidence.
+
+4
+00:00:17,231 --> 00:00:19,531
+To understand how that is possible,
+
+5
+00:00:19,551 --> 00:00:23,706
+we have to open the black box and ask what a CNN actually sees.
+
+6
+00:00:27,776 --> 00:00:32,419
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:32,889 --> 00:00:36,768
+This is the last episode of part four, networks that see.
+
+8
+00:00:36,788 --> 00:00:41,761
+We will look inside the CNN we built in episode eighteen, layer by layer.
+
+9
+00:00:42,231 --> 00:00:43,450
+Last time I asked:
+
+10
+00:00:43,470 --> 00:00:48,477
+LeNet's first layer has six kernels of five by five on a grayscale image.
+
+11
+00:00:48,497 --> 00:00:49,647
+How many weights?
+
+12
+00:00:50,117 --> 00:00:54,841
+Each kernel has twenty five weights and one bias, twenty six. Six kernels:
+
+13
+00:00:54,861 --> 00:00:57,020
+one hundred and fifty six weights.
+
+14
+00:00:58,440 --> 00:01:03,302
+Start with the first layer. Here are the 16 kernels our network learned,
+
+15
+00:01:03,322 --> 00:01:08,455
+each one three by three. Cyan means a positive weight, coral means negative.
+
+16
+00:01:08,925 --> 00:01:13,798
+Remember the vertical edge kernel we designed by hand in episode seventeen:
+
+17
+00:01:13,818 --> 00:01:18,822
+ones on the left, minus ones on the right. Is there anything like it in here?
+
+18
+00:01:19,292 --> 00:01:24,008
+Yes. Kernel number 10 matches it with a similarity of 89 percent.
+
+19
+00:01:24,028 --> 00:01:28,671
+And kernel 5 matches the horizontal edge detector at 86 percent.
+
+20
+00:01:29,141 --> 00:01:34,554
+In total, 5 of the 16 kernels are clearly edge detectors. Nobody designed them.
+
+21
+00:01:34,574 --> 00:01:37,579
+The network rediscovered, from digits alone,
+
+22
+00:01:37,599 --> 00:01:42,049
+the same tool that photo editors and the cat's visual cortex use.
+
+23
+00:01:43,469 --> 00:01:46,990
+Kernels are the questions. Feature maps are the answers.
+
+24
+00:01:47,010 --> 00:01:51,480
+Let us feed our three into the network and look at all sixteen answers.
+
+25
+00:01:51,950 --> 00:01:57,064
+Each map is six by six. Bright means the kernel found its pattern there. Kernel 10,
+
+26
+00:01:57,084 --> 00:02:01,518
+our vertical edge detector, lights up along the right side of the three,
+
+27
+00:02:01,538 --> 00:02:03,188
+where its curves turn down.
+
+28
+00:02:03,658 --> 00:02:08,551
+The other maps catch the top bar, the middle notch, the bottom curve. Put together,
+
+29
+00:02:08,571 --> 00:02:12,932
+the sixteen maps describe the shape in a language the next layer can read.
+
+30
+00:02:14,352 --> 00:02:18,033
+Now a bigger question. Across all 360 test digits,
+
+31
+00:02:18,053 --> 00:02:24,176
+which kernel fires most for which digit? Each row is a digit, each column a kernel.
+
+32
+00:02:24,196 --> 00:02:27,358
+Brighter means a stronger average response.
+
+33
+00:02:27,828 --> 00:02:33,710
+Look at kernel 13. Its column glows brightest on the row for the digit one: a tall,
+
+34
+00:02:33,730 --> 00:02:37,408
+thin, vertical stroke. It has become a one detector.
+
+35
+00:02:37,878 --> 00:02:41,046
+No single kernel recognises a digit on its own.
+
+36
+00:02:41,066 --> 00:02:44,640
+The decision comes from patterns across many kernels,
+
+37
+00:02:44,660 --> 00:02:46,946
+and that is the dense layer's job.
+
+38
+00:02:48,366 --> 00:02:50,643
+Now let us flip the question around.
+
+39
+00:02:50,663 --> 00:02:54,215
+Instead of asking what the network sees in a digit, ask:
+
+40
+00:02:54,235 --> 00:02:58,553
+what image would make the network shout three as loudly as possible?
+
+41
+00:02:59,023 --> 00:03:03,018
+We use backpropagation, but with a twist. We freeze every weight,
+
+42
+00:03:03,038 --> 00:03:06,724
+and instead change the pixels. Start with a dull gray image,
+
+43
+00:03:06,744 --> 00:03:11,109
+compute the gradient of the score for three with respect to each pixel,
+
+44
+00:03:11,129 --> 00:03:12,097
+and step uphill.
+
+45
+00:03:12,567 --> 00:03:17,038
+After 200 steps, here are the dreams for all ten digits.
+
+46
+00:03:17,058 --> 00:03:21,369
+The network is 100.0 percent sure of every single one.
+
+47
+00:03:21,839 --> 00:03:25,557
+Compare the dream of a three with the average of real threes.
+
+48
+00:03:25,577 --> 00:03:29,846
+The dream has a hint of the right strokes, but it is mostly a strange,
+
+49
+00:03:29,866 --> 00:03:32,910
+speckled pattern that no human would call a three.
+
+50
+00:03:33,380 --> 00:03:37,484
+That is our first warning. The network has learned features that work,
+
+51
+00:03:37,504 --> 00:03:41,314
+but they are not the features we see. And whatever we do not see,
+
+52
+00:03:41,334 --> 00:03:42,492
+someone can exploit.
+
+53
+00:03:42,962 --> 00:03:46,835
+Looking inside networks is not just curiosity. In 2013,
+
+54
+00:03:46,855 --> 00:03:52,567
+Matthew Zeiler and Rob Fergus visualised what each layer of AlexNet responded to,
+
+55
+00:03:52,587 --> 00:03:58,512
+spotted problems in its first layers, and fixed them. Their improved network, ZFNet,
+
+56
+00:03:58,532 --> 00:04:00,777
+won the next ImageNet challenge.
+
+57
+00:04:01,247 --> 00:04:01,779
+In 2015,
+
+58
+00:04:01,799 --> 00:04:07,097
+Google engineers ran the dreaming trick we just used on a huge image network,
+
+59
+00:04:07,117 --> 00:04:12,415
+and the internet filled with pictures of dogs and eyes growing out of clouds.
+
+60
+00:04:12,435 --> 00:04:14,141
+They called it DeepDream.
+
+61
+00:04:14,611 --> 00:04:17,305
+Today this field is called interpretability,
+
+62
+00:04:17,325 --> 00:04:22,240
+and it is how engineers check that a medical or safety system looks at the right
+
+63
+00:04:22,260 --> 00:04:24,029
+things for the right reasons.
+
+64
+00:04:25,449 --> 00:04:29,278
+Back to our three. This time we push the pixels with a goal:
+
+65
+00:04:29,298 --> 00:04:34,089
+make the network say nine. Same trick, gradient with respect to the pixels,
+
+66
+00:04:34,109 --> 00:04:37,296
+but each pixel may move by at most a small amount.
+
+67
+00:04:37,766 --> 00:04:40,649
+The limit is epsilon equals 0.15.
+
+68
+00:04:40,669 --> 00:04:45,312
+Brightness in this dataset runs from zero to sixteen,
+
+69
+00:04:45,332 --> 00:04:52,351
+so that is at most 2.4 levels per pixel. On average each pixel moved only 0.111.
+
+70
+00:04:52,821 --> 00:04:59,169
+Add that faint pattern to the three. The result looks the same to us. The network:
+
+71
+00:04:59,189 --> 00:05:04,528
+nine, 89.0 percent. Its belief in three has collapsed to 9.9 percent.
+
+72
+00:05:04,998 --> 00:05:09,231
+This is not a lucky case. Of the 28 threes in the test set,
+
+73
+00:05:09,251 --> 00:05:13,917
+15 turn into nines at this limit. Allow a slightly bigger change,
+
+74
+00:05:13,937 --> 00:05:15,864
+and every single one falls.
+
+75
+00:05:16,334 --> 00:05:22,846
+Now attack every test digit at once, pushing each one away from its true label.
+
+76
+00:05:22,866 --> 00:05:26,236
+Accuracy falls from 98.9 percent to 30.8.
+
+77
+00:05:26,706 --> 00:05:29,227
+And here is the strangest part.
+
+78
+00:05:29,247 --> 00:05:33,571
+Random noise of exactly the same size barely matters:
+
+79
+00:05:33,591 --> 00:05:39,144
+accuracy stays at 95.3 percent. The attack is not loud. It is aimed.
+
+80
+00:05:39,614 --> 00:05:42,989
+Why does it work? The score of a class is, roughly,
+
+81
+00:05:43,009 --> 00:05:45,785
+a weighted sum over all sixty four pixels.
+
+82
+00:05:45,805 --> 00:05:50,711
+The attack nudges every pixel in exactly the direction its weight prefers.
+
+83
+00:05:51,181 --> 00:05:54,451
+Each nudge is tiny, but they all push the same way,
+
+84
+00:05:54,471 --> 00:05:59,031
+and sixty four tiny pushes in the same direction add up to a big shove.
+
+85
+00:05:59,051 --> 00:06:03,159
+Random noise pushes in random directions, and the pushes cancel.
+
+86
+00:06:03,629 --> 00:06:09,195
+Real images have hundreds of thousands of pixels, so the effect is even stronger.
+
+87
+00:06:09,215 --> 00:06:14,987
+In 2014, researchers turned a photo of a panda into a gibbon, in the network's eyes,
+
+88
+00:06:15,007 --> 00:06:17,332
+with a change no person could see.
+
+89
+00:06:17,802 --> 00:06:18,200
+Later,
+
+90
+00:06:18,220 --> 00:06:23,770
+small stickers on a real stop sign made a vision system read it as a speed limit
+
+91
+00:06:23,790 --> 00:06:28,783
+sign. This matters for self driving cars, face unlock and medical scans.
+
+92
+00:06:30,203 --> 00:06:35,232
+Can we defend? The simplest strong defense is to attack yourself. While training,
+
+93
+00:06:35,252 --> 00:06:40,218
+create attacked copies of every batch and teach the network the right answer for
+
+94
+00:06:40,238 --> 00:06:42,649
+them too. This is adversarial training.
+
+95
+00:06:43,119 --> 00:06:47,987
+Same architecture, same 16 kernels, trained this new way.
+
+96
+00:06:48,007 --> 00:06:53,817
+On clean digits it still scores 98.3 percent. Under the same attack,
+
+97
+00:06:53,837 --> 00:06:57,676
+accuracy is now 62.2 percent instead of 30.8.
+
+98
+00:06:58,146 --> 00:07:04,149
+And our three to nine attack? Before, it worked on 15 of 28 threes. Now only 5.
+
+99
+00:07:04,619 --> 00:07:06,112
+Better, but not solved.
+
+100
+00:07:06,132 --> 00:07:10,914
+Making networks truly robust is still one of the big open problems in AI.
+
+101
+00:07:10,934 --> 00:07:14,794
+When you hear that a model is ninety nine percent accurate,
+
+102
+00:07:14,814 --> 00:07:17,886
+the honest follow up question is: against whom?
+
+103
+00:07:19,306 --> 00:07:23,766
+In the code, the key function is the gradient with respect to the input.
+
+104
+00:07:23,786 --> 00:07:28,494
+It is backpropagation run one layer further, all the way down to the pixels.
+
+105
+00:07:28,964 --> 00:07:33,305
+The attack is a short loop: compute the gradient for the target class,
+
+106
+00:07:33,325 --> 00:07:35,859
+step against it by a fraction of epsilon,
+
+107
+00:07:35,879 --> 00:07:38,663
+and clip so no pixel moves more than epsilon.
+
+108
+00:07:39,133 --> 00:07:42,433
+Run it, and it prints exactly the story we just watched.
+
+109
+00:07:43,853 --> 00:07:47,513
+Recap. One: the network taught itself edge detectors.
+
+110
+00:07:47,533 --> 00:07:51,680
+Kernel 10 is 89 percent similar to the one we built by hand.
+
+111
+00:07:52,150 --> 00:07:54,891
+Two: when we asked the network to dream,
+
+112
+00:07:54,911 --> 00:07:59,446
+it was 100.0 percent sure of images that look nothing like digits.
+
+113
+00:07:59,466 --> 00:08:01,378
+It sees differently from us.
+
+114
+00:08:01,848 --> 00:08:02,384
+Three:
+
+115
+00:08:02,404 --> 00:08:09,432
+an aimed change of at most 0.15 per pixel dropped accuracy from 98.9 to 30.8
+
+116
+00:08:09,452 --> 00:08:14,347
+percent. Training on attacks brought it back to 62.2.
+
+117
+00:08:14,817 --> 00:08:17,529
+Homework, and it is a thinking question.
+
+118
+00:08:17,549 --> 00:08:21,832
+Random noise of the same size kept the network at 95.3 percent,
+
+119
+00:08:21,852 --> 00:08:25,861
+but the aimed attack dropped it to 30.8. In your own words:
+
+120
+00:08:25,881 --> 00:08:30,096
+why does the attack hurt so much more? Answer in the comments.
+
+121
+00:08:31,516 --> 00:08:35,666
+That closes part four. Next, part five: networks that remember.
+
+122
+00:08:35,686 --> 00:08:39,969
+Our hero network gets a memory loop and learns to read sequences.
+
+123
+00:08:39,989 --> 00:08:43,212
+Subscribe and tap the bell so you do not miss it.

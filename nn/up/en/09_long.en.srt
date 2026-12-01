@@ -1,0 +1,471 @@
+1
+00:00:00,870 --> 00:00:06,342
+43 lines of Python. No machine learning library, only NumPy. And by the end,
+
+2
+00:00:06,362 --> 00:00:12,124
+our network solves the problem that froze neural network research for almost two
+
+3
+00:00:12,144 --> 00:00:12,702
+decades.
+
+4
+00:00:13,172 --> 00:00:18,743
+Four inputs, four right answers. Zero, one, one, zero. No tricks and no shortcuts,
+
+5
+00:00:18,763 --> 00:00:24,266
+just the math from the last three episodes. Today you will watch it happen, live,
+
+6
+00:00:24,286 --> 00:00:25,630
+one epoch at a time.
+
+7
+00:00:29,700 --> 00:00:34,343
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:35,763 --> 00:00:41,050
+Last time we ran backpropagation by hand. One step cut the loss by ten percent.
+
+9
+00:00:41,070 --> 00:00:46,088
+But training on a single input taught the network to say yes to everything.
+
+10
+00:00:46,558 --> 00:00:52,539
+First, the homework. For one one, y is 0.5021 and the target is zero.
+
+11
+00:00:52,559 --> 00:00:59,410
+The delta is 0.5021 times 0.5021 times 0.4979, which is 0.1255. It is positive,
+
+12
+00:00:59,430 --> 00:01:06,281
+so the output bias must go down, pushing the answer toward zero. Exactly right.
+
+13
+00:01:07,701 --> 00:01:12,679
+Every neural network library, however big, has the same four parts at its heart.
+
+14
+00:01:12,699 --> 00:01:16,366
+A way to hold the weights. A forward pass. A backward pass.
+
+15
+00:01:16,386 --> 00:01:20,739
+And a step that updates the weights. We will write each one ourselves.
+
+16
+00:01:21,209 --> 00:01:24,398
+We wrap them in a Python class called NeuralNetwork.
+
+17
+00:01:24,418 --> 00:01:29,397
+A class is just a box that keeps the weights together with the functions that use
+
+18
+00:01:29,417 --> 00:01:29,706
+them.
+
+19
+00:01:31,126 --> 00:01:32,762
+Part one, the constructor.
+
+20
+00:01:32,782 --> 00:01:36,519
+It receives the starting weights and stores them as arrays.
+
+21
+00:01:36,539 --> 00:01:39,002
+We pass in our hero's familiar numbers,
+
+22
+00:01:39,022 --> 00:01:42,377
+so you can check every step against earlier episodes.
+
+23
+00:01:42,847 --> 00:01:46,368
+Part two, forward. It is episode six in three lines:
+
+24
+00:01:46,388 --> 00:01:50,657
+mix and bend for the hidden layer, mix and bend for the output.
+
+25
+00:01:50,677 --> 00:01:53,585
+Notice that X holds one column per example,
+
+26
+00:01:53,605 --> 00:01:56,513
+so all four XOR inputs go through together.
+
+27
+00:01:56,983 --> 00:02:00,874
+Part three, backward. This is episode eight: the output delta,
+
+28
+00:02:00,894 --> 00:02:04,848
+then the hidden deltas, then the gradients. One change matters.
+
+29
+00:02:04,868 --> 00:02:08,065
+Each gradient is now summed over all four examples,
+
+30
+00:02:08,085 --> 00:02:12,102
+so every input gets a vote on which way each weight should move.
+
+31
+00:02:12,572 --> 00:02:17,487
+That is the cure for last episode's mistake. Zero zero pulls the output down,
+
+32
+00:02:17,507 --> 00:02:18,833
+one zero pulls it up,
+
+33
+00:02:18,853 --> 00:02:23,704
+and the weights move in the direction that is best for all of them together.
+
+34
+00:02:24,174 --> 00:02:29,901
+Here are the actual numbers for one weight, v one, at the very start.
+
+35
+00:02:29,921 --> 00:02:35,481
+Zero zero wants it to change by 0.0701. Zero one says minus 0.0542.
+
+36
+00:02:35,501 --> 00:02:41,644
+One zero says minus 0.0725, the same number we found by hand last episode.
+
+37
+00:02:41,664 --> 00:02:45,725
+One one says 0.0690. Added together: only 0.0123.
+
+38
+00:02:46,195 --> 00:02:50,926
+It is a tug of war. The inputs pull in opposite directions and almost cancel.
+
+39
+00:02:50,946 --> 00:02:52,530
+Keep that picture in mind,
+
+40
+00:02:52,550 --> 00:02:56,787
+because in a minute it will explain something strange about training.
+
+41
+00:02:57,257 --> 00:03:00,951
+Part four, the step. Every weight moves against its gradient,
+
+42
+00:03:00,971 --> 00:03:03,326
+scaled by the learning rate. Two lines.
+
+43
+00:03:03,796 --> 00:03:08,801
+And finally the training loop. Forward, measure the loss, backward, step.
+
+44
+00:03:08,821 --> 00:03:13,413
+Repeat 5000 times. Each full pass over the data is called an epoch.
+
+45
+00:03:13,883 --> 00:03:19,279
+At the bottom: the four XOR inputs, the targets, our hero's starting weights,
+
+46
+00:03:19,299 --> 00:03:22,515
+a learning rate of 0.5, and one call to train.
+
+47
+00:03:23,935 --> 00:03:28,769
+Here are the four points of XOR. Cyan should be one, coral should be zero.
+
+48
+00:03:28,789 --> 00:03:33,557
+The background shows what the network answers at every spot of the plane.
+
+49
+00:03:33,577 --> 00:03:34,606
+Let's press run.
+
+50
+00:03:35,076 --> 00:03:37,695
+At first, almost nothing happens.
+
+51
+00:03:37,715 --> 00:03:43,294
+After a thousand epochs the loss has only moved from 0.1257 to 0.1249.
+
+52
+00:03:43,314 --> 00:03:48,653
+The whole plane is a grey shade of maybe. The network is searching,
+
+53
+00:03:48,673 --> 00:03:51,292
+and the slopes it feels are tiny.
+
+54
+00:03:51,762 --> 00:03:57,090
+This flat stretch is called a plateau. Ours lasts about 1576 epochs.
+
+55
+00:03:57,110 --> 00:04:03,540
+Many beginners stop training right here and decide their network is broken. Don't.
+
+56
+00:04:03,560 --> 00:04:04,641
+Keep watching.
+
+57
+00:04:05,111 --> 00:04:10,041
+Why the plateau? Remember the tug of war. With all four outputs near one half,
+
+58
+00:04:10,061 --> 00:04:14,483
+the inputs pull against each other, and the summed gradients are tiny.
+
+59
+00:04:14,503 --> 00:04:18,608
+After the first epoch, the loss moved from 0.1257 to just 0.1256.
+
+60
+00:04:18,628 --> 00:04:22,480
+The network creeps until one hidden neuron commits to a side.
+
+61
+00:04:22,500 --> 00:04:24,193
+Then the tug of war is won.
+
+62
+00:04:24,663 --> 00:04:30,140
+And then it breaks. The loss plunges. By epoch two thousand it is 0.0486.
+
+63
+00:04:30,160 --> 00:04:36,240
+Two lines appear in the background and fold the plane into a band. At epoch 1970,
+
+64
+00:04:36,260 --> 00:04:40,683
+for the first time, all four answers are on the right side.
+
+65
+00:04:41,153 --> 00:04:46,260
+After that the network only sharpens its confidence.
+
+66
+00:04:46,280 --> 00:04:51,090
+The loss drops below one hundredth at epoch 2215,
+
+67
+00:04:51,110 --> 00:04:54,541
+and after 5000 epochs it is 0.0005.
+
+68
+00:04:55,011 --> 00:04:58,294
+How much does the learning rate matter? With 0.5,
+
+69
+00:04:58,314 --> 00:05:02,944
+it took 1970 epochs to get all four right. Drop it to zero point one,
+
+70
+00:05:02,964 --> 00:05:08,538
+and it takes 9829. Raise it to two, and it takes only 496. Same network, same data,
+
+71
+00:05:08,558 --> 00:05:13,391
+a twenty times difference. Episode eleven is all about choosing it well.
+
+72
+00:05:13,861 --> 00:05:24,155
+Here are the final answers. For zero zero, 0.031. For zero one, 0.964. For one zero,
+
+73
+00:05:24,175 --> 00:05:28,943
+0.971. For one one, 0.028. XOR, solved.
+
+74
+00:05:30,363 --> 00:05:34,096
+Let's open the box. The weights have grown a lot.
+
+75
+00:05:34,116 --> 00:05:38,232
+Hidden neuron one now has weights 5.90 and minus 5.89.
+
+76
+00:05:38,252 --> 00:05:44,129
+The output weights are 8.39 and minus 8.14. Thick wires mean strong opinions.
+
+77
+00:05:44,149 --> 00:05:48,035
+The timid weights we started with have become bold.
+
+78
+00:05:48,505 --> 00:05:52,968
+Now look at what each hidden neuron says for the four inputs.
+
+79
+00:05:52,988 --> 00:05:58,700
+Hidden one is almost off everywhere, except for one zero, where it says 0.932.
+
+80
+00:05:58,720 --> 00:06:04,652
+Hidden two is almost on everywhere, except for zero one, where it drops to 0.067.
+
+81
+00:06:05,122 --> 00:06:08,801
+So each hidden neuron learned to spot one special corner.
+
+82
+00:06:08,821 --> 00:06:13,928
+Each one draws its own straight line. The output neuron combines the two lines,
+
+83
+00:06:13,948 --> 00:06:18,535
+and the area between them becomes the yes region. Two simple detectors,
+
+84
+00:06:18,555 --> 00:06:22,234
+one clever decision. That is the power of a hidden layer.
+
+85
+00:06:22,704 --> 00:06:25,325
+And the background is not decoration.
+
+86
+00:06:25,345 --> 00:06:30,822
+It is the network's answer for points it has never seen. Try zero point nine,
+
+87
+00:06:30,842 --> 00:06:36,748
+zero point one: it says 0.923, yes. Try zero point nine five, zero point nine five:
+
+88
+00:06:36,768 --> 00:06:41,031
+it says 0.028, no. It learned a rule, not just four answers.
+
+89
+00:06:41,501 --> 00:06:43,835
+By the way, XOR is not just a puzzle.
+
+90
+00:06:43,855 --> 00:06:48,671
+In digital communications it is the parity check: XOR the bits of a message,
+
+91
+00:06:48,691 --> 00:06:51,343
+and the receiver can detect a flipped bit.
+
+92
+00:06:51,363 --> 00:06:55,797
+Our little network just learned the logic gate behind error detection.
+
+93
+00:06:56,267 --> 00:07:01,022
+Notice something else: nobody told the network to build these detectors.
+
+94
+00:07:01,042 --> 00:07:05,665
+We only gave it examples and a loss. The features invented themselves.
+
+95
+00:07:05,685 --> 00:07:10,241
+That is what Rumelhart, Hinton and Williams showed the world in 1986.
+
+96
+00:07:11,661 --> 00:07:15,380
+Now a warning. Our hero's starting weights were lucky.
+
+97
+00:07:15,400 --> 00:07:20,435
+I trained the same network from 40 different random starts. In 9 of them,
+
+98
+00:07:20,455 --> 00:07:24,035
+it never solved XOR, even after ten thousand epochs.
+
+99
+00:07:24,505 --> 00:07:29,822
+Here is one of them. Its loss froze at 0.0627. Two of the points are perfect,
+
+100
+00:07:29,842 --> 00:07:32,734
+but the other two sit at exactly one half.
+
+101
+00:07:32,754 --> 00:07:36,823
+The network fell into a valley that is not the deepest one.
+
+102
+00:07:36,843 --> 00:07:38,695
+We call it a local minimum.
+
+103
+00:07:39,165 --> 00:07:41,795
+The simplest fix is a little extra room.
+
+104
+00:07:41,815 --> 00:07:45,173
+Give the hidden layer three neurons instead of two,
+
+105
+00:07:45,193 --> 00:07:48,087
+and only 1 of the same 40 starts gets stuck.
+
+106
+00:07:48,107 --> 00:07:51,863
+More neurons give the loss landscape more paths downhill.
+
+107
+00:07:52,333 --> 00:07:55,590
+We will meet this problem again, and better cures for it,
+
+108
+00:07:55,610 --> 00:08:00,305
+like smarter starting weights and smarter optimizers, in part three of the series.
+
+109
+00:08:01,725 --> 00:08:06,873
+Recap. One: a neural network is four parts, weights, forward, backward and step,
+
+110
+00:08:06,893 --> 00:08:11,718
+and ours fits in 43 lines. Two: summing the gradients over all four inputs,
+
+111
+00:08:11,738 --> 00:08:15,981
+our network solved XOR at epoch 1970, after a long plateau. Three:
+
+112
+00:08:16,001 --> 00:08:20,503
+each hidden neuron learned its own line, and the output combined them.
+
+113
+00:08:20,973 --> 00:08:26,069
+Homework: our trained network never saw the point zero point five, zero point five,
+
+114
+00:08:26,089 --> 00:08:30,692
+right in the middle. Run forward on it. What does the network say, and why?
+
+115
+00:08:32,112 --> 00:08:37,288
+Next time, the same class learns to read handwritten digits: sixty four pixels in,
+
+116
+00:08:37,308 --> 00:08:40,203
+ten answers out. And we will test it honestly,
+
+117
+00:08:40,223 --> 00:08:44,765
+on digits it has never seen during training. Subscribe and tap the bell,
+
+118
+00:08:44,785 --> 00:08:46,286
+and get your code ready.

@@ -1,0 +1,451 @@
+1
+00:00:00,870 --> 00:00:02,946
+Four points. Two orange, two blue.
+
+2
+00:00:02,966 --> 00:00:08,001
+Draw one straight line that puts the orange on one side and the blue on the other.
+
+3
+00:00:08,021 --> 00:00:10,097
+Pause the video and really try it.
+
+4
+00:00:10,567 --> 00:00:13,226
+Go on, try. You can't. Nobody can.
+
+5
+00:00:13,246 --> 00:00:19,686
+And in 1969 this tiny puzzle helped freeze neural network research for more than a
+
+6
+00:00:19,706 --> 00:00:20,238
+decade.
+
+7
+00:00:20,708 --> 00:00:24,592
+Today you will see why, prove it in four lines of algebra,
+
+8
+00:00:24,612 --> 00:00:29,236
+and then beat it with one simple idea that every modern network uses.
+
+9
+00:00:33,306 --> 00:00:37,949
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+10
+00:00:39,369 --> 00:00:43,372
+Previously, the perceptron learned on its own: when it is wrong,
+
+11
+00:00:43,392 --> 00:00:47,081
+each weight moves by eta, times the error, times its input.
+
+12
+00:00:47,101 --> 00:00:51,230
+And if a line can separate the data, it is guaranteed to find one.
+
+13
+00:00:51,700 --> 00:00:58,363
+Homework: the student four and four. z is zero point seven, so it says pass,
+
+14
+00:00:58,383 --> 00:01:05,662
+but they failed. The error is minus one. So w one becomes -0.2, w two becomes -1.2,
+
+15
+00:01:05,682 --> 00:01:07,948
+and the bias becomes -0.3.
+
+16
+00:01:09,368 --> 00:01:13,543
+Let's start with two easy problems. Inputs are zero or one.
+
+17
+00:01:13,563 --> 00:01:17,453
+The AND gate outputs one only when both inputs are one.
+
+18
+00:01:17,923 --> 00:01:23,578
+One perceptron does it easily: weights one and one, bias minus one point five.
+
+19
+00:01:23,598 --> 00:01:27,507
+Only the corner one, one reaches zero. One line, done.
+
+20
+00:01:27,977 --> 00:01:32,361
+OR outputs one when at least one input is one. Same weights,
+
+21
+00:01:32,381 --> 00:01:37,866
+but a bias of minus zero point five. The line slides down. Again, one line.
+
+22
+00:01:39,286 --> 00:01:44,458
+Now XOR, the exclusive or. It outputs one when the inputs are different,
+
+23
+00:01:44,478 --> 00:01:50,298
+and zero when they are the same. Zero, zero gives zero. Zero, one gives one. One,
+
+24
+00:01:50,318 --> 00:01:52,894
+zero gives one. One, one gives zero.
+
+25
+00:01:53,364 --> 00:01:58,628
+It is everywhere: comparing two bits, checking parity, even the simplest encryption.
+
+26
+00:01:58,648 --> 00:02:03,534
+But look at the picture. The ones sit on one diagonal, the zeros on the other.
+
+27
+00:02:04,004 --> 00:02:08,750
+Here is what makes XOR special. Neither input alone tells you anything.
+
+28
+00:02:08,770 --> 00:02:14,188
+Knowing x one is one says nothing about the answer. Only the combination matters.
+
+29
+00:02:14,208 --> 00:02:18,551
+And a single neuron can only weigh each input separately and add.
+
+30
+00:02:19,021 --> 00:02:21,997
+Spin a line all the way around and count.
+
+31
+00:02:22,017 --> 00:02:26,894
+The best any single line can ever do is 3 out of 4. Never all four.
+
+32
+00:02:28,314 --> 00:02:32,015
+Counting tries is not a proof. So let's prove it.
+
+33
+00:02:32,035 --> 00:02:37,482
+Suppose some perceptron with weights w one, w two and bias b solves XOR.
+
+34
+00:02:37,502 --> 00:02:39,760
+Write what each point demands.
+
+35
+00:02:40,230 --> 00:02:45,531
+Zero, zero must give zero, so b is negative. Zero, one must give one,
+
+36
+00:02:45,551 --> 00:02:50,003
+so w two plus b is at least zero. One, zero must give one,
+
+37
+00:02:50,023 --> 00:02:52,548
+so w one plus b is at least zero.
+
+38
+00:02:53,018 --> 00:02:58,481
+And one, one must give zero, so w one plus w two plus b is negative.
+
+39
+00:02:58,951 --> 00:03:04,962
+Now add lines two and three: w one plus w two plus two b is at least zero.
+
+40
+00:03:04,982 --> 00:03:10,992
+Move one b to the other side: w one plus w two plus b is at least minus b.
+
+41
+00:03:11,012 --> 00:03:14,415
+But b is negative, so minus b is positive.
+
+42
+00:03:14,885 --> 00:03:20,122
+So w one plus w two plus b is positive, and also negative, at the same time.
+
+43
+00:03:20,142 --> 00:03:24,963
+Impossible. No weights exist. A single perceptron can never solve XOR.
+
+44
+00:03:24,983 --> 00:03:30,773
+That is a proof, and it is airtight. No amount of training, no clever learning rate,
+
+45
+00:03:30,793 --> 00:03:32,087
+can ever change it.
+
+46
+00:03:33,507 --> 00:03:38,800
+In 1969, Marvin Minsky and Seymour Papert published a book called Perceptrons.
+
+47
+00:03:38,820 --> 00:03:44,522
+With careful math like this, they showed what single layer perceptrons could not do.
+
+48
+00:03:44,992 --> 00:03:47,562
+They knew that stacking layers could help,
+
+49
+00:03:47,582 --> 00:03:51,570
+but nobody knew how to train such networks. The excitement faded,
+
+50
+00:03:51,590 --> 00:03:55,886
+money moved elsewhere, and neural networks entered a long cold period,
+
+51
+00:03:55,906 --> 00:03:57,551
+often called the AI winter.
+
+52
+00:03:58,971 --> 00:04:02,905
+Here is the way out. One line can't do it. But what about two lines?
+
+53
+00:04:03,375 --> 00:04:09,331
+The first line is our OR neuron. The second is its opposite partner, NAND: not both.
+
+54
+00:04:09,351 --> 00:04:13,670
+The ones of XOR are exactly the points between the two lines:
+
+55
+00:04:13,690 --> 00:04:15,662
+OR is true and NAND is true.
+
+56
+00:04:16,132 --> 00:04:21,025
+So we build a network. Two neurons look at the inputs: one is OR, one is NAND.
+
+57
+00:04:21,045 --> 00:04:24,489
+A third neuron looks at their answers and computes AND.
+
+58
+00:04:24,509 --> 00:04:28,709
+The middle neurons are hidden: we never see their outputs directly.
+
+59
+00:04:28,729 --> 00:04:30,158
+This is a hidden layer.
+
+60
+00:04:30,628 --> 00:04:35,910
+Meet the hero network of this series: two inputs, two hidden neurons, one output.
+
+61
+00:04:35,930 --> 00:04:39,444
+Two, two, one. It will stay with us for many episodes.
+
+62
+00:04:40,864 --> 00:04:44,935
+Let's check it by hand. The OR neuron: weights one and one,
+
+63
+00:04:44,955 --> 00:04:50,275
+bias minus zero point five. The NAND neuron: weights minus one and minus one,
+
+64
+00:04:50,295 --> 00:04:55,823
+bias one point five. The output: weights one and one, bias minus one point five.
+
+65
+00:04:56,293 --> 00:05:01,214
+Input zero, zero. OR gives z of minus zero point five: zero.
+
+66
+00:05:01,234 --> 00:05:07,390
+NAND gives one point five: one. Output: zero plus one minus one point five,
+
+67
+00:05:07,410 --> 00:05:10,437
+minus zero point five. Zero. Correct.
+
+68
+00:05:10,907 --> 00:05:17,576
+Input zero, one. OR: zero point five, so one. NAND: zero point five, so one. Output:
+
+69
+00:05:17,596 --> 00:05:23,309
+one plus one minus one point five is zero point five. One. Correct. One,
+
+70
+00:05:23,329 --> 00:05:25,618
+zero is the same by symmetry.
+
+71
+00:05:26,088 --> 00:05:32,581
+Input one, one. OR: one point five, so one. NAND: minus zero point five, so zero.
+
+72
+00:05:32,601 --> 00:05:39,093
+Output: one plus zero minus one point five, minus zero point five. Zero. Correct.
+
+73
+00:05:39,113 --> 00:05:41,023
+All four. XOR is solved.
+
+74
+00:05:42,443 --> 00:05:47,595
+Why does this work? Look at the problem through the eyes of the hidden neurons.
+
+75
+00:05:47,615 --> 00:05:53,095
+Instead of x one and x two, plot each input at its new coordinates: h one and h two.
+
+76
+00:05:53,565 --> 00:05:57,834
+Zero, zero moves to zero, one. One, one moves to one, zero.
+
+77
+00:05:57,854 --> 00:06:01,687
+And both of the ones land on the same spot, one, one.
+
+78
+00:06:01,707 --> 00:06:06,049
+Suddenly the points are easy to separate with a single line.
+
+79
+00:06:06,519 --> 00:06:11,079
+That is the real power of a hidden layer. It bends and folds the space,
+
+80
+00:06:11,099 --> 00:06:15,079
+so that a hard problem becomes an easy one for the next layer.
+
+81
+00:06:15,099 --> 00:06:18,175
+Every deep network does this, layer after layer.
+
+82
+00:06:19,595 --> 00:06:23,003
+In code, first we give one perceptron a fair chance.
+
+83
+00:06:23,023 --> 00:06:27,157
+We train it on XOR for a hundred epochs with our learning rule.
+
+84
+00:06:27,627 --> 00:06:31,875
+It never settles. After 100 epochs it gets just 2 of 4 right.
+
+85
+00:06:31,895 --> 00:06:35,723
+The line keeps jumping, exactly as the proof predicted.
+
+86
+00:06:36,193 --> 00:06:42,494
+Then the two layer network with our hand chosen weights, three step neurons. Run it:
+
+87
+00:06:42,514 --> 00:06:45,053
+zero, one, one, zero. Perfect XOR.
+
+88
+00:06:46,473 --> 00:06:49,677
+But be honest: who picked those hidden weights? We did,
+
+89
+00:06:49,697 --> 00:06:53,195
+by thinking about OR and NAND. For four points that is fine.
+
+90
+00:06:53,215 --> 00:06:57,826
+For a network reading handwriting, with thousands of weights, it is impossible.
+
+91
+00:06:58,296 --> 00:07:00,373
+And our perceptron rule can't help,
+
+92
+00:07:00,393 --> 00:07:04,028
+because a hidden neuron has no target answer to compare with.
+
+93
+00:07:04,048 --> 00:07:07,084
+To train hidden layers we need two new ingredients:
+
+94
+00:07:07,104 --> 00:07:12,118
+a smooth activation instead of the hard step, and a way to pass the blame backwards.
+
+95
+00:07:12,138 --> 00:07:13,556
+That is backpropagation.
+
+96
+00:07:14,026 --> 00:07:18,586
+Here is our hero network with the starting weights we will train later in the
+
+97
+00:07:18,606 --> 00:07:22,452
+series: zero point five, minus zero point four, zero point three,
+
+98
+00:07:22,472 --> 00:07:24,653
+zero point eight in the hidden layer,
+
+99
+00:07:24,673 --> 00:07:29,649
+and zero point seven and minus zero point six at the output. Remember these numbers,
+
+100
+00:07:29,669 --> 00:07:32,266
+because soon the network will learn its own.
+
+101
+00:07:33,686 --> 00:07:36,582
+Recap. One: XOR outputs one when the inputs differ,
+
+102
+00:07:36,602 --> 00:07:39,727
+and no single line can separate it. The best is 3 of 4,
+
+103
+00:07:39,747 --> 00:07:43,101
+and four inequalities prove it is impossible. Two: in 1969,
+
+104
+00:07:43,121 --> 00:07:47,447
+Minsky and Papert made this limit famous, and the AI winter followed. Three:
+
+105
+00:07:47,467 --> 00:07:51,050
+a hidden layer of two neurons, OR and NAND, plus an AND output,
+
+106
+00:07:51,070 --> 00:07:53,623
+solves XOR perfectly, by reshaping the space.
+
+107
+00:07:54,093 --> 00:07:58,579
+Homework. In our XOR network, change only the output neuron's bias,
+
+108
+00:07:58,599 --> 00:08:02,009
+from minus one point five to minus zero point five.
+
+109
+00:08:02,029 --> 00:08:06,986
+Compute the output for all four inputs. What does the network compute now?
+
+110
+00:08:07,006 --> 00:08:08,600
+Tell me in the comments.
+
+111
+00:08:09,070 --> 00:08:13,333
+Next episode: activation functions. Why the hard step has to go,
+
+112
+00:08:13,353 --> 00:08:18,621
+why stacking layers without a bend is useless, and the curves that replaced it:
+
+113
+00:08:18,641 --> 00:08:22,034
+sigmoid, tanh and ReLU. Subscribe and tap the bell.

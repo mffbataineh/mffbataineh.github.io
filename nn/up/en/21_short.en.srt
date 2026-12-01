@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:03,872
+Same three numbers. Different order. Different answer. How?
+
+2
+00:00:03,892 --> 00:00:05,336
+This network has a memory.
+
+3
+00:00:05,806 --> 00:00:09,469
+The trick: feed the hidden layer back into itself.
+
+4
+00:00:09,489 --> 00:00:14,256
+h t equals tanh of W times the old h, plus U times the new input.
+
+5
+00:00:14,726 --> 00:00:22,422
+Feed one, two, three, and the output is 1.712. Feed three, two, one, and it is 1.25.
+
+6
+00:00:22,892 --> 00:00:28,227
+But the memory is short: thirty steps back, the gradient is only 0.01.
+
+7
+00:00:28,247 --> 00:00:30,369
+Full episode on the channel.
+
+8
+00:00:30,839 --> 00:00:34,510
+Next episode: the LSTM, the cell that fixed this problem.
+
+9
+00:00:34,530 --> 00:00:37,618
+Subscribe and tap the bell so you don't miss it.

@@ -1,0 +1,487 @@
+1
+00:00:00,870 --> 00:00:05,085
+Your phone finds the edges of your face in a few milliseconds.
+
+2
+00:00:05,105 --> 00:00:07,680
+No one wrote a rule for eyes or noses.
+
+3
+00:00:08,150 --> 00:00:12,028
+It all starts with nine numbers in a tiny three by three grid,
+
+4
+00:00:12,048 --> 00:00:13,725
+sliding across the picture.
+
+5
+00:00:14,195 --> 00:00:17,344
+Today you will do it by hand, every multiplication,
+
+6
+00:00:17,364 --> 00:00:20,700
+and you will see edges appear out of plain arithmetic.
+
+7
+00:00:24,770 --> 00:00:29,413
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:29,883 --> 00:00:35,310
+This is episode seventeen, and it opens a new part of the series: networks that see.
+
+9
+00:00:35,780 --> 00:00:38,753
+Last time I left you a question. Here is the answer.
+
+10
+00:00:39,223 --> 00:00:43,623
+The answer is on the screen. Pause for a moment and compare it with yours.
+
+11
+00:00:43,643 --> 00:00:47,088
+Then let us start something new: teaching networks to see.
+
+12
+00:00:48,508 --> 00:00:53,550
+Our hero network reads digits by looking at all sixty four pixels at once.
+
+13
+00:00:53,570 --> 00:00:57,312
+Every pixel gets its own weight to every hidden neuron.
+
+14
+00:00:57,782 --> 00:01:01,380
+For a real photo that idea explodes.
+
+15
+00:01:01,400 --> 00:01:09,621
+A small 28 by 28 image connected densely to a layer of the same size needs 614,656
+
+16
+00:01:09,641 --> 00:01:10,425
+weights.
+
+17
+00:01:10,895 --> 00:01:15,208
+Worse, shift the digit one pixel to the right and, to a dense network,
+
+18
+00:01:15,228 --> 00:01:20,161
+it is a brand new picture. It must learn the same shape again in every position.
+
+19
+00:01:20,631 --> 00:01:25,296
+Your eyes do not work like that. An edge is an edge, wherever it sits.
+
+20
+00:01:25,316 --> 00:01:28,776
+Convolution builds that idea right into the network.
+
+21
+00:01:30,196 --> 00:01:34,635
+Here is our image: five by five pixels. Each number is a brightness.
+
+22
+00:01:34,655 --> 00:01:36,078
+Bigger means brighter.
+
+23
+00:01:36,548 --> 00:01:40,183
+Look closely. The left side is bright and the right side is dark.
+
+24
+00:01:40,203 --> 00:01:42,489
+Somewhere in the middle there is an edge.
+
+25
+00:01:42,959 --> 00:01:47,992
+And here is the kernel, also called a filter: a three by three grid of weights.
+
+26
+00:01:48,012 --> 00:01:52,021
+Ones on the left, zeros in the middle, minus ones on the right.
+
+27
+00:01:52,491 --> 00:01:56,559
+The rule is simple. Place the kernel on a patch of the image,
+
+28
+00:01:56,579 --> 00:02:00,446
+multiply each pair of numbers, then add all nine products.
+
+29
+00:02:00,466 --> 00:02:02,390
+That sum is one output pixel.
+
+30
+00:02:02,860 --> 00:02:06,827
+Then slide one step and repeat. Same nine weights, every position.
+
+31
+00:02:06,847 --> 00:02:08,277
+That is the whole trick.
+
+32
+00:02:09,697 --> 00:02:11,857
+Let us do the first position by hand.
+
+33
+00:02:11,877 --> 00:02:15,922
+The top left three by three patch of the image sits under the kernel.
+
+34
+00:02:16,392 --> 00:02:23,992
+Row one: 1 times 1, 2 times 0, 3 times minus 1. That gives 1, 0, and −3.
+
+35
+00:02:24,462 --> 00:02:29,211
+Row two: 2, 0, −4. Row three: 3, 0, −5.
+
+36
+00:02:29,681 --> 00:02:34,944
+Add all nine: the left column gives 6, the right column takes away 12.
+
+37
+00:02:34,964 --> 00:02:37,133
+The first output pixel is −6.
+
+38
+00:02:37,603 --> 00:02:42,606
+Notice what this kernel really does. It is the left column minus the right column.
+
+39
+00:02:42,626 --> 00:02:46,097
+It measures how much brighter the left is than the right.
+
+40
+00:02:46,567 --> 00:02:52,376
+Slide one step right. Now the left column adds up to 9 and the right column to 2.
+
+41
+00:02:52,396 --> 00:02:53,527
+The output is 7.
+
+42
+00:02:53,997 --> 00:02:58,665
+The kernel keeps sliding, row after row, until the whole output is filled:
+
+43
+00:02:58,685 --> 00:03:00,502
+three by three, nine numbers.
+
+44
+00:03:01,922 --> 00:03:06,273
+This output is called a feature map. Read it like a heat map of edges.
+
+45
+00:03:06,743 --> 00:03:09,613
+The biggest value is 11, in the right column.
+
+46
+00:03:09,633 --> 00:03:13,401
+That is exactly where the bright pixels meet the dark ones.
+
+47
+00:03:13,421 --> 00:03:15,071
+The kernel found the edge.
+
+48
+00:03:15,541 --> 00:03:19,629
+The left column is −6. Negative means the opposite: there,
+
+49
+00:03:19,649 --> 00:03:22,604
+the image gets brighter as you move right.
+
+50
+00:03:23,074 --> 00:03:27,926
+Same arithmetic, new meaning. The network now knows not just what the pixels are,
+
+51
+00:03:27,946 --> 00:03:29,369
+but where things change.
+
+52
+00:03:30,789 --> 00:03:36,172
+So far the kernel moved one pixel at a time. That step size is called the stride.
+
+53
+00:03:36,192 --> 00:03:37,973
+Let us try a stride of two.
+
+54
+00:03:38,443 --> 00:03:44,102
+Now the kernel jumps over every other position. It lands only four times,
+
+55
+00:03:44,122 --> 00:03:48,537
+and the output shrinks to two by two: −6, 11, −6, and 10.
+
+56
+00:03:49,007 --> 00:03:53,705
+A bigger stride means a smaller map and less work. The edge is still there,
+
+57
+00:03:53,725 --> 00:03:55,278
+just at lower resolution.
+
+58
+00:03:55,748 --> 00:03:59,658
+Now the opposite problem. Every convolution shrinks the image,
+
+59
+00:03:59,678 --> 00:04:04,411
+and pixels at the border are visited fewer times than pixels in the center.
+
+60
+00:04:04,881 --> 00:04:10,198
+The fix is padding: add a frame of zeros around the image. With padding of one,
+
+61
+00:04:10,218 --> 00:04:14,116
+the output stays five by five, the same size as the input.
+
+62
+00:04:14,586 --> 00:04:19,968
+All of this fits in one formula. For an image of size n, a kernel of size f,
+
+63
+00:04:19,988 --> 00:04:21,603
+padding p and stride s:
+
+64
+00:04:22,073 --> 00:04:27,389
+Check it on our image: five plus zero minus three, divided by one, plus one,
+
+65
+00:04:27,409 --> 00:04:32,865
+gives 3. With stride two, 2. With padding one, 5. All three match what we saw.
+
+66
+00:04:33,335 --> 00:04:39,660
+A 28 by 28 digit with a three by three kernel and no padding gives 26 by 26.
+
+67
+00:04:39,680 --> 00:04:44,168
+A five by five kernel with padding two keeps it at 28.
+
+68
+00:04:45,588 --> 00:04:50,636
+Now the same thing in Python. The image and the kernel are plain NumPy arrays.
+
+69
+00:04:51,106 --> 00:04:54,573
+The function pads the image, works out the output size,
+
+70
+00:04:54,593 --> 00:04:59,393
+and then two loops visit every position. Look at this line: take the window,
+
+71
+00:04:59,413 --> 00:05:01,168
+multiply by the kernel, sum.
+
+72
+00:05:01,638 --> 00:05:08,436
+Run it, and the printed output matches our hand calculation exactly. Top row: −6, 7,
+
+73
+00:05:08,456 --> 00:05:08,680
+11.
+
+74
+00:05:10,100 --> 00:05:15,322
+Time for a real picture: a little house, 20 by 20 pixels, with a roof, a door,
+
+75
+00:05:15,342 --> 00:05:16,800
+two windows and a sun.
+
+76
+00:05:17,270 --> 00:05:23,219
+Slide our vertical edge kernel over it. Out comes a 18 by 18 feature map. The walls,
+
+77
+00:05:23,239 --> 00:05:26,417
+the door frame and the window sides light up.
+
+78
+00:05:26,887 --> 00:05:30,887
+But look at the roof and the ground line. They are almost gone.
+
+79
+00:05:30,907 --> 00:05:34,333
+A vertical edge detector is blind to horizontal edges.
+
+80
+00:05:34,803 --> 00:05:36,555
+Turn the kernel on its side,
+
+81
+00:05:36,575 --> 00:05:40,984
+so the ones are on top and the minus ones at the bottom. Now the roof,
+
+82
+00:05:41,004 --> 00:05:44,527
+the ground and the window tops shine, with a peak of 24.
+
+83
+00:05:45,947 --> 00:05:50,444
+Edges are only one thing a kernel can find. Change the nine numbers,
+
+84
+00:05:50,464 --> 00:05:52,836
+and you change what the kernel sees.
+
+85
+00:05:53,306 --> 00:05:58,584
+Fill the kernel with one ninth everywhere, and it simply averages the nine pixels.
+
+86
+00:05:58,604 --> 00:06:03,042
+On our first patch the nine values add up to 27, so the average is 3.
+
+87
+00:06:03,062 --> 00:06:07,242
+Run it over the house, and the picture goes soft. That is a blur.
+
+88
+00:06:07,712 --> 00:06:10,677
+Put a five in the center and minus ones around it,
+
+89
+00:06:10,697 --> 00:06:15,393
+and the kernel exaggerates every difference between a pixel and its neighbours.
+
+90
+00:06:15,413 --> 00:06:18,080
+That is the sharpen filter in your photo app.
+
+91
+00:06:18,550 --> 00:06:24,053
+Blur, sharpen, edges. Photo editors have used these exact kernels for decades.
+
+92
+00:06:24,073 --> 00:06:26,814
+Same operation, different nine numbers.
+
+93
+00:06:28,234 --> 00:06:33,797
+So one kernel sees one kind of pattern. Real images have edges at every angle,
+
+94
+00:06:33,817 --> 00:06:35,658
+corners, textures, curves.
+
+95
+00:06:36,128 --> 00:06:41,125
+The fix: use many kernels side by side. Each one produces its own feature map,
+
+96
+00:06:41,145 --> 00:06:43,762
+and the stack of maps is called channels.
+
+97
+00:06:44,232 --> 00:06:48,137
+And here is the real twist. We designed these kernels by hand.
+
+98
+00:06:48,157 --> 00:06:52,948
+A convolutional network does not need us. The nine numbers are just weights,
+
+99
+00:06:52,968 --> 00:06:54,974
+and backpropagation learns them.
+
+100
+00:06:55,444 --> 00:07:01,307
+And they are shared. One kernel is just 9 weights, used at every position.
+
+101
+00:07:01,327 --> 00:07:07,031
+A dense layer doing the same job on our little house would need 129,600.
+
+102
+00:07:07,501 --> 00:07:11,265
+Weight sharing is why convolution is both small and smart.
+
+103
+00:07:11,285 --> 00:07:14,722
+The same edge detector works anywhere in the picture.
+
+104
+00:07:16,142 --> 00:07:18,926
+The idea came from biology. In 1959,
+
+105
+00:07:18,946 --> 00:07:25,156
+Hubel and Wiesel found cells in a cat's visual cortex that fire for edges at one
+
+106
+00:07:25,176 --> 00:07:28,817
+particular angle. They later won a Nobel Prize.
+
+107
+00:07:29,287 --> 00:07:33,469
+In 1980, Kunihiko Fukushima built the Neocognitron,
+
+108
+00:07:33,489 --> 00:07:38,578
+layers of simple and complex cells inspired by that discovery.
+
+109
+00:07:39,048 --> 00:07:39,876
+And in 1989,
+
+110
+00:07:39,896 --> 00:07:45,738
+Yann LeCun trained convolution kernels with backpropagation to read handwritten zip
+
+111
+00:07:45,758 --> 00:07:49,340
+codes. That is the network we will build next time.
+
+112
+00:07:50,760 --> 00:07:56,562
+Let us recap. One: a kernel is a small grid of weights. Multiply, add, slide.
+
+113
+00:07:56,582 --> 00:07:58,830
+Our first output pixel was −6.
+
+114
+00:07:59,300 --> 00:08:04,224
+Two: the feature map shows where the image changes. The biggest value, 11,
+
+115
+00:08:04,244 --> 00:08:08,901
+sat right on the edge. Stride shrinks the map, padding keeps its size.
+
+116
+00:08:09,371 --> 00:08:16,111
+Three: the weights are shared and learned. Nine weights do the job of 129,600.
+
+117
+00:08:16,581 --> 00:08:21,483
+Your homework. A seven by seven image, a three by three kernel, padding one,
+
+118
+00:08:21,503 --> 00:08:26,080
+stride two. What size is the output? Write your answer in the comments.
+
+119
+00:08:26,100 --> 00:08:28,282
+The answer is in the next episode.
+
+120
+00:08:29,702 --> 00:08:34,556
+Next time we add pooling and build a full convolutional network that reads digits
+
+121
+00:08:34,576 --> 00:08:37,564
+better than our dense network. If this helped you,
+
+122
+00:08:37,584 --> 00:08:40,512
+subscribe and tap the bell so you do not miss it.

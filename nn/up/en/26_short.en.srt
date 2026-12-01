@@ -1,0 +1,43 @@
+1
+00:00:00,570 --> 00:00:05,217
+Two neural networks at war. One is a forger. The other is a detective.
+
+2
+00:00:05,687 --> 00:00:09,597
+The real data sits around four. The forger starts at zero.
+
+3
+00:00:09,617 --> 00:00:12,036
+The detective catches it every time.
+
+4
+00:00:12,506 --> 00:00:16,974
+But every catch tells the forger which way to move. Round after round,
+
+5
+00:00:16,994 --> 00:00:19,346
+the fakes slide toward the real ones.
+
+6
+00:00:19,816 --> 00:00:23,831
+After 3,000 rounds, the fakes have mean 4.02.
+
+7
+00:00:23,851 --> 00:00:29,212
+The detective outputs 0.5 for everything. It can only guess.
+
+8
+00:00:29,682 --> 00:00:33,154
+Exactly the one half that theory predicts. That war,
+
+9
+00:00:33,174 --> 00:00:35,370
+scaled up to millions of weights,
+
+10
+00:00:35,390 --> 00:00:39,601
+is how a GAN learns to paint faces of people who never existed.
+
+11
+00:00:39,621 --> 00:00:41,481
+Full episode on the channel.

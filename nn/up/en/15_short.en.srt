@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:05,783
+One hundred percent on training images. 86.4 percent on new ones.
+
+2
+00:00:05,803 --> 00:00:07,474
+This network cheated.
+
+3
+00:00:07,944 --> 00:00:13,200
+It had only sixty examples and eighteen thousand weights, so it memorized them,
+
+4
+00:00:13,220 --> 00:00:17,006
+noise and all. Watch the test loss turn around and climb.
+
+5
+00:00:17,476 --> 00:00:23,952
+Dropout, switching off random neurons, plus stopping at the right moment,
+
+6
+00:00:23,972 --> 00:00:30,803
+lifts it to 88.3 percent. But the real cure? More data. With all 1437 images:
+
+7
+00:00:30,823 --> 00:00:31,960
+97.8 percent.
+
+8
+00:00:32,430 --> 00:00:37,923
+The best regularizer is more data. Full episode, with dropout worked out by hand,
+
+9
+00:00:37,943 --> 00:00:40,850
+on the channel. Subscribe and tap the bell.

@@ -1,0 +1,491 @@
+1
+00:00:00,870 --> 00:00:06,115
+This network scores one hundred percent on its training images. Perfect.
+
+2
+00:00:06,135 --> 00:00:11,307
+Then we show it 360 digits it has never seen, and it gets 86.4 percent.
+
+3
+00:00:11,327 --> 00:00:15,548
+It did not learn to read digits. It memorized the answers.
+
+4
+00:00:16,018 --> 00:00:21,080
+This is overfitting, the most common way a neural network fails in the real world.
+
+5
+00:00:21,100 --> 00:00:24,364
+Today we see it happen, and we fight it with dropout,
+
+6
+00:00:24,384 --> 00:00:26,471
+regularization and early stopping.
+
+7
+00:00:30,541 --> 00:00:35,184
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:36,604 --> 00:00:40,937
+Last time we made deep networks trainable: ReLU, good initialization,
+
+9
+00:00:40,957 --> 00:00:44,344
+and skip connections that give the gradient a highway.
+
+10
+00:00:44,814 --> 00:00:49,647
+The homework: zero point nine to the power fifty is about 0.0052.
+
+11
+00:00:49,667 --> 00:00:55,844
+A factor that looks harmless leaves only about half a percent of the gradient after
+
+12
+00:00:55,864 --> 00:00:56,815
+fifty layers.
+
+13
+00:00:57,285 --> 00:01:00,096
+But a network that trains well can still fail.
+
+14
+00:01:00,116 --> 00:01:03,727
+Because the goal was never to do well on the training data.
+
+15
+00:01:03,747 --> 00:01:06,742
+The goal is to do well on data it has never seen.
+
+16
+00:01:08,162 --> 00:01:13,186
+Start with the simplest example. Here are 10 noisy points that follow a wave.
+
+17
+00:01:13,206 --> 00:01:16,003
+And in grey, new points from the same wave,
+
+18
+00:01:16,023 --> 00:01:18,755
+which the model never sees during fitting.
+
+19
+00:01:19,225 --> 00:01:21,627
+A straight line is too simple.
+
+20
+00:01:21,647 --> 00:01:28,409
+It misses the wave on the training points and on the new ones. Training error 0.423,
+
+21
+00:01:28,429 --> 00:01:31,881
+new data error 0.279. This is underfitting.
+
+22
+00:01:32,351 --> 00:01:38,947
+A curve of degree three follows the wave nicely. Training error 0.038,
+
+23
+00:01:38,967 --> 00:01:43,956
+new data error 0.079. Both small. This is a good fit.
+
+24
+00:01:44,426 --> 00:01:48,336
+And degree nine, with as many knobs as there are points,
+
+25
+00:01:48,356 --> 00:01:53,390
+passes through every single training point. Training error exactly zero.
+
+26
+00:01:53,410 --> 00:01:56,619
+But look between the points: it swings wildly,
+
+27
+00:01:56,639 --> 00:01:59,426
+and the error on new data jumps to 0.76.
+
+28
+00:01:59,896 --> 00:02:02,550
+Engineers have two names for these failures.
+
+29
+00:02:02,570 --> 00:02:05,042
+A model that is too simple has high bias:
+
+30
+00:02:05,062 --> 00:02:08,082
+it is stubbornly wrong in the same way everywhere.
+
+31
+00:02:08,102 --> 00:02:13,187
+A model that is too flexible has high variance: change the training points a little,
+
+32
+00:02:13,207 --> 00:02:15,193
+and its curve changes completely.
+
+33
+00:02:15,663 --> 00:02:17,802
+That is overfitting in one picture.
+
+34
+00:02:17,822 --> 00:02:20,887
+The model is so flexible that it learns the noise,
+
+35
+00:02:20,907 --> 00:02:25,390
+the accidents of this particular data, instead of the pattern underneath.
+
+36
+00:02:25,410 --> 00:02:28,907
+And neural networks are the most flexible models we have.
+
+37
+00:02:30,327 --> 00:02:34,948
+Now with a real network. We give it a tough situation on purpose:
+
+38
+00:02:34,968 --> 00:02:40,518
+only 60 training images, six per digit, and a big hidden layer of 256 neurons.
+
+39
+00:02:40,538 --> 00:02:45,016
+That is more than eighteen thousand weights for sixty examples.
+
+40
+00:02:45,486 --> 00:02:51,546
+We train for 2000 epochs and draw two curves: the loss on the training images,
+
+41
+00:02:51,566 --> 00:02:54,976
+and the loss on 360 test images. Watch them.
+
+42
+00:02:55,446 --> 00:03:00,412
+At first both fall together. The network is learning real patterns. Then,
+
+43
+00:03:00,432 --> 00:03:04,919
+around epoch 267, the test loss stops falling and starts to climb,
+
+44
+00:03:04,939 --> 00:03:08,266
+while the training loss keeps diving toward zero.
+
+45
+00:03:08,736 --> 00:03:15,574
+By the end, the training loss is 0.0017, training accuracy one hundred percent,
+
+46
+00:03:15,594 --> 00:03:19,394
+test loss 0.474, test accuracy 86.4 percent.
+
+47
+00:03:19,414 --> 00:03:25,645
+That growing gap between the two curves is the signature of overfitting.
+
+48
+00:03:27,065 --> 00:03:29,910
+The simplest fix is almost embarrassing.
+
+49
+00:03:29,930 --> 00:03:34,639
+Keep an eye on a set of images that the network does not train on,
+
+50
+00:03:34,659 --> 00:03:39,295
+and stop when their loss stops improving. Here that is epoch 267.
+
+51
+00:03:39,765 --> 00:03:43,301
+At that moment the test accuracy was 88.1 percent,
+
+52
+00:03:43,321 --> 00:03:46,928
+better than the 86.4 we got by training to the end.
+
+53
+00:03:46,948 --> 00:03:49,702
+Training longer made the network worse.
+
+54
+00:03:49,722 --> 00:03:54,680
+Every extra epoch after that point was spent memorizing, not learning.
+
+55
+00:03:55,150 --> 00:03:56,346
+One important rule.
+
+56
+00:03:56,366 --> 00:04:01,275
+The images you use to decide when to stop must not be your final test images,
+
+57
+00:04:01,295 --> 00:04:06,460
+or you are secretly tuning on the test. In practice we split the data three ways:
+
+58
+00:04:06,480 --> 00:04:09,340
+training, validation for decisions like this,
+
+59
+00:04:09,360 --> 00:04:12,221
+and a test set we touch only once at the end.
+
+60
+00:04:13,641 --> 00:04:17,492
+Look again at the wild degree nine curve. To swing like that,
+
+61
+00:04:17,512 --> 00:04:21,553
+it needs enormous coefficients. Overfitted networks are similar:
+
+62
+00:04:21,573 --> 00:04:24,916
+they often grow some huge weights to fit every quirk.
+
+63
+00:04:25,386 --> 00:04:28,504
+So we add a penalty to the loss: lambda over two,
+
+64
+00:04:28,524 --> 00:04:31,130
+times the sum of all the squared weights.
+
+65
+00:04:31,150 --> 00:04:35,741
+Now the network pays a price for every big weight. It can still use one,
+
+66
+00:04:35,761 --> 00:04:38,303
+but only if it really reduces the error.
+
+67
+00:04:38,773 --> 00:04:44,547
+The derivative of that penalty is just lambda times w. So every update becomes:
+
+68
+00:04:44,567 --> 00:04:50,194
+w equals w times one minus eta lambda, minus eta times the gradient. By hand,
+
+69
+00:04:50,214 --> 00:04:54,742
+with w equals 2.0, eta 0.5 and lambda 0.1: the factor is 0.95,
+
+70
+00:04:54,762 --> 00:04:58,482
+so before the gradient even acts, w shrinks to 1.9.
+
+71
+00:04:58,952 --> 00:05:03,050
+That is why L2 is also called weight decay: every step,
+
+72
+00:05:03,070 --> 00:05:08,666
+every weight decays a little toward zero. In our code it is one extra term,
+
+73
+00:05:08,686 --> 00:05:11,287
+plus l2 times W, inside the update.
+
+74
+00:05:11,757 --> 00:05:13,251
+On our sixty images,
+
+75
+00:05:13,271 --> 00:05:18,625
+a small L2 of 0.0003 gives a final test loss of 0.463 instead of 0.474.
+
+76
+00:05:18,645 --> 00:05:22,712
+A small improvement. Honestly, on a problem this tiny,
+
+77
+00:05:22,732 --> 00:05:27,935
+L2 alone does not change much. In big models trained for a long time,
+
+78
+00:05:27,955 --> 00:05:31,568
+weight decay is standard and matters a lot more.
+
+79
+00:05:32,988 --> 00:05:38,099
+Fix number three is the strangest, and one of the most famous. During training,
+
+80
+00:05:38,119 --> 00:05:43,554
+at every step, we switch off random neurons. Each one is dropped with probability p,
+
+81
+00:05:43,574 --> 00:05:44,463
+here one half.
+
+82
+00:05:44,933 --> 00:05:49,890
+By hand. Four hidden neurons output 0.8, 0.3, 0.6 and 0.9.
+
+83
+00:05:49,910 --> 00:05:54,181
+The random mask this step is one, zero, one, zero.
+
+84
+00:05:54,201 --> 00:05:59,930
+The kept ones are multiplied by one over one minus p, which is 2.0,
+
+85
+00:05:59,950 --> 00:06:03,620
+so the layer outputs 1.6, 0.0, 1.2 and 0.0.
+
+86
+00:06:04,090 --> 00:06:06,235
+Why scale up? So that, on average,
+
+87
+00:06:06,255 --> 00:06:11,076
+the next layer receives signals of the same size as when every neuron is on.
+
+88
+00:06:11,096 --> 00:06:14,961
+At test time we switch dropout off and use the whole network.
+
+89
+00:06:15,431 --> 00:06:20,104
+Why does this help? No neuron can rely on one particular partner being there,
+
+90
+00:06:20,124 --> 00:06:23,577
+so every neuron has to learn something useful on its own.
+
+91
+00:06:23,597 --> 00:06:27,112
+It is like a team where anyone might be absent on any day:
+
+92
+00:06:27,132 --> 00:06:30,342
+everyone learns to do the important parts of the job.
+
+93
+00:06:30,812 --> 00:06:34,756
+Dropout was introduced by Geoffrey Hinton's group around 2012,
+
+94
+00:06:34,776 --> 00:06:38,655
+and it helped AlexNet win the ImageNet competition that year.
+
+95
+00:06:38,675 --> 00:06:43,642
+It is a little like training thousands of slightly different networks at once,
+
+96
+00:06:43,662 --> 00:06:45,560
+and averaging them at the end.
+
+97
+00:06:46,030 --> 00:06:49,722
+With dropout of one half, the best test loss reaches 0.379,
+
+98
+00:06:49,742 --> 00:06:54,692
+the lowest of all our runs, at epoch 271. Stopped there, it gives 88.3 percent.
+
+99
+00:06:54,712 --> 00:06:58,404
+Notice that it still overfits if we keep training too long:
+
+100
+00:06:58,424 --> 00:07:01,990
+dropout slows memorizing down, but it does not forbid it.
+
+101
+00:07:02,010 --> 00:07:05,073
+So dropout and early stopping work best together.
+
+102
+00:07:06,493 --> 00:07:12,034
+Here is the twist. All three tricks together moved us by a couple of percent.
+
+103
+00:07:12,054 --> 00:07:16,655
+Now let's do something boring: instead of sixty training images,
+
+104
+00:07:16,675 --> 00:07:18,894
+give the same network all 1437.
+
+105
+00:07:19,364 --> 00:07:24,333
+Test accuracy: 97.8 percent. And training accuracy is 97.2,
+
+106
+00:07:24,353 --> 00:07:27,292
+about the same as the test. No gap.
+
+107
+00:07:27,312 --> 00:07:32,112
+The network simply cannot memorize 1437 images as easily,
+
+108
+00:07:32,132 --> 00:07:36,255
+so it has to learn the real shapes of the digits.
+
+109
+00:07:36,725 --> 00:07:39,709
+More real data is the best regularizer there is.
+
+110
+00:07:39,729 --> 00:07:44,905
+That is why companies spend fortunes collecting data. And when you cannot get more,
+
+111
+00:07:44,925 --> 00:07:49,161
+you can create variations of what you have: shift the digit a pixel,
+
+112
+00:07:49,181 --> 00:07:53,730
+rotate it slightly, add a little noise. This is called data augmentation.
+
+113
+00:07:55,150 --> 00:08:00,379
+Recap. One: overfitting is a growing gap between training and new data.
+
+114
+00:08:00,399 --> 00:08:06,441
+Our network hit one hundred percent on sixty images, but 86.4 percent on new ones.
+
+115
+00:08:06,911 --> 00:08:12,214
+Two: early stopping, L2 weight decay and dropout fight it.
+
+116
+00:08:12,234 --> 00:08:19,374
+Dropout with early stopping gave 88.3 percent. Three: nothing beats more data.
+
+117
+00:08:19,394 --> 00:08:22,219
+With 1437 images, 97.8 percent.
+
+118
+00:08:22,689 --> 00:08:29,190
+Homework: a layer has 256 neurons and uses dropout with p equals 0.25. On average,
+
+119
+00:08:29,210 --> 00:08:35,552
+how many neurons stay switched on in each training step? Answer in the comments.
+
+120
+00:08:36,972 --> 00:08:40,420
+Next episode closes part three: batch normalization,
+
+121
+00:08:40,440 --> 00:08:44,088
+the trick that keeps every layer's inputs well behaved,
+
+122
+00:08:44,108 --> 00:08:49,423
+and lets networks train several times faster. We will normalize a batch by hand.
+
+123
+00:08:49,443 --> 00:08:51,224
+Subscribe and tap the bell.

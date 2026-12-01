@@ -1,0 +1,467 @@
+1
+00:00:00,870 --> 00:00:04,969
+Finish this sentence: I grew up in Amman, so my first language is...
+
+2
+00:00:05,439 --> 00:00:06,330
+You said Arabic.
+
+3
+00:00:06,350 --> 00:00:10,203
+And you did it by remembering a word from the start of the sentence.
+
+4
+00:00:10,673 --> 00:00:15,385
+Every network we built so far would fail here. It sees one input, answers,
+
+5
+00:00:15,405 --> 00:00:18,454
+and forgets. Today we give our network a memory.
+
+6
+00:00:22,524 --> 00:00:27,167
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:28,587 --> 00:00:33,929
+Last time, I left you a question about what a CNN really sees. Here is the answer.
+
+8
+00:00:34,399 --> 00:00:38,160
+Pause the video for a second and compare it with your own answer.
+
+9
+00:00:38,180 --> 00:00:42,756
+If you got it right, you really understand what a convolutional network learns.
+
+10
+00:00:43,226 --> 00:00:48,074
+CNNs are brilliant with images, because an image arrives all at once.
+
+11
+00:00:48,094 --> 00:00:53,084
+But a sentence, a song, or a sensor signal arrives one piece at a time,
+
+12
+00:00:53,104 --> 00:00:54,354
+and order matters.
+
+13
+00:00:55,774 --> 00:00:59,517
+You might ask: why not just give the whole sentence to a normal network,
+
+14
+00:00:59,537 --> 00:01:03,019
+all at once? Two problems. First, sentences have different lengths,
+
+15
+00:01:03,039 --> 00:01:06,103
+and a dense network needs a fixed number of inputs. Second,
+
+16
+00:01:06,123 --> 00:01:10,023
+it would have to learn the meaning of a word separately for every position.
+
+17
+00:01:10,043 --> 00:01:14,256
+The word Amman at position two and at position nine would look like two different
+
+18
+00:01:14,276 --> 00:01:14,622
+things.
+
+19
+00:01:15,092 --> 00:01:19,931
+What we want instead is a network that reads like you do. One word at a time,
+
+20
+00:01:19,951 --> 00:01:21,824
+keeping a summary in its head.
+
+21
+00:01:22,294 --> 00:01:25,250
+Here is the whole trick. We take the hidden layer,
+
+22
+00:01:25,270 --> 00:01:28,940
+and we feed its values back into itself at the next time step.
+
+23
+00:01:29,410 --> 00:01:32,413
+That hidden vector is called the hidden state, h.
+
+24
+00:01:32,433 --> 00:01:36,485
+It is a running summary of everything the network has seen so far.
+
+25
+00:01:36,955 --> 00:01:41,600
+Read it from left to right. The new memory is tanh of three things:
+
+26
+00:01:41,620 --> 00:01:45,777
+the old memory times W, the new input times U, and a bias b.
+
+27
+00:01:46,247 --> 00:01:51,977
+Then the output is simple: y equals V times h. And here is the key point.
+
+28
+00:01:51,997 --> 00:01:55,994
+The same W, U, b and V are used at every time step.
+
+29
+00:01:56,464 --> 00:02:01,425
+If we unroll the loop in time, it looks like a chain of copies of one cell,
+
+30
+00:02:01,445 --> 00:02:05,010
+each passing its memory to the next. One cell, reused,
+
+31
+00:02:05,030 --> 00:02:08,198
+so the network can read sequences of any length.
+
+32
+00:02:09,618 --> 00:02:14,391
+Now let's run it by hand. Two hidden neurons, one input. These are our weights.
+
+33
+00:02:14,861 --> 00:02:20,724
+We start with an empty memory, h zero equals zero, zero. The sequence is one, two,
+
+34
+00:02:20,744 --> 00:02:21,154
+three.
+
+35
+00:02:21,624 --> 00:02:29,476
+Time step one, x equals one. The old memory is zero, so W times h gives nothing.
+
+36
+00:02:29,496 --> 00:02:36,955
+U times x gives 0.6 and minus 0.5. Add the bias, and z is 0.6 and minus 0.4.
+
+37
+00:02:37,425 --> 00:02:45,953
+Squash with tanh, and the first memory is h one equals 0.537 and minus 0.38.
+
+38
+00:02:45,973 --> 00:02:48,428
+The output y is 0.841.
+
+39
+00:02:48,898 --> 00:02:54,258
+Time step two, x equals two. Now the memory is not empty.
+
+40
+00:02:54,278 --> 00:02:59,921
+W times h one gives 0.383 and minus 0.045. That is the past,
+
+41
+00:02:59,941 --> 00:03:02,375
+speaking into the present.
+
+42
+00:03:02,845 --> 00:03:11,899
+Add U times x and the bias, apply tanh, and h two is 0.919 and minus 0.737.
+
+43
+00:03:11,919 --> 00:03:14,319
+The output is 1.509.
+
+44
+00:03:14,789 --> 00:03:23,978
+Step three, x equals three. Same recipe. z three is 2.481 and minus 1.511,
+
+45
+00:03:23,998 --> 00:03:30,449
+and h three is 0.986 and minus 0.907. Output: 1.712.
+
+46
+00:03:31,869 --> 00:03:34,564
+But does it really remember? Let's test it.
+
+47
+00:03:34,584 --> 00:03:39,109
+We switch the memory off by setting W to zero, and feed the same inputs.
+
+48
+00:03:39,579 --> 00:03:45,548
+At step one, both give 0.841, because there is nothing to remember yet.
+
+49
+00:03:45,568 --> 00:03:52,128
+At step three, memory gives 1.712, but the forgetful network gives only 1.655.
+
+50
+00:03:52,148 --> 00:03:54,406
+The difference is the past.
+
+51
+00:03:54,876 --> 00:03:58,778
+Second test: order. Feed three, two, one instead.
+
+52
+00:03:58,798 --> 00:04:05,182
+The last memory becomes 0.866 and minus 0.48, and the output is 1.25, not 1.712.
+
+53
+00:04:05,202 --> 00:04:09,025
+Same numbers, different order, different answer.
+
+54
+00:04:09,045 --> 00:04:12,707
+That is exactly what a sequence model must do.
+
+55
+00:04:14,127 --> 00:04:18,470
+Because one cell is reused, an RNN can be wired in different shapes,
+
+56
+00:04:18,490 --> 00:04:21,678
+depending on the job. Let's look at three of them.
+
+57
+00:04:22,148 --> 00:04:26,169
+Many to one. The network reads a whole review, word by word,
+
+58
+00:04:26,189 --> 00:04:29,806
+and gives one answer at the end: positive or negative.
+
+59
+00:04:29,826 --> 00:04:32,163
+Only the last hidden state is used.
+
+60
+00:04:32,633 --> 00:04:37,300
+One to many. The network gets one input, like an image, and keeps generating,
+
+61
+00:04:37,320 --> 00:04:39,917
+one word after another, to write a caption.
+
+62
+00:04:40,387 --> 00:04:44,816
+And many to many. An output at every step, like translating a sentence,
+
+63
+00:04:44,836 --> 00:04:49,765
+or labelling every frame of a video, or predicting the next sample of a signal,
+
+64
+00:04:49,785 --> 00:04:52,773
+which is exactly what we will train in a minute.
+
+65
+00:04:53,243 --> 00:04:57,011
+For engineers this is huge. Radio signals, power loads,
+
+66
+00:04:57,031 --> 00:05:00,524
+vibration sensors and heartbeats are all sequences.
+
+67
+00:05:00,544 --> 00:05:03,485
+Whenever the past helps predict the future,
+
+68
+00:05:03,505 --> 00:05:06,447
+a recurrent network is a natural first try.
+
+69
+00:05:07,867 --> 00:05:13,530
+Here is the same cell in Python. The function rnn step is one line:
+
+70
+00:05:13,550 --> 00:05:17,093
+tanh of W times h, plus U times x, plus b.
+
+71
+00:05:17,563 --> 00:05:21,526
+The loop walks through the sequence and carries h forward. Run it,
+
+72
+00:05:21,546 --> 00:05:25,087
+and the printed numbers match our hand calculation exactly.
+
+73
+00:05:26,507 --> 00:05:32,100
+Now a real job. We give an RNN with 8 hidden neurons a wave, 40 samples long,
+
+74
+00:05:32,120 --> 00:05:35,744
+and ask it to predict the next sample, every time.
+
+75
+00:05:36,214 --> 00:05:39,251
+To train it, we use backpropagation through time.
+
+76
+00:05:39,271 --> 00:05:41,934
+We unroll the network over all forty steps,
+
+77
+00:05:41,954 --> 00:05:45,677
+and send the error backwards through every copy of the cell.
+
+78
+00:05:46,147 --> 00:05:53,174
+Watch the prediction. At epoch one it is nearly flat, and the loss is 0.1891.
+
+79
+00:05:53,194 --> 00:05:58,939
+By epoch fifty it already hugs the wave, with a loss of 0.0022.
+
+80
+00:05:59,409 --> 00:06:08,996
+After 300 epochs the loss is 0.0007, about 267 times smaller than where we started.
+
+81
+00:06:09,466 --> 00:06:13,552
+Look at the very last point. The true value is 0.0,
+
+82
+00:06:13,572 --> 00:06:17,497
+and the network predicts minus 0.029. Very close,
+
+83
+00:06:17,517 --> 00:06:21,764
+using nothing but its memory of the previous samples.
+
+84
+00:06:22,234 --> 00:06:25,244
+The network never saw a formula for the sine wave.
+
+85
+00:06:25,264 --> 00:06:29,849
+It learned the rhythm from the sequence itself, by remembering where it was.
+
+86
+00:06:31,269 --> 00:06:33,623
+But there is a catch, and it is a big one.
+
+87
+00:06:33,643 --> 00:06:36,280
+To learn from something that happened long ago,
+
+88
+00:06:36,300 --> 00:06:39,615
+the error must travel back through many copies of the cell.
+
+89
+00:06:40,085 --> 00:06:47,098
+At every step back, the gradient is multiplied by a factor. If that factor is 0.5,
+
+90
+00:06:47,118 --> 00:06:53,703
+then after ten steps only 0.000977 of the signal is left. After twenty steps,
+
+91
+00:06:53,723 --> 00:06:55,761
+less than one millionth.
+
+92
+00:06:56,231 --> 00:07:00,502
+And this is not just theory. In our trained network,
+
+93
+00:07:00,522 --> 00:07:07,185
+the gradient from one step back has size 1.4. From twenty steps back it is 0.051,
+
+94
+00:07:07,205 --> 00:07:10,321
+and from thirty steps back, only 0.01.
+
+95
+00:07:10,791 --> 00:07:15,534
+So a plain RNN has a short memory. It can learn from the last few steps,
+
+96
+00:07:15,554 --> 00:07:20,825
+but it barely learns from the beginning of a long sentence. Like the word Amman,
+
+97
+00:07:20,845 --> 00:07:22,016
+twenty words back.
+
+98
+00:07:22,486 --> 00:07:27,926
+The fix is a cell with a protected memory lane and little gates that decide what to
+
+99
+00:07:27,946 --> 00:07:32,860
+keep and what to forget. That cell is the LSTM, and it is our next episode.
+
+100
+00:07:34,280 --> 00:07:36,139
+A quick history. In 1982,
+
+101
+00:07:36,159 --> 00:07:42,078
+John Hopfield showed networks with feedback loops that store memories. In 1990,
+
+102
+00:07:42,098 --> 00:07:46,589
+Jeffrey Elman trained simple recurrent networks on language.
+
+103
+00:07:47,059 --> 00:07:52,458
+In 1994, Yoshua Bengio and colleagues proved what we just saw:
+
+104
+00:07:52,478 --> 00:07:59,625
+long range learning is hard for plain RNNs. And in 1997 came the answer, the LSTM.
+
+105
+00:08:00,095 --> 00:08:04,488
+For twenty years, RNNs and LSTMs powered speech recognition,
+
+106
+00:08:04,508 --> 00:08:08,166
+translation and keyboard prediction on your phone.
+
+107
+00:08:09,586 --> 00:08:13,484
+Let's recap. One: an RNN carries a hidden state h, its memory,
+
+108
+00:08:13,504 --> 00:08:18,477
+and reuses the same weights at every step. Two: by hand, after one, two, three,
+
+109
+00:08:18,497 --> 00:08:23,533
+our memory was 0.986 and minus 0.907, and changing the order changed the answer.
+
+110
+00:08:23,553 --> 00:08:26,820
+Three: gradients shrink as they travel back in time,
+
+111
+00:08:26,840 --> 00:08:29,032
+so plain RNNs forget long contexts.
+
+112
+00:08:30,452 --> 00:08:35,530
+Your homework: set W to zero, so the network has no memory. Feed x equals one,
+
+113
+00:08:35,550 --> 00:08:40,497
+then x equals two. What is y at step two? Write your answer in the comments.
+
+114
+00:08:40,517 --> 00:08:44,419
+The answer is in the pinned comment and in the next episode.
+
+115
+00:08:45,839 --> 00:08:49,861
+Next time, we open the LSTM cell and compute every gate by hand.
+
+116
+00:08:49,881 --> 00:08:53,398
+If you want to see how memory is built inside a machine,
+
+117
+00:08:53,418 --> 00:08:57,440
+subscribe to the channel and tap the bell, so you don't miss it.

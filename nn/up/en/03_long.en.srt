@@ -1,0 +1,451 @@
+1
+00:00:00,870 --> 00:00:04,698
+Last time, we moved this line with our own hands. Today,
+
+2
+00:00:04,718 --> 00:00:09,989
+the perceptron moves it by itself. No human, no guessing. Just one tiny rule,
+
+3
+00:00:10,009 --> 00:00:10,607
+repeated.
+
+4
+00:00:11,077 --> 00:00:16,398
+Watch it go from 7 correct out of 10 to a perfect score, in 20 small corrections.
+
+5
+00:00:16,418 --> 00:00:19,365
+And you will compute the first ones yourself.
+
+6
+00:00:23,677 --> 00:00:28,320
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:29,740 --> 00:00:34,390
+Previously: a perceptron with two inputs is a line. Weights rotate it,
+
+8
+00:00:34,410 --> 00:00:36,792
+the bias slides it. Our first guess,
+
+9
+00:00:36,812 --> 00:00:42,129
+weights zero point six and minus zero point four with a bias of minus zero point
+
+10
+00:00:42,149 --> 00:00:44,597
+one, got seven of ten students right.
+
+11
+00:00:45,067 --> 00:00:50,848
+Homework: a student with 5 hours of study and 4 on the phone. z equals three,
+
+12
+00:00:50,868 --> 00:00:55,821
+minus one point six, minus zero point one, which is 1.3. Positive,
+
+13
+00:00:55,841 --> 00:00:58,533
+so it predicts pass. Did you get it?
+
+14
+00:00:59,953 --> 00:01:05,182
+Here is the whole idea of learning, in one sentence: show the perceptron an example,
+
+15
+00:01:05,202 --> 00:01:08,869
+and if it is wrong, nudge the line toward the right answer.
+
+16
+00:01:09,339 --> 00:01:14,743
+First, measure the error. The error is the true answer t, minus the prediction y.
+
+17
+00:01:14,763 --> 00:01:18,962
+Since both are zero or one, the error can only be three things.
+
+18
+00:01:19,432 --> 00:01:21,806
+Zero means correct: change nothing.
+
+19
+00:01:21,826 --> 00:01:25,296
+Plus one means it said fail but the truth was pass.
+
+20
+00:01:25,316 --> 00:01:28,853
+Minus one means it said pass but the truth was fail.
+
+21
+00:01:29,323 --> 00:01:34,026
+Then the update. Each weight changes by the learning rate, times the error,
+
+22
+00:01:34,046 --> 00:01:39,000
+times its own input. And the bias changes by the learning rate times the error.
+
+23
+00:01:39,470 --> 00:01:44,808
+The Greek letter eta is the learning rate, the size of each nudge. We use 0.2.
+
+24
+00:01:44,828 --> 00:01:50,235
+Why multiply by the input? Because an input of zero had no part in the mistake,
+
+25
+00:01:50,255 --> 00:01:54,632
+so its weight should not change. Big inputs get big corrections.
+
+26
+00:01:55,102 --> 00:01:57,641
+There is a picture behind this rule. Remember,
+
+27
+00:01:57,661 --> 00:02:01,980
+the weight arrow points toward the pass side. When a passing student is wrong,
+
+28
+00:02:02,000 --> 00:02:05,708
+we add a bit of that student to the arrow, so it turns toward them.
+
+29
+00:02:05,728 --> 00:02:09,213
+When a failing student is wrong, we subtract, so it turns away.
+
+30
+00:02:09,233 --> 00:02:12,662
+Each mistake rotates the line a little in the right direction.
+
+31
+00:02:14,082 --> 00:02:19,357
+Let's run it by hand. One full pass over all ten students is called an epoch.
+
+32
+00:02:19,377 --> 00:02:21,282
+We begin with our old guess.
+
+33
+00:02:21,752 --> 00:02:27,555
+Student one, three and five, failed. z is minus zero point three. Prediction fail.
+
+34
+00:02:27,575 --> 00:02:32,882
+Correct, no change. Student two, six and two, passed. z is two point seven.
+
+35
+00:02:32,902 --> 00:02:33,876
+Correct again.
+
+36
+00:02:34,346 --> 00:02:40,734
+Student three, one and one, failed. z is 0.1. Zero or more, so it predicts pass.
+
+37
+00:02:40,754 --> 00:02:44,419
+Wrong! The error is zero minus one, minus one.
+
+38
+00:02:44,889 --> 00:02:53,160
+Update. w one: zero point six, plus 0.2 times minus one times one, gives 0.4. w two:
+
+39
+00:02:53,180 --> 00:03:00,760
+minus zero point four, minus 0.2, gives -0.6. The bias: minus zero point one,
+
+40
+00:03:00,780 --> 00:03:02,932
+minus 0.2, gives -0.3.
+
+41
+00:03:03,402 --> 00:03:07,866
+The line moved away from that student. Now it says fail for one and one.
+
+42
+00:03:07,886 --> 00:03:10,232
+The perceptron just learned something.
+
+43
+00:03:10,702 --> 00:03:12,864
+We keep going with the new weights.
+
+44
+00:03:12,884 --> 00:03:17,291
+Students four to nine are all classified correctly, so nothing changes.
+
+45
+00:03:17,311 --> 00:03:20,783
+Then comes the last student, eight and five, who passed.
+
+46
+00:03:21,253 --> 00:03:27,383
+With the new weights, z is -0.1. Just below zero, so it says fail. Wrong again.
+
+47
+00:03:27,403 --> 00:03:29,874
+This time the error is plus one.
+
+48
+00:03:30,344 --> 00:03:36,143
+Now the inputs are big, eight and five, so the corrections are big.
+
+49
+00:03:36,163 --> 00:03:42,136
+w one becomes 2.0, w two becomes 0.4, and the bias goes back to -0.1.
+
+50
+00:03:42,156 --> 00:03:44,655
+Look how far the line swings.
+
+51
+00:03:45,125 --> 00:03:49,788
+That is epoch one: ten checks, 2 updates. And something surprising:
+
+52
+00:03:49,808 --> 00:03:54,471
+after this epoch the line is worse. It now gets only 5 of 10 right.
+
+53
+00:03:55,891 --> 00:03:59,542
+Don't panic. Each update fixes the student in front of it,
+
+54
+00:03:59,562 --> 00:04:04,225
+even if it upsets others for a while. Let the rule run, epoch after epoch,
+
+55
+00:04:04,245 --> 00:04:06,693
+and watch the line wobble, then settle.
+
+56
+00:04:07,163 --> 00:04:13,246
+Mistakes per epoch: 2, 5, 2, 3, 3, 3, 2, 0. Epoch two is the messiest,
+
+57
+00:04:13,266 --> 00:04:17,082
+with 5 mistakes. Then the line settles down.
+
+58
+00:04:17,552 --> 00:04:23,100
+In epoch 8, zero mistakes. Training stops. In total: 20 updates over 8 epochs,
+
+59
+00:04:23,120 --> 00:04:27,169
+and every one of the ten students is on the correct side.
+
+60
+00:04:27,639 --> 00:04:32,382
+The learned weights are 2.4 and -2.8, with a bias of -1.7.
+
+61
+00:04:32,402 --> 00:04:38,540
+Nobody chose these numbers. The perceptron found them, from mistakes alone.
+
+62
+00:04:39,960 --> 00:04:44,949
+The code is only a few more lines than last time. We start from the same weights,
+
+63
+00:04:44,969 --> 00:04:47,360
+with a learning rate of zero point two.
+
+64
+00:04:47,830 --> 00:04:51,266
+For each student we compute the error. If it is not zero,
+
+65
+00:04:51,286 --> 00:04:56,057
+we apply the perceptron rule to both weights and the bias, and count a mistake.
+
+66
+00:04:56,527 --> 00:05:01,481
+When an epoch passes with zero mistakes, we stop. Run it,
+
+67
+00:05:01,501 --> 00:05:08,287
+and the output matches our animation exactly: 2, 5, 2, 3, 3, 3, 2, 0 mistakes,
+
+68
+00:05:08,307 --> 00:05:12,301
+and the final weights 2.4 and -2.8, bias -1.7.
+
+69
+00:05:13,721 --> 00:05:16,786
+A natural question: would bigger nudges learn faster?
+
+70
+00:05:16,806 --> 00:05:19,928
+Let's run the same training with three learning rates,
+
+71
+00:05:19,948 --> 00:05:21,849
+all from the same starting guess.
+
+72
+00:05:22,319 --> 00:05:26,471
+With a tiny rate of zero point zero two, it needs only 7 updates,
+
+73
+00:05:26,491 --> 00:05:30,771
+because our first guess was already close and small nudges keep it.
+
+74
+00:05:30,791 --> 00:05:34,879
+With zero point two, 20 updates. With a rate of one, 21 updates,
+
+75
+00:05:34,899 --> 00:05:37,575
+and the weights blow up to 11.6 and -14.4.
+
+76
+00:05:37,595 --> 00:05:40,784
+The big steps simply wiped out our starting guess.
+
+77
+00:05:41,254 --> 00:05:46,226
+So the learning rate is a knob we choose before training. Too small can be slow,
+
+78
+00:05:46,246 --> 00:05:50,407
+too big can be wild. This question comes back, much more seriously,
+
+79
+00:05:50,427 --> 00:05:53,402
+when we train real networks later in the series.
+
+80
+00:05:54,822 --> 00:06:01,304
+Will this always work? There is a famous answer, the perceptron convergence theorem,
+
+81
+00:06:01,324 --> 00:06:07,109
+proved in the early 1960s. Albert Novikoff published a clean proof in 1962.
+
+82
+00:06:07,579 --> 00:06:11,825
+It says: if some straight line can separate the two classes perfectly,
+
+83
+00:06:11,845 --> 00:06:16,456
+the perceptron is guaranteed to find one, after a finite number of mistakes.
+
+84
+00:06:16,476 --> 00:06:20,112
+Our data was separable, and it stopped after twenty updates.
+
+85
+00:06:20,582 --> 00:06:24,675
+The idea of the proof is lovely. Imagine a perfect weight arrow.
+
+86
+00:06:24,695 --> 00:06:27,953
+Every update turns our arrow a little closer to it,
+
+87
+00:06:27,973 --> 00:06:32,452
+while the arrow's length grows only slowly. That cannot go on forever,
+
+88
+00:06:32,472 --> 00:06:34,251
+so the updates must run out.
+
+89
+00:06:34,721 --> 00:06:38,865
+Notice the word if. What happens when no straight line can do the job?
+
+90
+00:06:40,285 --> 00:06:45,240
+Let's add one more student: six hours of study, three on the phone, and failed.
+
+91
+00:06:45,260 --> 00:06:50,467
+Look where they sit: exactly halfway between two students who passed, four and one,
+
+92
+00:06:50,487 --> 00:06:51,663
+and eight and five.
+
+93
+00:06:52,133 --> 00:06:57,107
+Any straight line that puts both of those passing students on the pass side must
+
+94
+00:06:57,127 --> 00:07:00,166
+also put the point between them on the pass side.
+
+95
+00:07:00,186 --> 00:07:02,413
+So no line can get all eleven right.
+
+96
+00:07:02,883 --> 00:07:06,369
+Run the rule anyway. Thirty epochs, and it never stops.
+
+97
+00:07:06,389 --> 00:07:11,023
+The line keeps jumping back and forth, and the mistakes never reach zero.
+
+98
+00:07:11,043 --> 00:07:14,019
+The best it ever does in an epoch is 1 mistake.
+
+99
+00:07:14,883 --> 00:07:18,965
+Real data is often like this, and some problems are far worse.
+
+100
+00:07:18,985 --> 00:07:22,141
+In the next episode we meet the most famous one,
+
+101
+00:07:22,161 --> 00:07:27,302
+a tiny puzzle with only four points, that no single perceptron can ever solve.
+
+102
+00:07:27,322 --> 00:07:29,486
+It nearly killed the whole field.
+
+103
+00:07:30,906 --> 00:07:35,365
+Recap. One: the perceptron rule. If it is wrong, change each weight by eta,
+
+104
+00:07:35,385 --> 00:07:38,231
+times the error t minus y, times its input. Two:
+
+105
+00:07:38,251 --> 00:07:42,889
+on our ten students it went from 7 to 10 correct, in 20 updates over 8 epochs,
+
+106
+00:07:42,909 --> 00:07:47,785
+ending at weights 2.4 and -2.8, bias -1.7. Three: if a line can separate the data,
+
+107
+00:07:47,805 --> 00:07:50,950
+it is guaranteed to find one. If not, it never stops.
+
+108
+00:07:51,420 --> 00:07:54,262
+Homework. Start again from the original weights.
+
+109
+00:07:54,282 --> 00:07:58,556
+The very first student the perceptron sees is four and four, who failed.
+
+110
+00:07:58,576 --> 00:08:03,565
+Apply one update. What are the new weights and the new bias? Answer in the comments.
+
+111
+00:08:04,035 --> 00:08:08,955
+Next episode: XOR, the four point puzzle that froze AI research for years,
+
+112
+00:08:08,975 --> 00:08:14,228
+and the trick that beats it: a hidden layer. Our hero network is about to grow.
+
+113
+00:08:14,248 --> 00:08:16,030
+Subscribe and tap the bell.

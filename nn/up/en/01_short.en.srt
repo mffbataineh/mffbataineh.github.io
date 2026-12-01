@@ -1,0 +1,39 @@
+1
+00:00:00,570 --> 00:00:06,238
+Your brain has 86 billion neurons. Here is how just ONE of them makes a decision,
+
+2
+00:00:06,258 --> 00:00:07,713
+in four tiny numbers.
+
+3
+00:00:08,183 --> 00:00:16,138
+Each input gets a weight: 0.5, 0.8, 0.6. Sunny, homework not done, friend coming:
+
+4
+00:00:16,158 --> 00:00:17,615
+one, zero, one.
+
+5
+00:00:18,085 --> 00:00:24,317
+Multiply, add, then add the bias, minus one. z equals 0.1. Zero or more,
+
+6
+00:00:24,337 --> 00:00:26,401
+so it fires. You go out.
+
+7
+00:00:26,871 --> 00:00:34,111
+Change the weights to 0.3, 1.2, 0.4, and the same day gives -0.3: stay home.
+
+8
+00:00:34,131 --> 00:00:38,219
+Learning is just finding the right weights.
+
+9
+00:00:38,689 --> 00:00:44,365
+That is one artificial neuron, built by hand. The full episode is on the channel.
+
+10
+00:00:44,385 --> 00:00:46,193
+Subscribe for episode two.

@@ -1,0 +1,39 @@
+1
+00:00:00,570 --> 00:00:03,407
+To a computer, this three is just 64 numbers.
+
+2
+00:00:03,427 --> 00:00:06,773
+Can a network we wrote from scratch learn to read it?
+
+3
+00:00:07,243 --> 00:00:12,045
+Before training, it guesses: about ten percent for every digit.
+
+4
+00:00:12,065 --> 00:00:15,260
+Then a thousand epochs of backpropagation.
+
+5
+00:00:15,280 --> 00:00:20,005
+Accuracy climbs from 10.3 to 96.1 percent in just one hundred.
+
+6
+00:00:20,475 --> 00:00:26,892
+Then the honest test, on 360 digits it has never seen: 98.9 percent.
+
+7
+00:00:26,912 --> 00:00:28,407
+Only 4 mistakes.
+
+8
+00:00:28,877 --> 00:00:34,214
+But slide the digits two pixels to the right, and it drops to 11.4 percent.
+
+9
+00:00:34,234 --> 00:00:36,357
+The fix is called convolution.
+
+10
+00:00:36,827 --> 00:00:38,223
+Full episode on the channel.

@@ -1,0 +1,463 @@
+1
+00:00:00,870 --> 00:00:06,337
+A digit network with six sigmoid layers. After ten epochs: 8.9 percent.
+
+2
+00:00:06,357 --> 00:00:11,669
+It has learned nothing. I add one small operation inside every layer,
+
+3
+00:00:11,689 --> 00:00:15,301
+and train again. After one epoch: 82.5 percent.
+
+4
+00:00:15,771 --> 00:00:20,689
+That operation is batch normalization. It takes four lines of arithmetic,
+
+5
+00:00:20,709 --> 00:00:24,478
+and it changed how almost every deep network is trained.
+
+6
+00:00:24,498 --> 00:00:28,604
+Today we compute it by hand, step by step, with real numbers.
+
+7
+00:00:32,674 --> 00:00:37,317
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:38,737 --> 00:00:43,537
+Last time we fought overfitting with early stopping, weight decay and dropout,
+
+9
+00:00:43,557 --> 00:00:46,565
+and found that more data is the best cure of all.
+
+10
+00:00:47,035 --> 00:00:53,186
+The homework: 256 neurons with dropout of 0.25. Three quarters stay on,
+
+11
+00:00:53,206 --> 00:00:59,704
+so on average 192 neurons work in each step, and about 64 are switched off.
+
+12
+00:01:00,174 --> 00:01:03,490
+This is the last episode of part three, Training Well.
+
+13
+00:01:03,510 --> 00:01:07,135
+And it is about a problem hiding inside every deep network:
+
+14
+00:01:07,155 --> 00:01:11,830
+each layer is trying to learn from inputs that keep changing under its feet.
+
+15
+00:01:13,250 --> 00:01:18,002
+Think about layer four of our network. It receives the outputs of layer three.
+
+16
+00:01:18,022 --> 00:01:22,040
+But every time we update the weights of layers one, two and three,
+
+17
+00:01:22,060 --> 00:01:26,322
+the numbers arriving at layer four change their size and their center.
+
+18
+00:01:26,792 --> 00:01:31,867
+It is like learning to catch a ball while the person throwing keeps changing their
+
+19
+00:01:31,887 --> 00:01:36,465
+arm. Every layer has to readjust to the layers before it, again and again,
+
+20
+00:01:36,485 --> 00:01:38,826
+which makes learning slow and fragile.
+
+21
+00:01:39,296 --> 00:01:44,742
+And with sigmoid there is a second danger. If those inputs drift too far from zero,
+
+22
+00:01:44,762 --> 00:01:49,682
+the sigmoid saturates, its slope goes flat, and as we saw two episodes ago,
+
+23
+00:01:49,702 --> 00:01:50,867
+the gradient dies.
+
+24
+00:01:51,337 --> 00:01:54,814
+The idea of batch normalization is wonderfully direct:
+
+25
+00:01:54,834 --> 00:01:58,764
+if the inputs to a layer keep drifting, then force them back.
+
+26
+00:01:58,784 --> 00:02:04,203
+Before each activation, rescale the numbers so they have mean zero and variance one.
+
+27
+00:02:05,623 --> 00:02:07,806
+Why is it called batch normalization?
+
+28
+00:02:07,826 --> 00:02:12,510
+Because we cannot measure the mean and variance over the whole dataset at every
+
+29
+00:02:12,530 --> 00:02:14,474
+step, that would be far too slow.
+
+30
+00:02:14,494 --> 00:02:17,928
+So we measure them on the mini batch we are already using,
+
+31
+00:02:17,948 --> 00:02:20,726
+the thirty two images in front of us right now.
+
+32
+00:02:21,196 --> 00:02:27,289
+Let's do it for one neuron and one tiny batch of four images. Before the activation,
+
+33
+00:02:27,309 --> 00:02:31,947
+this neuron computes z equals 2, 4, 6 and 8 for the four images.
+
+34
+00:02:32,417 --> 00:02:37,324
+Step one: the mean. Two plus four plus six plus eight is twenty,
+
+35
+00:02:37,344 --> 00:02:39,325
+divided by four gives 5.0.
+
+36
+00:02:39,795 --> 00:02:45,311
+Step two: the variance. The distances from the mean are minus three, minus one,
+
+37
+00:02:45,331 --> 00:02:50,916
+one and three. Squared: nine, one, one, nine. Their average is twenty over four,
+
+38
+00:02:50,936 --> 00:02:56,522
+which is 5.0. So the standard deviation is the square root of five, about 2.236.
+
+39
+00:02:56,992 --> 00:03:03,289
+Step three: subtract the mean and divide by the standard deviation.
+
+40
+00:03:03,309 --> 00:03:11,114
+Two becomes minus three over 2.236, which is -1.342. The four values become -1.342,
+
+41
+00:03:11,134 --> 00:03:15,734
+-0.447, 0.447 and 1.342. Mean zero, variance one.
+
+42
+00:03:16,204 --> 00:03:21,063
+The tiny epsilon under the square root, about ten to the power minus five,
+
+43
+00:03:21,083 --> 00:03:26,205
+is only there so we never divide by zero when all values in a batch are equal.
+
+44
+00:03:27,625 --> 00:03:32,932
+But wait. What if the best value for this neuron is not mean zero and variance one?
+
+45
+00:03:32,952 --> 00:03:36,654
+Maybe it needs larger numbers, or numbers centered at two.
+
+46
+00:03:36,674 --> 00:03:40,440
+If we always force zero and one, we take that freedom away.
+
+47
+00:03:40,910 --> 00:03:45,997
+So batch normalization adds two learned numbers per neuron: gamma, a scale,
+
+48
+00:03:46,017 --> 00:03:50,627
+and beta, a shift. The final output is gamma times z hat, plus beta.
+
+49
+00:03:50,647 --> 00:03:54,781
+They are trained by gradient descent like every other weight.
+
+50
+00:03:55,251 --> 00:04:04,238
+With gamma equals 1.5 and beta equals 0.2: one point five times minus 1.342,
+
+51
+00:04:04,258 --> 00:04:12,297
+plus zero point two, is -1.812. The four outputs are -1.812, -0.471,
+
+52
+00:04:12,317 --> 00:04:14,193
+0.871 and 2.212.
+
+53
+00:04:14,663 --> 00:04:19,673
+Here is the clever part. If the network finds that the original numbers were better,
+
+54
+00:04:19,693 --> 00:04:24,343
+it can learn gamma equal to the standard deviation and beta equal to the mean,
+
+55
+00:04:24,363 --> 00:04:26,618
+and undo the normalization completely.
+
+56
+00:04:26,638 --> 00:04:30,391
+Batch norm never takes away anything the layer could do before.
+
+57
+00:04:30,411 --> 00:04:32,726
+It only makes the default well behaved.
+
+58
+00:04:34,146 --> 00:04:39,383
+In our NumPy network, the forward pass gets these few lines inside every layer.
+
+59
+00:04:39,403 --> 00:04:43,575
+Compute the batch mean and variance for each neuron, normalize,
+
+60
+00:04:43,595 --> 00:04:44,972
+then scale and shift.
+
+61
+00:04:45,442 --> 00:04:47,728
+The backward pass is a little longer,
+
+62
+00:04:47,748 --> 00:04:52,465
+because the mean and variance themselves depend on every image in the batch.
+
+63
+00:04:52,485 --> 00:04:56,579
+Here it is in one line. I checked it against a numerical gradient,
+
+64
+00:04:56,599 --> 00:04:58,885
+and they agree to ten decimal places.
+
+65
+00:04:59,355 --> 00:05:03,345
+And one detail for test time. When we predict a single new image,
+
+66
+00:05:03,365 --> 00:05:05,443
+there is no batch to average over.
+
+67
+00:05:05,463 --> 00:05:09,700
+So during training we keep running averages of the mean and variance,
+
+68
+00:05:09,720 --> 00:05:12,044
+and at test time we use those instead.
+
+69
+00:05:13,464 --> 00:05:18,790
+Now the race. The same six layer sigmoid network, 32 neurons per layer,
+
+70
+00:05:18,810 --> 00:05:24,888
+the same learning rate of 0.5, ten epochs. Once without batch norm, once with it.
+
+71
+00:05:25,358 --> 00:05:30,794
+Without it, the accuracy wanders around ten percent the whole time, ending at 8.9.
+
+72
+00:05:30,814 --> 00:05:35,186
+Even with a learning rate ten times bigger, it stays stuck at 8.9.
+
+73
+00:05:35,206 --> 00:05:40,443
+The signal and the gradients are simply not getting through six sigmoid layers.
+
+74
+00:05:40,913 --> 00:05:46,411
+With batch norm: 82.5 percent after the first epoch, 93.3 after three,
+
+75
+00:05:46,431 --> 00:05:51,456
+and 95.6 after ten. Same network, same data, same learning rate.
+
+76
+00:05:51,476 --> 00:05:56,658
+The only difference is four lines of arithmetic inside each layer.
+
+77
+00:05:57,128 --> 00:06:00,986
+Notice that the curve with batch norm also wiggles a little,
+
+78
+00:06:01,006 --> 00:06:03,183
+for example dipping at epoch nine.
+
+79
+00:06:03,203 --> 00:06:07,836
+That is the noise of using a different batch's statistics at every step.
+
+80
+00:06:07,856 --> 00:06:12,489
+And that noise turns out to be a mild regularizer, a small bonus on top.
+
+81
+00:06:13,909 --> 00:06:16,421
+Here is a surprising piece of history.
+
+82
+00:06:16,441 --> 00:06:21,886
+Batch normalization was published in 2015 by Sergey Ioffe and Christian Szegedy at
+
+83
+00:06:21,906 --> 00:06:24,552
+Google, with the explanation I gave you:
+
+84
+00:06:24,572 --> 00:06:27,684
+it reduces the shifting of each layer's inputs,
+
+85
+00:06:27,704 --> 00:06:30,550
+which they called internal covariate shift.
+
+86
+00:06:31,020 --> 00:06:34,578
+But in 2018, researchers at MIT tested this carefully,
+
+87
+00:06:34,598 --> 00:06:38,421
+and found that the shifting is not really the main reason.
+
+88
+00:06:38,441 --> 00:06:42,993
+Batch norm works mostly because it makes the loss landscape smoother,
+
+89
+00:06:43,013 --> 00:06:47,698
+so the gradient is more reliable and larger learning rates become safe.
+
+90
+00:06:48,168 --> 00:06:52,986
+So the trick worked brilliantly for years before anyone fully understood why.
+
+91
+00:06:53,006 --> 00:06:57,007
+That happens often in deep learning: the experiment comes first,
+
+92
+00:06:57,027 --> 00:06:59,017
+and the theory catches up later.
+
+93
+00:06:59,487 --> 00:07:02,951
+One more practical note. Batch norm depends on the batch,
+
+94
+00:07:02,971 --> 00:07:06,618
+which is a problem for very small batches and for sequences.
+
+95
+00:07:06,638 --> 00:07:10,957
+That is why transformers use a close cousin called layer normalization,
+
+96
+00:07:10,977 --> 00:07:15,419
+which averages over the neurons of one example instead of over the batch.
+
+97
+00:07:16,839 --> 00:07:21,583
+And that completes part three. We now have a full toolbox for training well:
+
+98
+00:07:21,603 --> 00:07:25,721
+the right learning rate and batch size, Adam, good initialization,
+
+99
+00:07:25,741 --> 00:07:30,548
+ReLU and skip connections, dropout and weight decay, and batch normalization.
+
+100
+00:07:31,018 --> 00:07:35,937
+Each tool fixes one specific way that training goes wrong. Too slow or exploding:
+
+101
+00:07:35,957 --> 00:07:40,937
+tune the learning rate and use Adam. Dead signals: initialization, ReLU and skips.
+
+102
+00:07:40,957 --> 00:07:45,938
+Memorizing: dropout, weight decay, early stopping, more data. Fragile deep stacks:
+
+103
+00:07:45,958 --> 00:07:50,511
+batch norm. When your own network misbehaves, this list is where you start.
+
+104
+00:07:51,931 --> 00:07:57,936
+Recap. One: batch norm takes each neuron's values over the batch,
+
+105
+00:07:57,956 --> 00:08:05,722
+subtracts the mean and divides by the standard deviation. For two, four, six, eight,
+
+106
+00:08:05,742 --> 00:08:09,615
+that gave -1.342, -0.447, 0.447 and 1.342.
+
+107
+00:08:10,085 --> 00:08:15,977
+Two: the learned gamma and beta give back any scale and shift the layer needs.
+
+108
+00:08:15,997 --> 00:08:19,009
+Three: on our six layer sigmoid network,
+
+109
+00:08:19,029 --> 00:08:22,647
+batch norm turned 8.9 percent into 95.6 percent.
+
+110
+00:08:23,117 --> 00:08:28,155
+Homework: normalize the batch one, three, five, seven. Ignore gamma and beta.
+
+111
+00:08:28,175 --> 00:08:33,409
+What do you get? And why is it exactly the same as today's answer for two, four,
+
+112
+00:08:33,429 --> 00:08:35,774
+six, eight? Tell me in the comments.
+
+113
+00:08:37,194 --> 00:08:42,281
+Next episode, part four begins: networks that see. Our hero network gets eyes.
+
+114
+00:08:42,301 --> 00:08:46,406
+We slide a tiny three by three filter across an image, by hand,
+
+115
+00:08:46,426 --> 00:08:50,072
+and watch it discover edges. Subscribe and tap the bell,
+
+116
+00:08:50,092 --> 00:08:52,233
+you do not want to miss this one.

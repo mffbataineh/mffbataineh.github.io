@@ -1,0 +1,43 @@
+1
+00:00:00,570 --> 00:00:05,062
+One single number decides if your neural network learns, crawls,
+
+2
+00:00:05,082 --> 00:00:07,177
+or completely explodes. Watch.
+
+3
+00:00:07,647 --> 00:00:14,931
+Same digit network, same code. Learning rate 0.01: 50.8 percent. Too slow.
+
+4
+00:00:15,401 --> 00:00:21,042
+Learning rate one: 97.8 percent. Learning rate fifty: 10.3 percent.
+
+5
+00:00:21,062 --> 00:00:23,746
+It jumped right over the valley.
+
+6
+00:00:24,216 --> 00:00:28,911
+The trick pros use: big steps first, small steps later.
+
+7
+00:00:28,931 --> 00:00:32,854
+That lifted one run from 95.6 to 98.1 percent.
+
+8
+00:00:33,324 --> 00:00:36,375
+Too small and it crawls, too big and it explodes.
+
+9
+00:00:36,395 --> 00:00:39,509
+Finding that window is half of training a network.
+
+10
+00:00:39,979 --> 00:00:44,679
+Want to see every step worked out by hand? The full episode is on the channel.
+
+11
+00:00:44,699 --> 00:00:47,341
+Subscribe and tap the bell for the next one.

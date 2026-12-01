@@ -1,0 +1,39 @@
+1
+00:00:00,570 --> 00:00:08,145
+Same network, same data, same code. One run gets 96.9 percent. The other gets 7.8.
+
+2
+00:00:08,165 --> 00:00:08,516
+Why?
+
+3
+00:00:08,986 --> 00:00:11,830
+Only the starting weights changed. Too small,
+
+4
+00:00:11,850 --> 00:00:16,348
+and the signal shrinks ten times in every layer until it dies. Too big,
+
+5
+00:00:16,368 --> 00:00:19,021
+and the neurons get stuck at their limits.
+
+6
+00:00:19,491 --> 00:00:24,569
+The fix is one line: give each weight a spread of the square root of two over n,
+
+7
+00:00:24,589 --> 00:00:29,094
+where n is the number of inputs. The signal stays alive in every layer.
+
+8
+00:00:29,564 --> 00:00:31,545
+It is called He initialization,
+
+9
+00:00:31,565 --> 00:00:35,096
+and it is the default in modern libraries for a reason.
+
+10
+00:00:35,566 --> 00:00:40,538
+Full episode with every calculation on the channel. Subscribe and tap the bell.

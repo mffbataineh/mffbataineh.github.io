@@ -1,0 +1,507 @@
+1
+00:00:00,870 --> 00:00:06,858
+Right now, the air around you is full of radio signals: phones, Wi-Fi, satellites.
+
+2
+00:00:06,878 --> 00:00:12,427
+A receiver catches a short burst of one of them. Just 128 tiny measurements,
+
+3
+00:00:12,447 --> 00:00:13,599
+buried in noise.
+
+4
+00:00:14,069 --> 00:00:19,331
+Question: how was this signal modulated? Is it BPSK, QPSK, or 16-QAM?
+
+5
+00:00:19,351 --> 00:00:23,312
+Radio engineers call this modulation classification,
+
+6
+00:00:23,332 --> 00:00:27,829
+and it is the first thing a smart receiver must figure out.
+
+7
+00:00:28,299 --> 00:00:34,750
+Today a network with just 2,179 weights answers it correctly 99.5 percent of the
+
+8
+00:00:34,770 --> 00:00:39,683
+time at 10 dB. This is my own field, wireless communications,
+
+9
+00:00:39,703 --> 00:00:43,404
+and today our hero network goes to work in it.
+
+10
+00:00:47,474 --> 00:00:52,117
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+11
+00:00:52,587 --> 00:00:57,086
+Last time I asked why the forward process should leave almost no signal.
+
+12
+00:00:57,106 --> 00:00:59,596
+Because sampling starts from pure noise.
+
+13
+00:00:59,616 --> 00:01:04,617
+The network must be trained on inputs that look like the noise we actually start
+
+14
+00:01:04,637 --> 00:01:04,931
+from.
+
+15
+00:01:05,401 --> 00:01:08,895
+We have built networks that see, remember and create.
+
+16
+00:01:08,915 --> 00:01:11,613
+Now the final part of the series: beyond.
+
+17
+00:01:11,633 --> 00:01:16,983
+And we begin where neural networks are quietly changing real engineering systems.
+
+18
+00:01:18,403 --> 00:01:21,280
+First, what does a receiver actually measure?
+
+19
+00:01:21,300 --> 00:01:25,722
+At every instant it records two numbers: I, the in phase part, and Q,
+
+20
+00:01:25,742 --> 00:01:29,649
+the quadrature part. Together they form one point on a plane.
+
+21
+00:01:30,119 --> 00:01:35,438
+In BPSK the transmitter sends only two points, plus one and minus one.
+
+22
+00:01:35,458 --> 00:01:36,887
+One bit per symbol.
+
+23
+00:01:37,357 --> 00:01:41,325
+QPSK uses four points on a circle, two bits per symbol.
+
+24
+00:01:41,345 --> 00:01:45,894
+And 16-QAM uses a grid of sixteen points, four bits per symbol.
+
+25
+00:01:45,914 --> 00:01:50,535
+More points means more data, but the points sit closer together.
+
+26
+00:01:51,005 --> 00:01:53,099
+Why does the receiver not simply know?
+
+27
+00:01:53,119 --> 00:01:57,438
+Because modern links change their modulation all the time. Close to the tower,
+
+28
+00:01:57,458 --> 00:02:00,887
+your phone uses dense grids like 16-QAM and beyond to go fast.
+
+29
+00:02:00,907 --> 00:02:04,447
+At the edge of the cell, it falls back to QPSK to stay reliable.
+
+30
+00:02:04,467 --> 00:02:08,118
+And spectrum monitors, used by regulators and by cognitive radios,
+
+31
+00:02:08,138 --> 00:02:10,510
+listen to signals nobody described to them.
+
+32
+00:02:10,980 --> 00:02:16,816
+Then the channel adds noise. The signal to noise ratio, SNR, measured in decibels,
+
+33
+00:02:16,836 --> 00:02:20,744
+says how strong the signal is compared with that noise.
+
+34
+00:02:20,764 --> 00:02:25,672
+At 20 dB the clouds are tight. At 5 dB they swell and start to touch.
+
+35
+00:02:27,092 --> 00:02:32,204
+Let us read three real received BPSK samples at 10 dB.
+
+36
+00:02:32,224 --> 00:02:38,761
+At this SNR the noise has a standard deviation of 0.224 on each axis.
+
+37
+00:02:39,231 --> 00:02:45,639
+The amplitude of the first is the square root of I squared plus Q squared: 0.63.
+
+38
+00:02:45,659 --> 00:02:51,344
+Its phase is -17 degrees, close to zero. So it was probably a plus one.
+
+39
+00:02:51,814 --> 00:02:58,170
+The second has phase -164 degrees, close to 180: a minus one. The third,
+
+40
+00:02:58,190 --> 00:03:05,255
+-14 degrees: plus one again. Notice that every phase sits near zero or near 180.
+
+41
+00:03:05,275 --> 00:03:08,798
+That pattern is the fingerprint of BPSK.
+
+42
+00:03:09,268 --> 00:03:13,308
+A human expert would write rules like this for each modulation.
+
+43
+00:03:13,328 --> 00:03:18,527
+But with heavy noise, phase offsets and many modulation types, the rules explode.
+
+44
+00:03:18,547 --> 00:03:22,200
+So we let a network learn the fingerprints from examples.
+
+45
+00:03:23,620 --> 00:03:26,886
+How do we feed 128 complex samples to a network?
+
+46
+00:03:26,906 --> 00:03:30,104
+We turn the constellation into a small picture.
+
+47
+00:03:30,124 --> 00:03:32,637
+Divide the plane into an 8 by 8 grid,
+
+48
+00:03:32,657 --> 00:03:36,745
+and count what fraction of the samples falls into each cell.
+
+49
+00:03:37,215 --> 00:03:41,378
+That gives 64 numbers, a tiny image of the constellation.
+
+50
+00:03:41,398 --> 00:03:44,240
+For QPSK you can see four bright cells.
+
+51
+00:03:44,260 --> 00:03:48,717
+It is the same idea as the handwritten digits of episode ten,
+
+52
+00:03:48,737 --> 00:03:51,579
+but now the image is of a radio signal.
+
+53
+00:03:52,049 --> 00:03:58,757
+The network: 64 inputs, 32 ReLU neurons, and 3 outputs through a softmax,
+
+54
+00:03:58,777 --> 00:04:04,102
+one probability per modulation. 2,179 parameters in total.
+
+55
+00:04:05,522 --> 00:04:08,562
+The code starts with the three constellations,
+
+56
+00:04:08,582 --> 00:04:12,552
+scaled so that every modulation has the same average energy.
+
+57
+00:04:12,572 --> 00:04:14,614
+That keeps the comparison fair.
+
+58
+00:04:15,084 --> 00:04:20,866
+The frame function sends random symbols and adds Gaussian noise for the chosen SNR.
+
+59
+00:04:20,886 --> 00:04:24,222
+The features function builds our 8 by 8 picture.
+
+60
+00:04:24,692 --> 00:04:30,619
+Training is the softmax and cross entropy recipe from earlier episodes.
+
+61
+00:04:30,639 --> 00:04:36,649
+We train on 6,000 frames mixed over SNRs from 0 to 20 dB, for 60 epochs.
+
+62
+00:04:37,119 --> 00:04:41,325
+Then we test on fresh frames at four SNRs. Here is the output.
+
+63
+00:04:42,745 --> 00:04:44,065
+During training,
+
+64
+00:04:44,085 --> 00:04:50,848
+accuracy on a held out mix climbs from 85.3 percent after the first epoch to 94.7
+
+65
+00:04:50,868 --> 00:04:52,439
+percent at the end.
+
+66
+00:04:52,909 --> 00:05:01,487
+Split by SNR, the story is clear. At 20 dB: 100 percent. At 10 dB: 99.5. At 5 dB:
+
+67
+00:05:01,507 --> 00:05:09,129
+95.3. At 0 dB, where the noise is as strong as the signal: 75.5 percent.
+
+68
+00:05:09,599 --> 00:05:11,560
+Notice the shape of that curve.
+
+69
+00:05:11,580 --> 00:05:16,672
+Every communication engineer knows it from bit error rate plots. Above some SNR,
+
+70
+00:05:16,692 --> 00:05:21,529
+everything is easy. Below it, the information simply drowns, and no network,
+
+71
+00:05:21,549 --> 00:05:24,916
+however clever, can recover what the noise destroyed.
+
+72
+00:05:25,386 --> 00:05:27,693
+What did the hidden neurons learn?
+
+73
+00:05:27,713 --> 00:05:32,414
+Here are the 64 input weights of the neuron that fires most for QPSK,
+
+74
+00:05:32,434 --> 00:05:37,409
+drawn as a picture. It lights up exactly where the four QPSK points live.
+
+75
+00:05:37,429 --> 00:05:40,899
+The network discovered the constellation by itself.
+
+76
+00:05:42,319 --> 00:05:48,598
+Now look closely at 0 dB. This table counts the answers.
+
+77
+00:05:48,618 --> 00:05:55,798
+BPSK is recognized 99.0 percent of the time. But QPSK only 67.7,
+
+78
+00:05:55,818 --> 00:05:58,160
+and 16-QAM only 52.2.
+
+79
+00:05:58,630 --> 00:06:06,915
+QPSK and 16-QAM get confused with each other: 166 QPSK frames were called 16-QAM,
+
+80
+00:06:06,935 --> 00:06:14,605
+and 233 16-QAM frames were called QPSK. Let us see why with one hard frame.
+
+81
+00:06:15,075 --> 00:06:24,854
+This is really 16-QAM at 0 dB. The network's three scores are -2.06, 1.56 and 0.74.
+
+82
+00:06:24,874 --> 00:06:33,472
+Softmax raises e to each score: 0.13, 4.76 and 2.1, which add up to 6.98.
+
+83
+00:06:33,942 --> 00:06:42,546
+Divide each by the sum: BPSK 0.018, QPSK 0.682, 16-QAM 0.3. The network says QPSK.
+
+84
+00:06:42,566 --> 00:06:43,177
+Wrong.
+
+85
+00:06:43,197 --> 00:06:51,906
+At 0 dB the sixteen small clouds melt into four big blobs that look just like QPSK.
+
+86
+00:06:52,376 --> 00:06:57,286
+The fix comes straight from communications theory: listen longer.
+
+87
+00:06:57,306 --> 00:06:59,561
+With the same trained network,
+
+88
+00:06:59,581 --> 00:07:04,870
+512 samples per frame lift accuracy at 0 dB from 74.7 to 81.2 percent,
+
+89
+00:07:04,890 --> 00:07:06,993
+and 1024 samples reach 84.3.
+
+90
+00:07:07,013 --> 00:07:11,544
+More samples average away the noise and sharpen the picture.
+
+91
+00:07:12,014 --> 00:07:16,858
+Why does it help? Each cell of our picture is an average over the samples.
+
+92
+00:07:16,878 --> 00:07:18,567
+With 8 times more samples,
+
+93
+00:07:18,587 --> 00:07:23,825
+the random error in each cell shrinks by the square root of 8, about 2.83 times.
+
+94
+00:07:23,845 --> 00:07:26,454
+The sixteen blobs slowly separate again.
+
+95
+00:07:26,924 --> 00:07:30,159
+Retraining on longer frames, adding phase offsets,
+
+96
+00:07:30,179 --> 00:07:35,497
+and feeding raw samples to a convolutional or recurrent network pushes it further.
+
+97
+00:07:35,517 --> 00:07:39,012
+That is exactly what research groups in this field do.
+
+98
+00:07:40,432 --> 00:07:44,583
+Modulation classification is one example. In the same receiver,
+
+99
+00:07:44,603 --> 00:07:49,614
+networks estimate the channel: how the signal was bent and faded on its way,
+
+100
+00:07:49,634 --> 00:07:50,938
+so it can be undone.
+
+101
+00:07:51,408 --> 00:07:55,380
+Denoising autoencoders, like the one from episode 25,
+
+102
+00:07:55,400 --> 00:07:57,715
+clean sensor and radio signals.
+
+103
+00:07:57,735 --> 00:08:02,836
+Beamforming networks steer antenna arrays toward users in real time.
+
+104
+00:08:03,306 --> 00:08:04,389
+In power systems,
+
+105
+00:08:04,409 --> 00:08:09,059
+networks forecast tomorrow's electricity load from weather and calendar,
+
+106
+00:08:09,079 --> 00:08:10,745
+so power plants are ready.
+
+107
+00:08:10,765 --> 00:08:14,507
+And they detect faults on power lines within milliseconds.
+
+108
+00:08:14,977 --> 00:08:20,314
+The next generation of mobile networks, 6G, is being designed with this in mind.
+
+109
+00:08:20,334 --> 00:08:25,136
+Engineers call it AI native: learned components inside the radio itself,
+
+110
+00:08:25,156 --> 00:08:28,016
+from detecting signals to scheduling users,
+
+111
+00:08:28,036 --> 00:08:31,498
+working side by side with classic signal processing.
+
+112
+00:08:31,968 --> 00:08:37,289
+And on small devices, edge AI runs these networks right inside the radio, the meter,
+
+113
+00:08:37,309 --> 00:08:41,930
+or the sensor, with no cloud at all. The engineering rule stays the same:
+
+114
+00:08:41,950 --> 00:08:46,381
+know your physics, then let the network learn what the equations miss.
+
+115
+00:08:47,801 --> 00:08:52,113
+Let us recap. One: a receiver measures IQ samples,
+
+116
+00:08:52,133 --> 00:08:58,437
+and each modulation leaves its own fingerprint in the constellation. Two:
+
+117
+00:08:58,457 --> 00:09:05,107
+an 8 by 8 picture of 128 samples and a 2,179 parameter network recognized the
+
+118
+00:09:05,127 --> 00:09:10,392
+modulation 99.5 percent of the time at 10 dB. Three: at 0 dB,
+
+119
+00:09:10,412 --> 00:09:15,417
+QPSK and 16-QAM blur together, and listening longer helps,
+
+120
+00:09:15,437 --> 00:09:17,669
+from 74.7 to 84.3 percent.
+
+121
+00:09:18,139 --> 00:09:21,752
+Your homework, a classic for communication engineers.
+
+122
+00:09:21,772 --> 00:09:27,099
+If the SNR of a link rises by 10 dB, by what factor does the noise power drop?
+
+123
+00:09:27,119 --> 00:09:32,103
+And by what factor does the noise amplitude drop? Answer in the comments.
+
+124
+00:09:32,573 --> 00:09:37,805
+Next time, the deepest question of the series. Why do neural networks work at all?
+
+125
+00:09:37,825 --> 00:09:41,648
+We will build any curve we like out of little sigmoid bumps,
+
+126
+00:09:41,668 --> 00:09:45,683
+and meet the theorem that promises it always works. Episode 29:
+
+127
+00:09:45,703 --> 00:09:49,013
+universal approximation. Subscribe and tap the bell.

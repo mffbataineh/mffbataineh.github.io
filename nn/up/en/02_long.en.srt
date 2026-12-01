@@ -1,0 +1,459 @@
+1
+00:00:00,870 --> 00:00:04,012
+Ten students. Some passed the exam, some failed.
+
+2
+00:00:04,032 --> 00:00:07,371
+Can one artificial neuron learn to tell them apart,
+
+3
+00:00:07,391 --> 00:00:09,940
+just by drawing a single straight line?
+
+4
+00:00:10,410 --> 00:00:15,482
+In 1958, a machine built on this idea made headlines around the world.
+
+5
+00:00:15,502 --> 00:00:18,392
+Today you will run it yourself, by hand.
+
+6
+00:00:18,862 --> 00:00:23,333
+By the end of this episode you will know exactly where that line comes from,
+
+7
+00:00:23,353 --> 00:00:27,884
+what each weight does to it, and why turning the knobs by hand is not enough.
+
+8
+00:00:27,904 --> 00:00:28,593
+Let's begin.
+
+9
+00:00:32,663 --> 00:00:37,306
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+10
+00:00:38,726 --> 00:00:44,410
+Last time we built one artificial neuron. It multiplies each input by a weight,
+
+11
+00:00:44,430 --> 00:00:48,309
+adds a bias, and fires if the total z is zero or more.
+
+12
+00:00:48,779 --> 00:00:53,514
+Your homework: sunny, homework done, no friend. That is one, one, zero.
+
+13
+00:00:53,534 --> 00:00:57,465
+z equals zero point five, plus zero point eight, minus one,
+
+14
+00:00:57,485 --> 00:01:01,819
+which is zero point three. Zero or more, so it fires. You go out.
+
+15
+00:01:01,839 --> 00:01:03,426
+Well done if you got it.
+
+16
+00:01:03,896 --> 00:01:08,286
+Today that neuron gets a name and a job. It becomes the perceptron.
+
+17
+00:01:09,706 --> 00:01:10,275
+In 1958,
+
+18
+00:01:10,295 --> 00:01:16,017
+a psychologist named Frank Rosenblatt described a neuron that could learn from
+
+19
+00:01:16,037 --> 00:01:18,815
+examples. He called it the perceptron.
+
+20
+00:01:19,285 --> 00:01:23,163
+He then built it in hardware: the Mark One Perceptron.
+
+21
+00:01:23,183 --> 00:01:28,648
+Its eye was a camera made of a 20 by 20 grid of light sensors, 400 in total,
+
+22
+00:01:28,668 --> 00:01:30,669
+wired to adjustable weights.
+
+23
+00:01:31,139 --> 00:01:35,418
+It could learn to tell simple shapes apart, and newspapers went wild,
+
+24
+00:01:35,438 --> 00:01:38,969
+predicting machines that would soon walk, talk and think.
+
+25
+00:01:38,989 --> 00:01:41,274
+The real perceptron was much humbler.
+
+26
+00:01:41,294 --> 00:01:45,199
+But its core idea still sits inside every neural network today.
+
+27
+00:01:46,619 --> 00:01:51,236
+Here is our task. For each student we know two numbers: hours spent studying,
+
+28
+00:01:51,256 --> 00:01:54,969
+and hours spent on the phone. And we know whether they passed.
+
+29
+00:01:55,439 --> 00:02:00,941
+Each dot is a student. Pass and fail are shown in two colours. There are 10 of them.
+
+30
+00:02:00,961 --> 00:02:06,397
+The perceptron is a neuron with two inputs, x one and x two, and a step at the end:
+
+31
+00:02:06,417 --> 00:02:08,500
+one means pass, zero means fail.
+
+32
+00:02:08,970 --> 00:02:14,622
+We start with these weights: 0.6 for studying, minus 0.4 for the phone,
+
+33
+00:02:14,642 --> 00:02:19,175
+and a bias of minus 0.1. Studying helps, the phone hurts.
+
+34
+00:02:19,195 --> 00:02:21,811
+Let's see how good this guess is.
+
+35
+00:02:23,231 --> 00:02:26,867
+Student one studied 3 hours and spent 5 hours on the phone.
+
+36
+00:02:27,337 --> 00:02:36,806
+z equals 0.6 times 3, which is 1.8, plus minus 0.4 times 5, which is minus 2.0,
+
+37
+00:02:36,826 --> 00:02:41,370
+plus the bias, minus 0.1. Total: -0.3.
+
+38
+00:02:41,840 --> 00:02:46,440
+Negative, so the output is zero: fail. And this student really did fail.
+
+39
+00:02:46,460 --> 00:02:47,210
+One correct.
+
+40
+00:02:47,680 --> 00:02:56,002
+Student two: 6 hours of study, 2 on the phone. 3.6 minus 0.8 minus 0.1 gives 2.7.
+
+41
+00:02:56,022 --> 00:02:59,091
+Positive. Pass. Correct again.
+
+42
+00:02:59,561 --> 00:03:06,664
+Student three: 4 hours of study, 4 on the phone. 2.4 minus 1.6 minus 0.1 is 0.7.
+
+43
+00:03:06,684 --> 00:03:11,561
+Positive, so it predicts pass. But this student failed.
+
+44
+00:03:11,581 --> 00:03:14,944
+Our perceptron made its first mistake.
+
+45
+00:03:15,414 --> 00:03:18,970
+Do the same for all ten students and you get this table.
+
+46
+00:03:18,990 --> 00:03:23,377
+Seven times the sign of z matches the truth. Three times it does not:
+
+47
+00:03:23,397 --> 00:03:27,336
+the students at one and one, four and four, and three and two.
+
+48
+00:03:27,806 --> 00:03:32,867
+Notice something about the mistakes. Their z values are small: zero point one,
+
+49
+00:03:32,887 --> 00:03:36,905
+zero point seven, zero point nine. They are close to the edge,
+
+50
+00:03:36,925 --> 00:03:40,423
+where the perceptron is least sure. Keep that in mind.
+
+51
+00:03:41,843 --> 00:03:46,856
+Now the beautiful part. Where exactly does the perceptron change its mind?
+
+52
+00:03:46,876 --> 00:03:48,761
+Exactly where z equals zero.
+
+53
+00:03:49,231 --> 00:03:56,850
+Put in our numbers: 0.6 x one, minus 0.4 x two, minus 0.1, equals zero.
+
+54
+00:03:56,870 --> 00:04:03,735
+Solve for x two, and you get x two equals 1.5 x one, minus 0.25.
+
+55
+00:04:04,205 --> 00:04:06,807
+That is the equation of a straight line.
+
+56
+00:04:06,827 --> 00:04:11,722
+Every perceptron with two inputs is secretly a line drawn across the plane.
+
+57
+00:04:12,192 --> 00:04:16,537
+On one side, z is positive and it says pass. On the other side,
+
+58
+00:04:16,557 --> 00:04:21,387
+z is negative and it says fail. On the line itself, z is exactly zero.
+
+59
+00:04:21,407 --> 00:04:24,297
+This line is called the decision boundary.
+
+60
+00:04:24,767 --> 00:04:28,209
+Check it with student three at 4 hours of study.
+
+61
+00:04:28,229 --> 00:04:33,330
+The line there sits at x two equals 5.75. This student's phone time, 4,
+
+62
+00:04:33,350 --> 00:04:38,739
+is below the line, so they land on the pass side. That is why it was wrong.
+
+63
+00:04:39,209 --> 00:04:41,456
+And the weights have a meaning too.
+
+64
+00:04:41,476 --> 00:04:45,730
+The arrow made of w one and w two points straight out of the line,
+
+65
+00:04:45,750 --> 00:04:50,004
+toward the pass side. The bias slides the line without turning it.
+
+66
+00:04:51,424 --> 00:04:56,964
+What happens with more inputs? With three inputs, z equals zero is no longer a line.
+
+67
+00:04:56,984 --> 00:05:00,870
+It is a flat plane cutting through three dimensional space.
+
+68
+00:05:01,340 --> 00:05:07,241
+With 400 inputs, like Rosenblatt's camera, it is a flat surface in 400 dimensions,
+
+69
+00:05:07,261 --> 00:05:12,729
+called a hyperplane. We cannot picture it, but the math is exactly the same:
+
+70
+00:05:12,749 --> 00:05:14,895
+multiply, add, check the sign.
+
+71
+00:05:15,365 --> 00:05:20,704
+This simple idea, a weighted sum and a cut, is still used every day. Spam filters,
+
+72
+00:05:20,724 --> 00:05:25,997
+simple medical risk scores and many quick classifiers are linear models at heart.
+
+73
+00:05:26,017 --> 00:05:29,722
+They are fast, and you can read exactly why they decided.
+
+74
+00:05:31,142 --> 00:05:34,877
+In Python the perceptron is tiny. Here are our ten students,
+
+75
+00:05:34,897 --> 00:05:38,945
+each with hours studied, hours on the phone, and the true result.
+
+76
+00:05:39,415 --> 00:05:42,617
+The predict function computes z and applies the step.
+
+77
+00:05:42,637 --> 00:05:46,568
+Then we loop over every student and count how many it gets right.
+
+78
+00:05:47,038 --> 00:05:52,457
+Run it. It matches our hand work: minus zero point three, two point seven,
+
+79
+00:05:52,477 --> 00:05:55,985
+zero point seven. In total, 7 out of 10 correct.
+
+80
+00:05:56,455 --> 00:06:00,927
+Three students sit on the wrong side of the line: one and one, four and four,
+
+81
+00:06:00,947 --> 00:06:01,744
+three and two.
+
+82
+00:06:01,764 --> 00:06:06,177
+They all spent quite a lot of time on the phone for how little they studied.
+
+83
+00:06:07,597 --> 00:06:12,702
+So let's grab the knobs and move the line ourselves. First the bias. Watch:
+
+84
+00:06:12,722 --> 00:06:17,144
+as the bias goes down, the whole line slides, parallel to itself.
+
+85
+00:06:17,614 --> 00:06:22,556
+At a bias of minus two point five, accuracy climbs to 9 out of 10.
+
+86
+00:06:22,576 --> 00:06:27,143
+Then we turn the second weight, and the line rotates instead.
+
+87
+00:06:27,163 --> 00:06:30,301
+With w two at minus one, also 9 out of 10.
+
+88
+00:06:30,771 --> 00:06:35,920
+Why does a lower bias help here? Our mistakes all said pass when the truth was fail.
+
+89
+00:06:35,940 --> 00:06:40,659
+A lower bias makes the neuron harder to convince, so it says pass less often,
+
+90
+00:06:40,679 --> 00:06:43,367
+and the line moves away from those students.
+
+91
+00:06:43,837 --> 00:06:47,761
+Can we get all ten right? After some trial and error, yes.
+
+92
+00:06:47,781 --> 00:06:51,976
+Weights one and minus one, and a bias of minus one point five,
+
+93
+00:06:51,996 --> 00:06:55,172
+separate every student perfectly: 10 out of 10.
+
+94
+00:06:56,592 --> 00:07:00,279
+But notice what just happened. We found those numbers. A human,
+
+95
+00:07:00,299 --> 00:07:03,809
+looking at the picture, turning knobs. That is not learning,
+
+96
+00:07:03,829 --> 00:07:05,339
+that is us doing the work.
+
+97
+00:07:05,359 --> 00:07:10,223
+A real learning machine must find good weights on its own, from the examples alone.
+
+98
+00:07:10,693 --> 00:07:13,152
+With two inputs we can see the picture.
+
+99
+00:07:13,172 --> 00:07:18,237
+Rosenblatt's machine had four hundred inputs, and modern networks have millions.
+
+100
+00:07:18,257 --> 00:07:20,779
+Nobody can turn that many knobs by hand.
+
+101
+00:07:21,249 --> 00:07:26,653
+Rosenblatt's real breakthrough was a simple rule that moves the line automatically,
+
+102
+00:07:26,673 --> 00:07:31,750
+one mistake at a time, until the mistakes stop. That rule is the next episode,
+
+103
+00:07:31,770 --> 00:07:34,495
+and we will run every single step by hand.
+
+104
+00:07:35,915 --> 00:07:40,107
+Recap. One: the perceptron, from 1958, is a neuron with a step output:
+
+105
+00:07:40,127 --> 00:07:44,259
+z equals w x plus b, pass if z is zero or more. Two: with two inputs,
+
+106
+00:07:44,279 --> 00:07:47,629
+z equals zero is a straight line, the decision boundary.
+
+107
+00:07:47,649 --> 00:07:50,637
+Ours was x two equals 1.5 x one minus 0.25. Three:
+
+108
+00:07:50,657 --> 00:07:53,465
+our guessed weights got 7 of 10 students right.
+
+109
+00:07:53,485 --> 00:07:56,534
+The weights rotate the line and the bias slides it.
+
+110
+00:07:57,004 --> 00:08:01,496
+Homework. A new student studied 5 hours and spent 4 hours on the phone.
+
+111
+00:08:01,516 --> 00:08:06,516
+With our original weights, what is z, and does the perceptron say pass or fail?
+
+112
+00:08:06,536 --> 00:08:08,550
+Put your answer in the comments.
+
+113
+00:08:09,020 --> 00:08:11,680
+Next episode: the perceptron learning rule.
+
+114
+00:08:11,700 --> 00:08:16,292
+We start from these exact weights and watch the line fix its own mistakes,
+
+115
+00:08:16,312 --> 00:08:20,406
+update by update. Subscribe and tap the bell so you don't miss it.

@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:01,897
+Thirty episodes ago,
+
+2
+00:00:01,917 --> 00:00:06,341
+our hero network was one single neuron making one single decision.
+
+3
+00:00:06,811 --> 00:00:11,067
+Then, episode by episode, it learned to see, to remember, and to create.
+
+4
+00:00:11,537 --> 00:00:14,847
+Our final network, built from zero in NumPy,
+
+5
+00:00:14,867 --> 00:00:20,146
+reads handwritten digits it has never seen with 96.1 percent accuracy.
+
+6
+00:00:20,616 --> 00:00:23,453
+In PyTorch, the same network is three lines,
+
+7
+00:00:23,473 --> 00:00:27,609
+and loss dot backward does every derivative we once did by hand.
+
+8
+00:00:28,079 --> 00:00:33,113
+Because we built every piece of it by hand, nothing in it is a black box anymore.
+
+9
+00:00:33,133 --> 00:00:35,547
+Watch the final episode on the channel.

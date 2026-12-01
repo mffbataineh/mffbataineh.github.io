@@ -1,0 +1,487 @@
+1
+00:00:00,870 --> 00:00:05,045
+Same network. Same data. Same code. I change one single number,
+
+2
+00:00:05,065 --> 00:00:09,440
+and the accuracy jumps from fifty percent to ninety eight percent,
+
+3
+00:00:09,460 --> 00:00:10,971
+or crashes down to ten.
+
+4
+00:00:11,441 --> 00:00:15,550
+That number is the learning rate. And its partner, the batch size,
+
+5
+00:00:15,570 --> 00:00:19,991
+decides how fast and how noisy the learning is. Today we will see both,
+
+6
+00:00:20,011 --> 00:00:21,117
+with real numbers.
+
+7
+00:00:25,187 --> 00:00:29,830
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:31,250 --> 00:00:36,010
+Last time, our own NumPy network learned to read handwritten digits.
+
+9
+00:00:36,030 --> 00:00:41,704
+Sixty four pixels in, thirty two hidden neurons, ten outputs, one for each digit.
+
+10
+00:00:42,174 --> 00:00:48,718
+And the homework: a photo of twenty eight by twenty eight pixels gives 784 inputs.
+
+11
+00:00:48,738 --> 00:00:54,002
+784 times thirty two, plus thirty two times ten, is 25408 weights.
+
+12
+00:00:54,022 --> 00:00:58,325
+Ten times more than our little eight by eight network.
+
+13
+00:00:58,795 --> 00:01:03,505
+But when we trained it, we quietly picked two numbers: a learning rate of one,
+
+14
+00:01:03,525 --> 00:01:06,173
+and a batch of thirty two images. Why those?
+
+15
+00:01:06,193 --> 00:01:09,083
+Today we find out what happens if we pick badly.
+
+16
+00:01:10,503 --> 00:01:12,830
+Imagine you are on a foggy hill at night,
+
+17
+00:01:12,850 --> 00:01:17,410
+and you want to reach the lowest point of the valley. You cannot see the valley.
+
+18
+00:01:17,430 --> 00:01:19,929
+You can only feel the slope under your feet.
+
+19
+00:01:20,399 --> 00:01:23,601
+Gradient descent tells you which way is downhill.
+
+20
+00:01:23,621 --> 00:01:26,955
+The learning rate tells you how big a step to take.
+
+21
+00:01:26,975 --> 00:01:31,032
+Let's use the simplest valley there is: the loss is w squared,
+
+22
+00:01:31,052 --> 00:01:33,071
+and we start at w equals three.
+
+23
+00:01:33,541 --> 00:01:37,839
+Every step follows one rule: the new w equals the old w,
+
+24
+00:01:37,859 --> 00:01:43,854
+minus the learning rate times the slope. Here the slope of w squared is two w.
+
+25
+00:01:45,274 --> 00:01:51,342
+First, a good learning rate, 0.4. At w equals three the slope is six.
+
+26
+00:01:51,362 --> 00:01:57,166
+So the new w is three minus 0.4 times six, which is 0.6. One step,
+
+27
+00:01:57,186 --> 00:01:59,372
+and we are already close.
+
+28
+00:01:59,842 --> 00:02:03,412
+Keep going, and after six steps w is practically zero.
+
+29
+00:02:03,432 --> 00:02:06,536
+The ball rolled down and stopped at the bottom.
+
+30
+00:02:07,006 --> 00:02:13,162
+Now a tiny learning rate, 0.05. Each step only removes a tenth of w.
+
+31
+00:02:13,182 --> 00:02:19,702
+After the same six steps we are still at 1.59. Safe, but painfully slow.
+
+32
+00:02:20,172 --> 00:02:24,288
+And now a learning rate that is too big, 1.05.
+
+33
+00:02:24,308 --> 00:02:27,704
+Three minus 1.05 times six gives -3.3.
+
+34
+00:02:27,724 --> 00:02:33,818
+We jumped right over the valley and landed higher on the other side.
+
+35
+00:02:34,288 --> 00:02:38,718
+Every jump is bigger than the last. After six steps w is 5.31,
+
+36
+00:02:38,738 --> 00:02:43,957
+farther from the bottom than where we started. This is called divergence.
+
+37
+00:02:43,977 --> 00:02:46,756
+The loss does not go down, it explodes.
+
+38
+00:02:48,176 --> 00:02:51,391
+Now the real network. Here is our training function.
+
+39
+00:02:51,411 --> 00:02:55,187
+For every epoch we shuffle the images, cut them into batches,
+
+40
+00:02:55,207 --> 00:02:58,733
+and for every batch we run forward, then one update step.
+
+41
+00:02:59,203 --> 00:03:02,080
+The learning rate lives in exactly one line:
+
+42
+00:03:02,100 --> 00:03:05,372
+every weight moves by minus lr times its gradient.
+
+43
+00:03:05,392 --> 00:03:10,574
+The batch size lives in this loop, which jumps through the data batch by batch.
+
+44
+00:03:11,044 --> 00:03:15,770
+Let's run three learning rates for twenty epochs each, with batches of thirty two.
+
+45
+00:03:17,190 --> 00:03:22,179
+Watch the loss curves. With 0.01, the loss barely moves:
+
+46
+00:03:22,199 --> 00:03:27,098
+from 2.404 after the first epoch to 2.173 after twenty.
+
+47
+00:03:27,118 --> 00:03:33,180
+The network learned almost nothing, 50.8 percent on the test images.
+
+48
+00:03:33,650 --> 00:03:39,740
+With a learning rate of one, the curve dives. The loss falls to 0.066,
+
+49
+00:03:39,760 --> 00:03:45,151
+and the test accuracy is 97.8 percent. This is the sweet spot.
+
+50
+00:03:45,621 --> 00:03:50,601
+And with fifty, the loss starts at 16.614 and ends at 24.862,
+
+51
+00:03:50,621 --> 00:03:55,027
+far worse than random guessing. Accuracy 10.3 percent,
+
+52
+00:03:55,047 --> 00:04:00,191
+which is exactly what you get by guessing one digit out of ten.
+
+53
+00:04:00,661 --> 00:04:06,601
+So the learning rate has a window. Below it, learning crawls. Above it,
+
+54
+00:04:06,621 --> 00:04:13,652
+learning explodes. In practice, people try values ten times apart, like 0.001, 0.01,
+
+55
+00:04:13,672 --> 00:04:16,086
+0.1 and 1, and keep the best.
+
+56
+00:04:17,506 --> 00:04:20,037
+Now the second number. To compute the slope,
+
+57
+00:04:20,057 --> 00:04:23,283
+how many images should we look at before we take a step?
+
+58
+00:04:23,753 --> 00:04:28,009
+Option one: all 1437 training images, then one step.
+
+59
+00:04:28,029 --> 00:04:32,615
+This is full batch gradient descent. The slope is exact,
+
+60
+00:04:32,635 --> 00:04:35,904
+but each epoch gives us only one update.
+
+61
+00:04:36,374 --> 00:04:41,839
+Option two: one single image, then a step. This is stochastic gradient descent,
+
+62
+00:04:41,859 --> 00:04:47,116
+S G D. Thousands of updates, but each slope is a guess based on one example.
+
+63
+00:04:47,586 --> 00:04:51,558
+Option three, the one almost everyone uses: a mini batch,
+
+64
+00:04:51,578 --> 00:04:55,971
+for example thirty two images. That gives 45 updates per epoch,
+
+65
+00:04:55,991 --> 00:04:59,123
+each one with a decent estimate of the slope.
+
+66
+00:04:59,593 --> 00:05:03,334
+Here is the same network, trained for ten epochs with each choice.
+
+67
+00:05:03,804 --> 00:05:09,303
+Full batch made only 10 updates and reached 57.5 percent.
+
+68
+00:05:09,323 --> 00:05:14,628
+Mini batches made 450 updates and reached 96.7 percent.
+
+69
+00:05:14,648 --> 00:05:21,309
+One image at a time made 14370 updates and also reached 96.7 percent.
+
+70
+00:05:21,779 --> 00:05:23,821
+So why not always use one image?
+
+71
+00:05:23,841 --> 00:05:27,816
+Because the computer is built to process many numbers at once.
+
+72
+00:05:27,836 --> 00:05:31,683
+A batch of thirty two runs almost as fast as a batch of one,
+
+73
+00:05:31,703 --> 00:05:34,776
+so mini batches give us the best of both worlds.
+
+74
+00:05:36,196 --> 00:05:41,370
+Look at the loss of each update during the first steps. With one image,
+
+75
+00:05:41,390 --> 00:05:45,174
+the loss jumps around wildly, between 1.449 and 3.5,
+
+76
+00:05:45,194 --> 00:05:49,124
+because every single image pulls in its own direction.
+
+77
+00:05:49,594 --> 00:05:54,413
+With thirty two images, the noise averages out and the path is much smoother.
+
+78
+00:05:54,433 --> 00:05:59,253
+A little noise is actually useful: it can shake the network out of bad spots.
+
+79
+00:05:59,273 --> 00:06:01,578
+Too much noise, and it never settles.
+
+80
+00:06:02,048 --> 00:06:05,280
+Think of it like asking for directions. Ask one stranger,
+
+81
+00:06:05,300 --> 00:06:09,959
+and you might be sent the wrong way. Ask thirty two people and follow the average,
+
+82
+00:06:09,979 --> 00:06:14,695
+and you will almost always head in the right direction, while still moving quickly.
+
+83
+00:06:16,115 --> 00:06:21,288
+Here is a problem. With one image per step and a learning rate of 0.6,
+
+84
+00:06:21,308 --> 00:06:26,110
+the loss never calms down. After ten epochs it is still bouncing,
+
+85
+00:06:26,130 --> 00:06:28,929
+and the test accuracy is 95.6 percent.
+
+86
+00:06:29,399 --> 00:06:35,701
+The fix is beautiful. Take big steps at the start, when we are far from the bottom,
+
+87
+00:06:35,721 --> 00:06:41,414
+and small steps at the end. We keep 0.6 for five epochs, then drop to 0.06.
+
+88
+00:06:41,884 --> 00:06:47,102
+The loss settles to 0.026 and the accuracy climbs to 98.1 percent.
+
+89
+00:06:47,122 --> 00:06:53,610
+This is called a learning rate schedule, and almost every modern network uses one.
+
+90
+00:06:55,030 --> 00:07:00,349
+The networks behind today's chatbots and image generators use the same two ideas,
+
+91
+00:07:00,369 --> 00:07:05,095
+just at a giant scale. Their batches can hold millions of words at once,
+
+92
+00:07:05,115 --> 00:07:07,138
+spread over thousands of chips.
+
+93
+00:07:07,608 --> 00:07:11,086
+And their learning rate is never constant. It starts tiny,
+
+94
+00:07:11,106 --> 00:07:15,669
+rises during a short warm up so the random starting weights are not shocked,
+
+95
+00:07:15,689 --> 00:07:20,433
+then slowly falls for the rest of training, like a car that accelerates gently,
+
+96
+00:07:20,453 --> 00:07:22,725
+cruises, and brakes softly at the end.
+
+97
+00:07:23,195 --> 00:07:27,922
+Our tiny schedule from a moment ago, five big epochs and then small ones,
+
+98
+00:07:27,942 --> 00:07:30,393
+is the same idea in its simplest form.
+
+99
+00:07:30,413 --> 00:07:33,645
+You already understand how the giants are trained.
+
+100
+00:07:35,065 --> 00:07:36,630
+So what should you choose?
+
+101
+00:07:36,650 --> 00:07:40,288
+There is no single magic value that works for every network,
+
+102
+00:07:40,308 --> 00:07:42,909
+but there are rules engineers actually use.
+
+103
+00:07:42,929 --> 00:07:47,116
+Start with a mini batch between thirty two and two hundred fifty six,
+
+104
+00:07:47,136 --> 00:07:48,884
+as big as your memory allows.
+
+105
+00:07:49,354 --> 00:07:54,005
+Try learning rates ten times apart, and watch the loss in the first epoch.
+
+106
+00:07:54,025 --> 00:07:58,550
+If it goes up, the rate is too big. If it hardly moves, it is too small.
+
+107
+00:07:59,020 --> 00:08:02,788
+If you make the batch bigger, the slope estimate gets more reliable,
+
+108
+00:08:02,808 --> 00:08:05,740
+so you can usually make the learning rate bigger too.
+
+109
+00:08:05,760 --> 00:08:08,302
+And always finish training with smaller steps,
+
+110
+00:08:08,322 --> 00:08:10,753
+so the network settles calmly at the bottom.
+
+111
+00:08:12,173 --> 00:08:18,111
+Let's recap. One: the learning rate is the step size. On our digits,
+
+112
+00:08:18,131 --> 00:08:24,507
+0.01 reached 50.8 percent, one reached 97.8, and fifty collapsed to 10.3.
+
+113
+00:08:24,977 --> 00:08:25,317
+Two:
+
+114
+00:08:25,337 --> 00:08:32,427
+mini batches of thirty two gave 450 useful updates and 96.7 percent in only ten
+
+115
+00:08:32,447 --> 00:08:36,928
+epochs. Three: big steps first, small steps later,
+
+116
+00:08:36,948 --> 00:08:40,168
+lifted us from 95.6 to 98.1 percent.
+
+117
+00:08:40,638 --> 00:08:46,402
+Your homework: our training set has 1437 images. With a batch size of sixty four,
+
+118
+00:08:46,422 --> 00:08:51,543
+how many updates happen in one epoch? Write your answer in the comments.
+
+119
+00:08:51,563 --> 00:08:54,971
+I will give it at the start of the next episode.
+
+120
+00:08:56,391 --> 00:09:00,986
+Next episode, we give our hiker a memory. Momentum, RMSProp and Adam,
+
+121
+00:09:01,006 --> 00:09:05,869
+three smarter ways to walk downhill, racing each other on a 3D landscape.
+
+122
+00:09:05,889 --> 00:09:10,083
+Subscribe and tap the bell so you don't miss it. See you there.

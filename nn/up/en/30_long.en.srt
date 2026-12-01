@@ -1,0 +1,467 @@
+1
+00:00:00,870 --> 00:00:05,811
+Thirty episodes ago, this was all we had. One lonely neuron. A few inputs,
+
+2
+00:00:05,831 --> 00:00:09,431
+a few weights, a sum, and a single yes or no decision.
+
+3
+00:00:09,901 --> 00:00:14,034
+Since then it learned to compute, to see, to remember, to create,
+
+4
+00:00:14,054 --> 00:00:18,761
+and to listen to radio signals. Today, in the final episode, it graduates.
+
+5
+00:00:19,231 --> 00:00:23,628
+We take the digit network we built by hand, line by line in NumPy,
+
+6
+00:00:23,648 --> 00:00:27,912
+and rebuild it in PyTorch, the tool professionals use every day.
+
+7
+00:00:27,932 --> 00:00:30,321
+Then we look back at the whole road.
+
+8
+00:00:34,391 --> 00:00:39,034
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:39,504 --> 00:00:44,908
+Last time I asked for the value of our bump at its right edge, x equals one.
+
+10
+00:00:44,928 --> 00:00:50,475
+Sigmoid of ten is almost one, sigmoid of zero is one half, so the bump is 0.5.
+
+11
+00:00:50,495 --> 00:00:53,259
+At each edge, it stands at half height.
+
+12
+00:00:54,679 --> 00:00:58,028
+First, the road we travelled. Part one, the neuron.
+
+13
+00:00:58,048 --> 00:01:02,454
+A perceptron drew a line between two classes, learned it by itself,
+
+14
+00:01:02,474 --> 00:01:06,153
+and then failed on XOR, until we gave it a hidden layer.
+
+15
+00:01:06,623 --> 00:01:10,707
+Part two, the network. We pushed numbers forward, measured the loss,
+
+16
+00:01:10,727 --> 00:01:13,301
+and sent every derivative backward by hand.
+
+17
+00:01:13,321 --> 00:01:17,948
+Then we wrote our own NumPy network and taught it to read handwritten digits.
+
+18
+00:01:18,418 --> 00:01:22,937
+Part three, training well: learning rates, Adam, good initialization,
+
+19
+00:01:22,957 --> 00:01:27,936
+dropout and batch normalization. The craft of making training actually work,
+
+20
+00:01:27,956 --> 00:01:30,238
+quickly and reliably, on real data.
+
+21
+00:01:30,708 --> 00:01:36,080
+Part four, networks that see: a kernel sliding over an image, pooling, LeNet,
+
+22
+00:01:36,100 --> 00:01:41,612
+AlexNet and ResNet. Part five, networks that remember: loops, gates, attention,
+
+23
+00:01:41,632 --> 00:01:43,573
+and finally the transformer.
+
+24
+00:01:44,043 --> 00:01:46,082
+Part six, networks that create:
+
+25
+00:01:46,102 --> 00:01:49,601
+an autoencoder that squeezed digits into two numbers,
+
+26
+00:01:49,621 --> 00:01:54,050
+a forger and a detective at war, and a spiral born from pure noise.
+
+27
+00:01:54,520 --> 00:01:57,978
+And part seven, beyond: radio receivers, power grids,
+
+28
+00:01:57,998 --> 00:02:02,899
+and the theorem that explains why any of this works. That is the whole map.
+
+29
+00:02:02,919 --> 00:02:05,524
+Now let us put it to work one last time.
+
+30
+00:02:06,944 --> 00:02:10,416
+Here is our network, written from zero.
+
+31
+00:02:10,436 --> 00:02:17,309
+The 1,797 digit images are split into 1,437 for training and 360 for testing.
+
+32
+00:02:17,329 --> 00:02:23,039
+Every layer is initialized with random numbers in a small range.
+
+33
+00:02:23,509 --> 00:02:28,852
+The forward pass: a ReLU hidden layer of thirty two neurons, then ten scores,
+
+34
+00:02:28,872 --> 00:02:31,568
+turned into probabilities with softmax.
+
+35
+00:02:32,038 --> 00:02:36,063
+The backward pass: the famous p minus one at the correct class,
+
+36
+00:02:36,083 --> 00:02:38,760
+then the chain rule into the hidden layer.
+
+37
+00:02:38,780 --> 00:02:42,934
+Every derivative here is one we derived by hand in episode eight.
+
+38
+00:02:43,404 --> 00:02:49,231
+And the update: step every weight against its gradient, with learning rate 0.1.
+
+39
+00:02:49,251 --> 00:02:53,227
+We train for 30 epochs with batches of 32. The result:
+
+40
+00:02:53,697 --> 00:02:59,319
+96.1 percent of digits it has never seen, correctly read.
+
+41
+00:02:59,339 --> 00:03:04,268
+After the first epoch it was only at 43.3 percent.
+
+42
+00:03:04,288 --> 00:03:07,633
+The loss fell from 2.113 to 0.083.
+
+43
+00:03:08,103 --> 00:03:14,265
+Here are some of its answers. A one, a seven, a four, a zero, a two. All correct.
+
+44
+00:03:14,285 --> 00:03:19,378
+It made 14 mistakes in 360. Like this one: a 5 that it read as a 1.
+
+45
+00:03:19,398 --> 00:03:21,897
+Even good networks have bad days.
+
+46
+00:03:22,367 --> 00:03:27,606
+Is it overfitting? On the training images it scores 98.5 percent,
+
+47
+00:03:27,626 --> 00:03:32,946
+on new images 96.1. A gap of only 2.4 points. Remember episode 15:
+
+48
+00:03:32,966 --> 00:03:38,772
+a small gap means the network learned digits, not the training pictures.
+
+49
+00:03:39,242 --> 00:03:41,716
+And what do the hidden neurons look for?
+
+50
+00:03:41,736 --> 00:03:46,206
+Here are the input weights of three of them, drawn as pictures. Strokes,
+
+51
+00:03:46,226 --> 00:03:47,328
+loops and corners,
+
+52
+00:03:47,348 --> 00:03:51,444
+patterns the network invented by itself from nothing but examples.
+
+53
+00:03:52,864 --> 00:03:59,014
+Now the same network in PyTorch. Same data, same split idea, same sizes: sixty four,
+
+54
+00:03:59,034 --> 00:04:04,082
+thirty two, ten. The whole model is one line: a linear layer, a ReLU,
+
+55
+00:04:04,102 --> 00:04:05,625
+another linear layer.
+
+56
+00:04:06,095 --> 00:04:11,974
+CrossEntropyLoss is softmax and cross entropy together, exactly our two lines.
+
+57
+00:04:11,994 --> 00:04:16,511
+SGD with learning rate zero point one is exactly our update.
+
+58
+00:04:16,981 --> 00:04:19,723
+And now the magic line: loss dot backward.
+
+59
+00:04:19,743 --> 00:04:23,274
+In episode eight we computed every derivative by hand.
+
+60
+00:04:23,294 --> 00:04:27,746
+Here PyTorch's autograd records every operation of the forward pass,
+
+61
+00:04:27,766 --> 00:04:32,678
+then runs the chain rule backward for us, through any network, of any size.
+
+62
+00:04:33,148 --> 00:04:38,672
+One small detail: opt dot zero grad. PyTorch adds new gradients on top of old ones,
+
+63
+00:04:38,692 --> 00:04:42,814
+so before every backward pass we clear them. Forget this line,
+
+64
+00:04:42,834 --> 00:04:46,421
+and the network learns from a pile of stale gradients.
+
+65
+00:04:46,891 --> 00:04:51,205
+This is the whole point of the series. Because you built it yourself,
+
+66
+00:04:51,225 --> 00:04:53,781
+this short code is no longer a black box.
+
+67
+00:04:53,801 --> 00:04:57,110
+You know exactly what every line is doing underneath.
+
+68
+00:04:57,580 --> 00:05:02,344
+Count the lines: our version has 28 lines of code, the PyTorch version 19.
+
+69
+00:05:02,364 --> 00:05:05,965
+Run the PyTorch file yourself, it is in the description.
+
+70
+00:05:05,985 --> 00:05:10,943
+It uses its own random numbers, so the exact percentage will differ a little,
+
+71
+00:05:10,963 --> 00:05:13,982
+but it is the same network and the same recipe.
+
+72
+00:05:15,402 --> 00:05:19,830
+Why switch at all, if NumPy works? Three reasons. First, autograd:
+
+73
+00:05:19,850 --> 00:05:24,075
+no more hand derivatives, so you can try a new idea in minutes.
+
+74
+00:05:24,545 --> 00:05:28,758
+Second, GPUs. Move the model to a graphics card with one line,
+
+75
+00:05:28,778 --> 00:05:31,557
+and the same code runs many times faster.
+
+76
+00:05:31,577 --> 00:05:35,722
+That is what made networks with billions of weights possible.
+
+77
+00:05:36,192 --> 00:05:41,340
+Third, building blocks. Convolution layers, LSTMs, attention, normalization:
+
+78
+00:05:41,360 --> 00:05:46,235
+every piece we built by hand in this series is a ready made layer there.
+
+79
+00:05:46,255 --> 00:05:48,751
+You now know what is inside each one.
+
+80
+00:05:49,221 --> 00:05:53,921
+PyTorch is not the only choice. TensorFlow and JAX are popular too,
+
+81
+00:05:53,941 --> 00:05:58,924
+and new libraries keep appearing. Do not worry about which one to pick.
+
+82
+00:05:58,944 --> 00:06:03,292
+The ideas inside are identical, and you already own the ideas.
+
+83
+00:06:04,712 --> 00:06:08,662
+Where do you go from here? Strengthen the mathematics underneath:
+
+84
+00:06:08,682 --> 00:06:12,327
+linear algebra for the matrices, calculus for the gradients,
+
+85
+00:06:12,347 --> 00:06:17,091
+probability for the losses. Every episode of this series stood on those three.
+
+86
+00:06:17,561 --> 00:06:22,712
+Then build something of your own. Take a problem you care about, from your studies,
+
+87
+00:06:22,732 --> 00:06:27,135
+your work, or your city, collect data, and train a small network on it.
+
+88
+00:06:27,155 --> 00:06:30,188
+One real project teaches more than ten tutorials.
+
+89
+00:06:30,658 --> 00:06:36,586
+A great exercise: redo this series in PyTorch. Rebuild the XOR network of episode 9,
+
+90
+00:06:36,606 --> 00:06:41,968
+the convolutional network of episode 18, and compare your answers with ours.
+
+91
+00:06:41,988 --> 00:06:45,438
+Every number we printed is a check for your code.
+
+92
+00:06:45,908 --> 00:06:50,659
+And when you read about a new model in the news, try to find the pieces you know:
+
+93
+00:06:50,679 --> 00:06:53,839
+the neurons, the losses, the gradients, the attention.
+
+94
+00:06:53,859 --> 00:06:57,079
+You will be surprised how much of it you now recognize.
+
+95
+00:06:58,499 --> 00:07:01,792
+Let us recap the final episode. One: our NumPy network,
+
+96
+00:07:01,812 --> 00:07:03,779
+2,410 parameters built from zero,
+
+97
+00:07:03,799 --> 00:07:07,574
+reads digits it has never seen with 96.1 percent accuracy. Two:
+
+98
+00:07:07,594 --> 00:07:10,164
+in PyTorch the same network is a few lines,
+
+99
+00:07:10,184 --> 00:07:14,320
+and loss dot backward does the chain rule we once did by hand. Three:
+
+100
+00:07:14,340 --> 00:07:18,596
+across 30 episodes and 7 parts, one neuron grew into networks that see,
+
+101
+00:07:18,616 --> 00:07:19,801
+remember and create.
+
+102
+00:07:20,271 --> 00:07:24,570
+Your final homework. Change the hidden layer from 32 to 64 neurons,
+
+103
+00:07:24,590 --> 00:07:29,276
+in either version, and train again. Does the test accuracy go up? Try it,
+
+104
+00:07:29,296 --> 00:07:33,917
+and tell us what you found in the comments. The answer may surprise you.
+
+105
+00:07:35,337 --> 00:07:37,978
+Thank you for walking this whole road with me,
+
+106
+00:07:37,998 --> 00:07:40,929
+from a single neuron to the transformer and beyond.
+
+107
+00:07:40,949 --> 00:07:45,731
+If you followed all thirty episodes, you did something many people only talk about.
+
+108
+00:07:45,751 --> 00:07:49,839
+You built neural networks with your own hands, and you understand them.
+
+109
+00:07:50,309 --> 00:07:54,194
+When we started, a neural network may have sounded like magic.
+
+110
+00:07:54,214 --> 00:07:58,854
+Now you know it is a pile of simple pieces: weighted sums, a bend, a loss,
+
+111
+00:07:58,874 --> 00:08:03,893
+and the chain rule, repeated with patience. That understanding is yours to keep.
+
+112
+00:08:04,363 --> 00:08:09,147
+Share this series with a friend who wants to understand AI, not just use it.
+
+113
+00:08:09,167 --> 00:08:13,699
+And please, keep learning. The best engineers never stop being students.
+
+114
+00:08:14,169 --> 00:08:18,775
+This is the end of Neural Networks from Zero, but not the end of the journey.
+
+115
+00:08:18,795 --> 00:08:22,200
+On this channel you will find more series in mathematics,
+
+116
+00:08:22,220 --> 00:08:26,226
+engineering and machine learning, built the same way, step by step.
+
+117
+00:08:26,246 --> 00:08:30,191
+Subscribe and tap the bell, and I will see you in the next series.

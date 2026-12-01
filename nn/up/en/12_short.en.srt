@@ -1,0 +1,43 @@
+1
+00:00:00,570 --> 00:00:05,669
+Four optimizers race down the same narrow valley, from the same starting point.
+
+2
+00:00:05,689 --> 00:00:08,325
+Guess which one reaches the bottom first.
+
+3
+00:00:08,795 --> 00:00:14,781
+Plain SGD only sees the slope under its feet, so it zigzags between the walls:
+
+4
+00:00:14,801 --> 00:00:15,474
+98 steps.
+
+5
+00:00:15,944 --> 00:00:23,432
+Momentum remembers its direction and cancels the zigzag: 29 steps. RMSProp: 42.
+
+6
+00:00:23,452 --> 00:00:24,287
+Adam: 50.
+
+7
+00:00:24,757 --> 00:00:30,987
+But on a real digit network, Adam hit 72.5 percent after one epoch,
+
+8
+00:00:31,007 --> 00:00:32,946
+while SGD was at 9.4.
+
+9
+00:00:33,416 --> 00:00:38,378
+The lesson: no optimizer wins everywhere, but Adam is the safest place to start.
+
+10
+00:00:38,848 --> 00:00:43,170
+Every update worked out by hand in the full episode on the channel.
+
+11
+00:00:43,190 --> 00:00:44,920
+Subscribe and tap the bell.

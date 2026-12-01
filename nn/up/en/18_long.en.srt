@@ -1,0 +1,479 @@
+1
+00:00:00,870 --> 00:00:07,045
+Two networks read handwritten digits. One has 2,410 weights.
+
+2
+00:00:07,065 --> 00:00:09,626
+The other has only 1,610.
+
+3
+00:00:10,096 --> 00:00:13,787
+Which one do you think reads digits better? By the end of this video,
+
+4
+00:00:13,807 --> 00:00:16,959
+you will have built the smaller one yourself, line by line,
+
+5
+00:00:16,979 --> 00:00:18,519
+and you will know the answer.
+
+6
+00:00:18,989 --> 00:00:23,577
+And then I will show you one tiny change to the test images that breaks it
+
+7
+00:00:23,597 --> 00:00:26,504
+completely, and the simple trick that fixes it.
+
+8
+00:00:30,574 --> 00:00:35,217
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:35,687 --> 00:00:41,445
+Last time we slid a three by three kernel across an image and watched edges appear.
+
+10
+00:00:41,465 --> 00:00:46,874
+I asked: a seven by seven image, padding one, stride two. What size comes out?
+
+11
+00:00:47,344 --> 00:00:53,154
+Seven plus two minus three is six. Divide by two, that is three. Plus one: four.
+
+12
+00:00:53,174 --> 00:00:55,122
+The output is four by four.
+
+13
+00:00:56,542 --> 00:00:59,757
+A convolution gives us feature maps, and lots of them.
+
+14
+00:00:59,777 --> 00:01:04,609
+Before we build a full network, we need a way to summarize them. That is pooling.
+
+15
+00:01:05,079 --> 00:01:10,057
+Here is a four by four feature map. Cut it into two by two blocks. Four blocks,
+
+16
+00:01:10,077 --> 00:01:11,196
+four numbers each.
+
+17
+00:01:11,666 --> 00:01:18,299
+Max pooling keeps only the biggest number in each block. The top left block holds 1,
+
+18
+00:01:18,319 --> 00:01:20,596
+3, 5 and 6. The biggest is 6.
+
+19
+00:01:21,066 --> 00:01:26,525
+Do the same for the other three blocks: 2, 3, and 9. Sixteen numbers became four.
+
+20
+00:01:26,995 --> 00:01:33,460
+Average pooling is the gentler cousin: it keeps the mean. For the top left block,
+
+21
+00:01:33,480 --> 00:01:36,983
+1 plus 3 plus 5 plus 6 over four gives 3.75.
+
+22
+00:01:37,453 --> 00:01:42,631
+Why throw information away? Three reasons. First, the map is four times smaller,
+
+23
+00:01:42,651 --> 00:01:45,555
+so everything after it is four times cheaper.
+
+24
+00:01:45,575 --> 00:01:49,583
+That matters a lot when a real network has millions of values.
+
+25
+00:01:50,053 --> 00:01:55,489
+Second, the strongest response survives. If an edge was found anywhere in the block,
+
+26
+00:01:55,509 --> 00:02:00,425
+the max remembers it. The exact position no longer matters inside the block.
+
+27
+00:02:00,895 --> 00:02:06,025
+Third, and this surprises people: pooling has no weights at all. Nothing to learn,
+
+28
+00:02:06,045 --> 00:02:08,537
+nothing to store. It is pure arithmetic.
+
+29
+00:02:09,957 --> 00:02:14,271
+Now we have every piece. Let us give our hero network a new front end,
+
+30
+00:02:14,291 --> 00:02:15,323
+built for seeing.
+
+31
+00:02:15,793 --> 00:02:20,432
+The input is the eight by eight image of a digit. Not flattened this time.
+
+32
+00:02:20,452 --> 00:02:21,943
+We keep it as a picture.
+
+33
+00:02:22,413 --> 00:02:26,680
+Layer one: 16 convolution kernels, each three by three.
+
+34
+00:02:26,700 --> 00:02:32,058
+Each kernel slides over the digit and makes a six by six feature map.
+
+35
+00:02:32,078 --> 00:02:35,020
+That is 16 maps, 576 numbers in total.
+
+36
+00:02:35,490 --> 00:02:38,130
+Then ReLU sets the negatives to zero,
+
+37
+00:02:38,150 --> 00:02:42,660
+and two by two max pooling shrinks every map to three by three.
+
+38
+00:02:43,130 --> 00:02:46,918
+Flatten those little maps into a list of 144 numbers,
+
+39
+00:02:46,938 --> 00:02:51,372
+and feed them to one dense layer with ten outputs and softmax.
+
+40
+00:02:51,392 --> 00:02:54,820
+That is a complete convolutional neural network.
+
+41
+00:02:55,290 --> 00:02:59,297
+Follow the shapes: eight by eight by one goes in.
+
+42
+00:02:59,317 --> 00:03:05,872
+Convolution makes six by six by 16. Pooling makes three by three by 16. Flatten:
+
+43
+00:03:05,892 --> 00:03:09,817
+144. Dense: ten. Each arrow is one line of code.
+
+44
+00:03:11,237 --> 00:03:16,943
+Let us count its weights. Each kernel has nine weights and one bias, so ten.
+
+45
+00:03:16,963 --> 00:03:18,525
+Sixteen kernels: 160.
+
+46
+00:03:18,995 --> 00:03:26,582
+The dense layer connects 144 inputs to ten outputs, plus ten biases: 1,450.
+
+47
+00:03:26,602 --> 00:03:30,943
+Pooling adds nothing. Total: 1,610 weights.
+
+48
+00:03:31,413 --> 00:03:38,373
+Our dense hero network from episode ten, sixty four, thirty two, ten, has 2,410.
+
+49
+00:03:38,393 --> 00:03:41,427
+The CNN is about one third smaller.
+
+50
+00:03:42,847 --> 00:03:47,752
+Here it is in NumPy, no deep learning library. Max pooling is three lines:
+
+51
+00:03:47,772 --> 00:03:52,477
+reshape the map into two by two blocks, and take the max of each block.
+
+52
+00:03:52,947 --> 00:03:56,292
+The convolution itself is a single matrix product:
+
+53
+00:03:56,312 --> 00:03:59,658
+we gather every three by three patch of the image,
+
+54
+00:03:59,678 --> 00:04:03,427
+and multiply all patches by all sixteen kernels at once.
+
+55
+00:04:03,897 --> 00:04:09,795
+The forward pass reads like the diagram: convolution, ReLU, pooling, flatten, dense,
+
+56
+00:04:09,815 --> 00:04:10,359
+softmax.
+
+57
+00:04:10,829 --> 00:04:15,925
+And one line in backpropagation deserves attention. Pooling kept only the max,
+
+58
+00:04:15,945 --> 00:04:19,861
+so the gradient flows back only to the winner of each block.
+
+59
+00:04:19,881 --> 00:04:21,501
+The other three get zero.
+
+60
+00:04:22,921 --> 00:04:29,262
+Let us train it. 1,437 digits for training, 360 held back for testing.
+
+61
+00:04:29,282 --> 00:04:35,442
+Mini batches of thirty two, learning rate zero point one, 30 epochs.
+
+62
+00:04:35,912 --> 00:04:41,666
+After just one epoch it already gets 76.1 percent of the test digits right.
+
+63
+00:04:42,136 --> 00:04:49,457
+Watch the curve climb. The training loss falls from 0.933 to 0.043.
+
+64
+00:04:49,927 --> 00:04:58,055
+Final score on digits it has never seen: 98.9 percent. Only 4 mistakes out of 360.
+
+65
+00:04:58,525 --> 00:05:04,101
+And the dense network with 2,410 weights, trained the same way? 98.1 percent.
+
+66
+00:05:04,121 --> 00:05:08,752
+So the answer to our opening question: the smaller network wins.
+
+67
+00:05:08,772 --> 00:05:13,113
+Convolution is not just smaller, it is smarter about images.
+
+68
+00:05:13,583 --> 00:05:19,184
+It is not perfect. Here is one of its mistakes: a 9 that it reads as a 5,
+
+69
+00:05:19,204 --> 00:05:24,575
+with 95.7 percent confidence. Look at it. With only sixty four pixels,
+
+70
+00:05:24,595 --> 00:05:26,346
+you might hesitate too.
+
+71
+00:05:27,766 --> 00:05:31,891
+Our CNN has one convolution layer. Real CNNs stack many,
+
+72
+00:05:31,911 --> 00:05:35,147
+and something wonderful happens when you do.
+
+73
+00:05:35,617 --> 00:05:40,584
+A neuron in layer one sees a three by three patch of the image.
+
+74
+00:05:40,604 --> 00:05:47,154
+A neuron in layer two sees three by three of layer one, which covers 5 by 5 pixels.
+
+75
+00:05:47,174 --> 00:05:51,350
+Layer three covers 7 by 7. Ten layers cover 21 by 21.
+
+76
+00:05:51,820 --> 00:05:56,689
+This growing window is called the receptive field. Early layers find edges,
+
+77
+00:05:56,709 --> 00:06:00,079
+middle layers combine edges into corners and curves,
+
+78
+00:06:00,099 --> 00:06:03,990
+and deep layers combine those into eyes, wheels and letters.
+
+79
+00:06:04,460 --> 00:06:08,404
+That is the same hierarchy Hubel and Wiesel found in the brain,
+
+80
+00:06:08,424 --> 00:06:11,360
+and it is how every modern vision system works,
+
+81
+00:06:11,380 --> 00:06:13,877
+from your phone camera to medical scans.
+
+82
+00:06:14,347 --> 00:06:18,442
+Follow one digit through the network. Here is a 0 from the test set.
+
+83
+00:06:18,912 --> 00:06:23,925
+The sixteen kernels each light up a different part of its shape: some its left side,
+
+84
+00:06:23,945 --> 00:06:25,723
+some its curves, some its top.
+
+85
+00:06:26,193 --> 00:06:31,109
+Pooling squeezes those maps, the dense layer weighs the evidence,
+
+86
+00:06:31,129 --> 00:06:35,133
+and softmax answers: 0, with 98.4 percent confidence.
+
+87
+00:06:35,603 --> 00:06:40,423
+Last episode we designed kernels by hand: ones, zeros and minus ones.
+
+88
+00:06:40,443 --> 00:06:44,703
+Here are the sixteen kernels our network designed for itself,
+
+89
+00:06:44,723 --> 00:06:46,737
+starting from random numbers.
+
+90
+00:06:47,207 --> 00:06:52,219
+Some look a lot like our edge detector: bright on one side, dark on the other.
+
+91
+00:06:52,239 --> 00:06:53,896
+Nobody told it to do that.
+
+92
+00:06:53,916 --> 00:06:57,960
+Backpropagation found that edges are useful for reading digits.
+
+93
+00:06:58,430 --> 00:07:03,334
+In episode twenty we will open these kernels up and ask what the network really
+
+94
+00:07:03,354 --> 00:07:03,646
+sees.
+
+95
+00:07:05,066 --> 00:07:09,056
+Now a test that should be easy for a network built for seeing.
+
+96
+00:07:09,076 --> 00:07:14,166
+Take every test digit and move it one pixel to the right. Nothing else changes.
+
+97
+00:07:14,636 --> 00:07:20,952
+The result is a shock. Our CNN falls from 98.9 to 50.3 percent.
+
+98
+00:07:20,972 --> 00:07:24,171
+The dense network falls to 45.8.
+
+99
+00:07:24,641 --> 00:07:27,089
+Why? The kernels do move with the image.
+
+100
+00:07:27,109 --> 00:07:30,668
+But pooling only forgives shifts inside each little block,
+
+101
+00:07:30,688 --> 00:07:34,925
+and the dense layer at the end still remembers where every value was.
+
+102
+00:07:34,945 --> 00:07:39,368
+On an eight by eight image, one pixel is an eighth of the whole picture.
+
+103
+00:07:39,838 --> 00:07:45,456
+The fix is beautifully simple: show the network shifted digits while it trains.
+
+104
+00:07:45,476 --> 00:07:51,094
+Copy every training digit four times, moved one pixel up, down, left and right.
+
+105
+00:07:51,114 --> 00:07:55,876
+That gives 7,185 training images. This is called data augmentation.
+
+106
+00:07:56,346 --> 00:08:03,410
+Same network, same 1,610 weights. Now it scores 94.2 percent on the shifted digits,
+
+107
+00:08:03,430 --> 00:08:10,237
+and 95.6 on the originals. It learned that a digit is a digit, wherever it sits.
+
+108
+00:08:11,657 --> 00:08:16,525
+Recap. One: max pooling keeps the biggest number in each block, has zero weights,
+
+109
+00:08:16,545 --> 00:08:18,879
+and shrank our sixteen numbers to four.
+
+110
+00:08:19,349 --> 00:08:22,897
+Two: convolution, ReLU, pooling, dense.
+
+111
+00:08:22,917 --> 00:08:30,216
+With 1,610 weights our CNN reached 98.9 percent and beat a bigger dense network.
+
+112
+00:08:30,686 --> 00:08:34,939
+Three: a one pixel shift dropped it to 50.3 percent.
+
+113
+00:08:34,959 --> 00:08:39,130
+Training on shifted copies brought it back to 94.2.
+
+114
+00:08:39,600 --> 00:08:43,700
+Homework. A colour image has three channels: red, green and blue.
+
+115
+00:08:43,720 --> 00:08:48,073
+So each three by three kernel must cover all three. How many weights,
+
+116
+00:08:48,093 --> 00:08:53,334
+biases included, does a layer of sixteen such kernels have? Answer in the comments,
+
+117
+00:08:53,354 --> 00:08:55,489
+and I will reveal it next episode.
+
+118
+00:08:56,909 --> 00:09:00,456
+Next time: the famous ones. LeNet, AlexNet and ResNet,
+
+119
+00:09:00,476 --> 00:09:03,758
+the networks that changed computer vision forever.
+
+120
+00:09:03,778 --> 00:09:06,995
+Subscribe and tap the bell so you do not miss it.

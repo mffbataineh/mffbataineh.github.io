@@ -1,0 +1,475 @@
+1
+00:00:00,870 --> 00:00:04,188
+Four balls, the same valley, the same starting point.
+
+2
+00:00:04,208 --> 00:00:08,029
+One of them needs almost a hundred steps to reach the bottom.
+
+3
+00:00:08,049 --> 00:00:13,319
+Another one does it in under thirty. The only difference is how they decide to move.
+
+4
+00:00:13,789 --> 00:00:19,832
+Today, the optimizers that train almost every neural network on Earth: momentum,
+
+5
+00:00:19,852 --> 00:00:23,621
+RMSProp and Adam. Every update worked out by hand.
+
+6
+00:00:27,691 --> 00:00:32,334
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:33,754 --> 00:00:38,648
+Last time we learned that the learning rate is the size of each step downhill,
+
+8
+00:00:38,668 --> 00:00:42,113
+and that mini batches give fast, fairly reliable steps.
+
+9
+00:00:42,583 --> 00:00:49,261
+The homework: 1437 images with batches of 64. That is 22 full batches,
+
+10
+00:00:49,281 --> 00:00:54,810
+plus one last batch of 29 images. So 23 updates per epoch.
+
+11
+00:00:55,280 --> 00:00:59,031
+But plain gradient descent has a weakness we have not seen yet.
+
+12
+00:00:59,051 --> 00:01:02,562
+It only looks at the slope right under its feet, right now.
+
+13
+00:01:02,582 --> 00:01:04,118
+Today we give it a memory.
+
+14
+00:01:05,538 --> 00:01:10,529
+Real loss landscapes are rarely round bowls. They are full of ravines: long,
+
+15
+00:01:10,549 --> 00:01:15,541
+narrow valleys that are very steep across, and almost flat along the bottom.
+
+16
+00:01:16,011 --> 00:01:20,055
+Why? Because in a network, some weights affect the loss enormously,
+
+17
+00:01:20,075 --> 00:01:21,692
+while others barely matter.
+
+18
+00:01:21,712 --> 00:01:26,484
+A weight connected to a bright pixel in the center of every digit is sensitive.
+
+19
+00:01:26,504 --> 00:01:31,215
+A weight connected to a corner pixel that is almost always dark hardly changes
+
+20
+00:01:31,235 --> 00:01:31,761
+anything.
+
+21
+00:01:32,231 --> 00:01:38,769
+Here is our ravine. The loss is zero point zero five x squared plus two y squared.
+
+22
+00:01:38,789 --> 00:01:40,689
+Steep in y, gentle in x.
+
+23
+00:01:40,709 --> 00:01:47,407
+We start at x equals minus nine and y equals one point five, where the loss is 8.55.
+
+24
+00:01:47,877 --> 00:01:53,607
+The slope at the start: in x it is zero point one times x, that is -0.9.
+
+25
+00:01:53,627 --> 00:01:56,083
+In y it is four y, that is 6.0.
+
+26
+00:01:56,103 --> 00:02:01,674
+The slope across the valley is more than six times the slope along it.
+
+27
+00:02:03,094 --> 00:02:07,698
+Plain gradient descent with a learning rate of 0.45.
+
+28
+00:02:07,718 --> 00:02:13,388
+New y equals one point five minus 0.45 times six, which is -1.2.
+
+29
+00:02:13,408 --> 00:02:17,123
+We shot straight across to the other wall.
+
+30
+00:02:17,593 --> 00:02:22,298
+And x moved only from minus nine to -8.595. Every step,
+
+31
+00:02:22,318 --> 00:02:26,164
+y flips sign and shrinks by a factor of -0.8,
+
+32
+00:02:26,184 --> 00:02:32,865
+while x only shrinks by a factor of 0.955. The ball bounces from wall to wall,
+
+33
+00:02:32,885 --> 00:02:35,270
+and crawls along the bottom.
+
+34
+00:02:35,740 --> 00:02:41,006
+Why not just lower the learning rate? Because then the zigzag calms down,
+
+35
+00:02:41,026 --> 00:02:44,626
+but the crawl along x gets even slower. With 0.45,
+
+36
+00:02:44,646 --> 00:02:49,622
+plain SGD needs 98 steps to get within zero point one of the minimum.
+
+37
+00:02:51,042 --> 00:02:54,657
+Momentum fixes this with a simple idea from physics.
+
+38
+00:02:54,677 --> 00:02:59,062
+A heavy ball rolling downhill does not stop and turn instantly.
+
+39
+00:02:59,082 --> 00:03:01,159
+It keeps some of its velocity.
+
+40
+00:03:01,629 --> 00:03:06,002
+Picture a skateboarder in a long half pipe that slopes gently downhill.
+
+41
+00:03:06,022 --> 00:03:10,890
+Side to side, they swing back and forth, but every swing loses a little energy.
+
+42
+00:03:10,910 --> 00:03:15,901
+Along the pipe, gravity keeps pushing the same way, so they go faster and faster.
+
+43
+00:03:16,371 --> 00:03:22,837
+We keep a velocity v. Each step, v equals 0.9 times the old v, plus the new slope.
+
+44
+00:03:22,857 --> 00:03:26,871
+So the velocity is a running memory of past slopes.
+
+45
+00:03:26,891 --> 00:03:30,747
+Then we step by the learning rate, 0.08, times v.
+
+46
+00:03:31,217 --> 00:03:37,218
+By hand. Step one: v is just the slope, minus zero point nine and six.
+
+47
+00:03:37,238 --> 00:03:43,240
+The ball moves to y equals 1.02. Step two: the new slope in y is 4.08,
+
+48
+00:03:43,260 --> 00:03:49,261
+and v in y becomes zero point nine times six plus 4.08, which is 9.48.
+
+49
+00:03:49,731 --> 00:03:54,458
+Look at x. The slopes along the valley always point the same way,
+
+50
+00:03:54,478 --> 00:03:59,936
+so the velocity in x grows: from zero point nine to 1.703 in just one step.
+
+51
+00:03:59,956 --> 00:04:03,661
+The ball builds up speed exactly where it needs it.
+
+52
+00:04:04,131 --> 00:04:09,020
+Across the valley, the slopes keep flipping sign, plus then minus then plus.
+
+53
+00:04:09,040 --> 00:04:13,090
+In the running memory they cancel out, so the zigzag dies away.
+
+54
+00:04:13,560 --> 00:04:18,355
+The result: momentum reaches the bottom in 29 steps, instead of 98.
+
+55
+00:04:18,375 --> 00:04:22,524
+More than three times faster, with one extra line of code.
+
+56
+00:04:23,944 --> 00:04:27,252
+RMSProp attacks the same problem from another angle.
+
+57
+00:04:27,272 --> 00:04:32,308
+Instead of remembering directions, it remembers how big the slopes usually are,
+
+58
+00:04:32,328 --> 00:04:34,100
+separately for every weight.
+
+59
+00:04:34,570 --> 00:04:39,809
+Then it divides each step by that typical size. A direction with huge slopes,
+
+60
+00:04:39,829 --> 00:04:44,454
+like y, gets its steps shrunk. A direction with tiny slopes, like x,
+
+61
+00:04:44,474 --> 00:04:46,093
+gets its steps enlarged.
+
+62
+00:04:46,563 --> 00:04:51,112
+On the first step, both directions move by the same amount, 0.949,
+
+63
+00:04:51,132 --> 00:04:54,020
+no matter how different their slopes were.
+
+64
+00:04:54,040 --> 00:04:59,697
+The ball now heads much more directly toward the minimum, and arrives in 42 steps.
+
+65
+00:05:01,117 --> 00:05:06,289
+Now, what if we combine both ideas? Remember the direction like momentum,
+
+66
+00:05:06,309 --> 00:05:11,340
+and scale every weight by its typical slope like RMSProp. That is Adam,
+
+67
+00:05:11,360 --> 00:05:15,323
+short for adaptive moment estimation, published in 2014.
+
+68
+00:05:15,793 --> 00:05:20,953
+Adam also has a small correction at the start. Both memories begin at zero,
+
+69
+00:05:20,973 --> 00:05:23,785
+so in the first steps they are too small.
+
+70
+00:05:23,805 --> 00:05:27,791
+Dividing by one minus beta to the power t fixes that bias.
+
+71
+00:05:28,261 --> 00:05:33,280
+By hand, the first Adam step is beautiful: after the correction,
+
+72
+00:05:33,300 --> 00:05:39,578
+every weight moves by exactly the learning rate, 0.5, in the downhill direction.
+
+73
+00:05:39,598 --> 00:05:43,593
+From minus nine and one point five to -8.5 and 1.0.
+
+74
+00:05:44,063 --> 00:05:49,970
+On this valley, Adam arrives in 50 steps. Not the winner here, momentum was faster.
+
+75
+00:05:49,990 --> 00:05:54,112
+But this valley is a toy. The real test is a real network.
+
+76
+00:05:55,532 --> 00:05:59,484
+Here is the whole race in code. Each optimizer is a few lines.
+
+77
+00:05:59,504 --> 00:06:01,791
+We start all four at the same point,
+
+78
+00:06:01,811 --> 00:06:06,596
+and count the steps until the ball is within zero point one of the minimum.
+
+79
+00:06:07,066 --> 00:06:11,473
+The printed result matches what we watched: 98, 29, 42, and 50.
+
+80
+00:06:11,493 --> 00:06:16,040
+Every number on this screen comes from running exactly this file,
+
+81
+00:06:16,060 --> 00:06:18,781
+which you can download below the video.
+
+82
+00:06:20,201 --> 00:06:24,277
+So let's train our digit network, sixty four, thirty two, ten,
+
+83
+00:06:24,297 --> 00:06:26,655
+for five epochs with each optimizer,
+
+84
+00:06:26,675 --> 00:06:30,751
+and measure the accuracy on the test images after every epoch.
+
+85
+00:06:31,221 --> 00:06:39,584
+After one epoch: plain SGD is at 9.4 percent, still guessing. Momentum is at 43.3.
+
+86
+00:06:39,604 --> 00:06:42,855
+Adam is already at 72.5 percent.
+
+87
+00:06:43,325 --> 00:06:48,528
+Why is plain SGD so slow at the start? Our sigmoid neurons begin with small,
+
+88
+00:06:48,548 --> 00:06:52,651
+timid slopes, and SGD takes steps proportional to the slope.
+
+89
+00:06:52,671 --> 00:06:54,988
+Adam rescales every weight's step,
+
+90
+00:06:55,008 --> 00:06:58,424
+so it moves confidently from the very first batch.
+
+91
+00:06:58,894 --> 00:07:04,790
+After five epochs: SGD reaches 78.6 percent, momentum 95.6, and Adam 96.4.
+
+92
+00:07:04,810 --> 00:07:10,626
+And Adam did this with its standard settings, without any careful tuning.
+
+93
+00:07:10,646 --> 00:07:15,343
+That is why it became the default choice for most networks.
+
+94
+00:07:16,763 --> 00:07:22,218
+But here is the twist. Adam is not magic. On our ravine, momentum beat it.
+
+95
+00:07:22,238 --> 00:07:24,141
+And in large image models,
+
+96
+00:07:24,161 --> 00:07:30,060
+carefully tuned SGD with momentum often generalizes a little better than Adam on
+
+97
+00:07:30,080 --> 00:07:30,726
+new data.
+
+98
+00:07:31,196 --> 00:07:36,205
+So engineers usually start with Adam, because it works well almost immediately.
+
+99
+00:07:36,225 --> 00:07:38,879
+Then, for the final push on a big project,
+
+100
+00:07:38,899 --> 00:07:43,844
+they compare it with momentum and keep whichever is better on validation data.
+
+101
+00:07:44,314 --> 00:07:49,844
+And Adam still has a learning rate. Its usual default is zero point zero zero one.
+
+102
+00:07:49,864 --> 00:07:52,348
+If you set it a hundred times bigger,
+
+103
+00:07:52,368 --> 00:07:57,153
+Adam can fail just like plain gradient descent did in the last episode.
+
+104
+00:07:57,623 --> 00:08:02,186
+A quick history. Momentum came from Boris Polyak in 1964.
+
+105
+00:08:02,206 --> 00:08:06,850
+RMSProp was proposed by Geoffrey Hinton in a 2012 lecture.
+
+106
+00:08:06,870 --> 00:08:09,825
+Adam came from Kingma and Ba in 2014,
+
+107
+00:08:09,845 --> 00:08:14,489
+and is now one of the most cited papers in all of science.
+
+108
+00:08:15,909 --> 00:08:19,298
+Recap. One: momentum remembers past directions,
+
+109
+00:08:19,318 --> 00:08:25,101
+so it speeds up along the valley and cancels the zigzag: 29 steps instead of 98.
+
+110
+00:08:25,571 --> 00:08:29,733
+Two: RMSProp divides each step by the typical slope size,
+
+111
+00:08:29,753 --> 00:08:34,868
+so every weight gets its own learning rate. Three: Adam combines both,
+
+112
+00:08:34,888 --> 00:08:39,490
+and on our digits it reached 72.5 percent after a single epoch.
+
+113
+00:08:39,960 --> 00:08:45,487
+Homework: momentum with beta equals 0.9 keeps a running memory of past slopes.
+
+114
+00:08:45,507 --> 00:08:49,967
+Roughly how many recent steps does it remember? Here is a hint:
+
+115
+00:08:49,987 --> 00:08:53,807
+one divided by one minus beta. Answer in the comments.
+
+116
+00:08:55,227 --> 00:08:58,154
+Next episode: before the first step even happens,
+
+117
+00:08:58,174 --> 00:09:00,681
+how should we choose the starting weights?
+
+118
+00:09:00,701 --> 00:09:04,891
+Start with zeros and the network can never learn. I will show you why.
+
+119
+00:09:04,911 --> 00:09:06,515
+Subscribe and tap the bell.

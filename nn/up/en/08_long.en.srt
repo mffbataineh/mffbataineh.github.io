@@ -1,0 +1,475 @@
+1
+00:00:00,870 --> 00:00:05,789
+Every neural network you have ever used, from face unlock to chat assistants,
+
+2
+00:00:05,809 --> 00:00:10,279
+learned with one algorithm. Today we run it by hand, every derivative,
+
+3
+00:00:10,299 --> 00:00:11,819
+on our own hero network.
+
+4
+00:00:12,289 --> 00:00:17,048
+By the end, all nine weights and biases will move,
+
+5
+00:00:17,068 --> 00:00:23,070
+and the loss will drop from 0.1028 to 0.0919, in a single step.
+
+6
+00:00:27,140 --> 00:00:31,783
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:33,203 --> 00:00:38,060
+Last time we measured how wrong our network is. For the input one zero,
+
+8
+00:00:38,080 --> 00:00:40,327
+the squared error loss is 0.1028.
+
+9
+00:00:40,347 --> 00:00:45,547
+And we found that the slope of the loss tells each weight which way to move.
+
+10
+00:00:46,017 --> 00:00:51,221
+First, the homework. The target for zero zero is zero,
+
+11
+00:00:51,241 --> 00:00:56,057
+so only the second part of cross-entropy survives:
+
+12
+00:00:56,077 --> 00:01:02,055
+minus the log of one minus 0.5368. One minus 0.5368 is 0.4632,
+
+13
+00:01:02,075 --> 00:01:04,763
+and minus its log is 0.7696.
+
+14
+00:01:06,183 --> 00:01:10,413
+Here is the idea in one sentence. The mistake happens at the output,
+
+15
+00:01:10,433 --> 00:01:14,225
+so we start there, and pass the blame backward, wire by wire,
+
+16
+00:01:14,245 --> 00:01:17,162
+giving each weight its fair share of the blame.
+
+17
+00:01:17,632 --> 00:01:22,623
+A weight that pushed the output the wrong way, and pushed it hard, gets more blame.
+
+18
+00:01:22,643 --> 00:01:25,400
+A weight attached to a silent input gets none.
+
+19
+00:01:25,870 --> 00:01:31,847
+The tool that splits the blame is the chain rule from calculus. If y depends on z,
+
+20
+00:01:31,867 --> 00:01:33,237
+and z depends on w,
+
+21
+00:01:33,257 --> 00:01:38,869
+then the effect of w on y is the effect of w on z times the effect of z on y.
+
+22
+00:01:38,889 --> 00:01:43,623
+Like gears: turn one, and the turning multiplies along the chain.
+
+23
+00:01:44,093 --> 00:01:48,667
+One more fact we need: the slope of the sigmoid. It has a beautiful form.
+
+24
+00:01:48,687 --> 00:01:52,253
+The derivative of sigma at z is just a times one minus a,
+
+25
+00:01:52,273 --> 00:01:57,476
+where a is the sigmoid's own output. We already have every a from the forward pass.
+
+26
+00:01:58,896 --> 00:02:05,086
+Start at the very end. The loss is one half of y minus t, squared,
+
+27
+00:02:05,106 --> 00:02:12,049
+so its derivative with respect to y is simply y minus t: 0.5466 minus one,
+
+28
+00:02:12,069 --> 00:02:14,119
+which is minus 0.4534.
+
+29
+00:02:14,589 --> 00:02:20,946
+Next, back through the output sigmoid. Its slope is y times one minus y,
+
+30
+00:02:20,966 --> 00:02:22,363
+which is 0.2478.
+
+31
+00:02:22,833 --> 00:02:28,427
+Multiply the two, and we get the most important number of this episode:
+
+32
+00:02:28,447 --> 00:02:30,879
+the output delta, minus 0.1124.
+
+33
+00:02:30,899 --> 00:02:35,070
+It is the blame carried by the output neuron's sum z.
+
+34
+00:02:35,540 --> 00:02:40,831
+Now the weights into the output. The sum z is v one times a one,
+
+35
+00:02:40,851 --> 00:02:43,404
+plus v two times a two, plus b.
+
+36
+00:02:43,424 --> 00:02:48,300
+So the derivative of z with respect to v one is just a one.
+
+37
+00:02:48,320 --> 00:02:54,275
+The gradient for v one is the delta times 0.6457, which is minus 0.0725.
+
+38
+00:02:54,745 --> 00:03:01,094
+Remember the slope we measured last episode, by sliding v one and watching the loss?
+
+39
+00:03:01,114 --> 00:03:06,098
+It was minus 0.0725. The chain rule gives exactly the same number,
+
+40
+00:03:06,118 --> 00:03:07,993
+without sliding anything.
+
+41
+00:03:08,463 --> 00:03:14,645
+In the same way, the gradient for v two is the delta times 0.5250,
+
+42
+00:03:14,665 --> 00:03:20,753
+which is minus 0.0590. And for the bias, the input is always one,
+
+43
+00:03:20,773 --> 00:03:25,452
+so its gradient is the delta itself, minus 0.1124.
+
+44
+00:03:26,872 --> 00:03:33,108
+Now the blame travels one layer further back. To reach hidden neuron one,
+
+45
+00:03:33,128 --> 00:03:39,021
+it must cross the wire v one. So we multiply the output delta by 0.7:
+
+46
+00:03:39,041 --> 00:03:41,078
+that gives minus 0.0787.
+
+47
+00:03:41,548 --> 00:03:49,392
+Then back through hidden neuron one's own sigmoid. Its slope is a times one minus a,
+
+48
+00:03:49,412 --> 00:03:53,512
+0.2288. So the hidden delta is minus 0.0180.
+
+49
+00:03:53,982 --> 00:03:59,177
+Hidden neuron two is connected through v two, which is negative,
+
+50
+00:03:59,197 --> 00:04:03,740
+minus zero point six. A negative weight flips the blame:
+
+51
+00:04:03,760 --> 00:04:08,548
+the output delta times minus zero point six is plus 0.0674,
+
+52
+00:04:08,568 --> 00:04:13,356
+and after its sigmoid slope of 0.2494, the delta is 0.0168.
+
+53
+00:04:13,826 --> 00:04:16,633
+Notice how much smaller the hidden delta is.
+
+54
+00:04:16,653 --> 00:04:20,231
+In one layer the blame shrank to about 0.16 of its size,
+
+55
+00:04:20,251 --> 00:04:24,408
+because a sigmoid's slope is never more than 0.25. Remember this.
+
+56
+00:04:24,428 --> 00:04:28,456
+In a very deep network, the blame can shrink to almost nothing,
+
+57
+00:04:28,476 --> 00:04:32,311
+and in episode fourteen we will see the problem that causes.
+
+58
+00:04:32,781 --> 00:04:37,535
+Read the signs. The output was too small, so the network wants hidden neuron one,
+
+59
+00:04:37,555 --> 00:04:42,191
+which helps the output, to grow, and hidden neuron two, which hurts the output,
+
+60
+00:04:42,211 --> 00:04:46,376
+to shrink. Backpropagation figured that out with simple multiplication.
+
+61
+00:04:46,846 --> 00:04:49,700
+Last, the weights into the hidden layer.
+
+62
+00:04:49,720 --> 00:04:54,227
+Each gradient is the hidden delta times the input on that wire.
+
+63
+00:04:54,247 --> 00:04:59,903
+With x one equal to one, w one one gets minus 0.0180 and w two one gets 0.0168.
+
+64
+00:04:59,923 --> 00:05:04,286
+With x two equal to zero, both of its wires get exactly zero.
+
+65
+00:05:04,306 --> 00:05:06,945
+The biases get the deltas themselves.
+
+66
+00:05:08,365 --> 00:05:12,134
+Now every parameter takes a step against its gradient:
+
+67
+00:05:12,154 --> 00:05:17,185
+new weight equals old weight minus the learning rate times the gradient.
+
+68
+00:05:17,205 --> 00:05:18,939
+Our learning rate is 0.5.
+
+69
+00:05:19,409 --> 00:05:24,246
+So v one goes from zero point seven to 0.7363.
+
+70
+00:05:24,266 --> 00:05:29,841
+v two goes from minus zero point six to minus 0.5705.
+
+71
+00:05:29,861 --> 00:05:36,492
+The output bias rises to 0.1062. And w one one grows to 0.5090,
+
+72
+00:05:36,512 --> 00:05:40,082
+while w two one shrinks to 0.2916.
+
+73
+00:05:40,552 --> 00:05:46,902
+Now the moment of truth. Run the forward pass again with the new weights.
+
+74
+00:05:46,922 --> 00:05:51,614
+The output rises from 0.5466 to 0.5714, closer to one.
+
+75
+00:05:51,634 --> 00:05:57,722
+And the loss falls from 0.1028 to 0.0919. That is 10.6 percent better,
+
+76
+00:05:57,742 --> 00:05:59,467
+after a single step.
+
+77
+00:06:00,887 --> 00:06:03,410
+How do we know our derivatives are right?
+
+78
+00:06:03,430 --> 00:06:06,884
+Engineers never trust a derivative they have not tested.
+
+79
+00:06:06,904 --> 00:06:09,117
+The test is called a gradient check.
+
+80
+00:06:09,587 --> 00:06:13,318
+Nudge one weight up by a tiny amount, then down,
+
+81
+00:06:13,338 --> 00:06:19,023
+and measure how much the loss changes. For v one this gives minus 0.0725,
+
+82
+00:06:19,043 --> 00:06:24,338
+and for w one one it gives minus 0.0180. Both match backpropagation.
+
+83
+00:06:24,358 --> 00:06:29,027
+The difference for v one is about 1.5e-12, essentially zero.
+
+84
+00:06:29,497 --> 00:06:31,757
+So why not always use the nudge test?
+
+85
+00:06:31,777 --> 00:06:35,453
+Because it needs two forward passes for every single weight.
+
+86
+00:06:35,473 --> 00:06:40,136
+A network with a billion weights would need two billion passes for one step.
+
+87
+00:06:40,156 --> 00:06:43,463
+Backpropagation gets all of them in one backward pass.
+
+88
+00:06:44,883 --> 00:06:49,292
+Here is everything we did, in Python. The forward pass is two lines.
+
+89
+00:06:49,312 --> 00:06:53,787
+The backward pass is four lines: the output delta, the hidden deltas,
+
+90
+00:06:53,807 --> 00:06:54,959
+and the gradients.
+
+91
+00:06:55,429 --> 00:07:02,332
+Then one update, and the printout confirms every number: loss before 0.1028,
+
+92
+00:07:02,352 --> 00:07:07,251
+the deltas, the nine gradients, and loss after 0.0919.
+
+93
+00:07:08,671 --> 00:07:14,041
+One step helped. So let's repeat it, forward, backward, update,
+
+94
+00:07:14,061 --> 00:07:19,860
+twenty times on the same input. Watch the loss curve fall to 0.0212,
+
+95
+00:07:19,880 --> 00:07:22,512
+and the output climb to 0.7942.
+
+96
+00:07:23,932 --> 00:07:28,798
+But there is a catch. We only trained on one input, one zero.
+
+97
+00:07:28,818 --> 00:07:35,045
+Look at what happened to the others. For zero zero, the answer should be zero,
+
+98
+00:07:35,065 --> 00:07:39,690
+and the output went from 0.5368 up to 0.7689. For one one,
+
+99
+00:07:39,710 --> 00:07:42,894
+it went from 0.5021 up to 0.7679. Worse!
+
+100
+00:07:43,364 --> 00:07:47,470
+The network did not learn XOR. It learned to say yes to everything,
+
+101
+00:07:47,490 --> 00:07:52,089
+because yes was the only thing we ever asked it. To learn the real pattern,
+
+102
+00:07:52,109 --> 00:07:55,600
+it must see all four inputs, and balance their gradients.
+
+103
+00:07:55,620 --> 00:07:57,755
+That is exactly what we build next.
+
+104
+00:07:59,175 --> 00:08:04,374
+The math of passing derivatives backward was described by Seppo Linnainmaa in 1970,
+
+105
+00:08:04,394 --> 00:08:08,586
+and Paul Werbos proposed using it to train neural networks in 1974.
+
+106
+00:08:08,606 --> 00:08:11,793
+But it became famous in 1986, when David Rumelhart,
+
+107
+00:08:11,813 --> 00:08:16,634
+Geoffrey Hinton and Ronald Williams showed in the journal Nature that it lets
+
+108
+00:08:16,654 --> 00:08:18,898
+hidden layers learn useful features.
+
+109
+00:08:20,318 --> 00:08:26,960
+Recap. One: the output delta, y minus t times y times one minus y, is minus 0.1124.
+
+110
+00:08:26,980 --> 00:08:32,498
+Two: the blame flows back through each weight and each sigmoid slope,
+
+111
+00:08:32,518 --> 00:08:35,146
+giving all nine gradients. Three:
+
+112
+00:08:35,166 --> 00:08:40,524
+one step with learning rate 0.5 cut the loss from 0.1028 to 0.0919.
+
+113
+00:08:40,994 --> 00:08:46,792
+Homework: for the input one one, the target is zero and the network says 0.5021.
+
+114
+00:08:46,812 --> 00:08:50,646
+Compute the output delta. Is it positive or negative,
+
+115
+00:08:50,666 --> 00:08:53,991
+and what does that tell the output bias to do?
+
+116
+00:08:55,411 --> 00:08:59,781
+Next time, we wrap everything into a complete neural network in NumPy,
+
+117
+00:08:59,801 --> 00:09:03,544
+train it on all four inputs, and watch it finally solve XOR.
+
+118
+00:09:03,564 --> 00:09:07,244
+It is the moment the whole series has been building toward.
+
+119
+00:09:07,264 --> 00:09:10,631
+Subscribe and tap the bell, you won't want to miss it.

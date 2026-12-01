@@ -1,0 +1,463 @@
+1
+00:00:00,870 --> 00:00:06,031
+Our network looked at one and zero and said 0.5466. The right answer was one. So,
+
+2
+00:00:06,051 --> 00:00:10,509
+how wrong is it? A little? A lot? Before a network can learn anything,
+
+3
+00:00:10,529 --> 00:00:15,690
+it needs one honest number that answers that question, a number it can push down,
+
+4
+00:00:15,710 --> 00:00:18,441
+step by step, until the mistakes disappear.
+
+5
+00:00:18,911 --> 00:00:23,101
+That number is called the loss. For this input it is 0.1028.
+
+6
+00:00:23,121 --> 00:00:25,277
+Today we build it from scratch,
+
+7
+00:00:25,297 --> 00:00:31,031
+and you will see why the choice of loss can make a network learn ten times faster,
+
+8
+00:00:31,051 --> 00:00:32,224
+or barely at all.
+
+9
+00:00:36,294 --> 00:00:40,937
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+10
+00:00:42,357 --> 00:00:46,456
+Last time, we pushed numbers through our hero network by hand.
+
+11
+00:00:46,476 --> 00:00:50,043
+Every neuron mixes its inputs with weights and a bias,
+
+12
+00:00:50,063 --> 00:00:52,368
+then bends the result with sigmoid.
+
+13
+00:00:52,838 --> 00:00:56,972
+First, last episode's homework. For the input zero one,
+
+14
+00:00:56,992 --> 00:01:01,654
+hidden neuron one gets z equals minus 0.3, so a equals 0.4256.
+
+15
+00:01:01,674 --> 00:01:07,620
+Hidden neuron two gets 0.6, so a equals 0.6457. The output sum is minus 0.0395,
+
+16
+00:01:07,640 --> 00:01:13,511
+and the answer is 0.4901. If you got that, you have mastered the forward pass.
+
+17
+00:01:14,931 --> 00:01:23,023
+The simplest idea is the error: the output minus the target. For the input one zero,
+
+18
+00:01:23,043 --> 00:01:27,659
+that is 0.5466 minus one, which is minus 0.4534.
+
+19
+00:01:28,129 --> 00:01:38,115
+Now let's do that for all four XOR inputs and add the errors up. We get 0.5368,
+
+20
+00:01:38,135 --> 00:01:46,222
+minus 0.5099, minus 0.4534 and 0.5021. Their sum is only 0.0756.
+
+21
+00:01:46,692 --> 00:01:47,947
+Read that again.
+
+22
+00:01:47,967 --> 00:01:53,766
+A network that is wrong on almost everything has a total error of 0.0756,
+
+23
+00:01:53,786 --> 00:01:59,345
+nearly zero. The positive and negative mistakes cancel each other out.
+
+24
+00:01:59,365 --> 00:02:00,541
+Raw error lies.
+
+25
+00:02:01,961 --> 00:02:06,779
+The fix is old and beautiful: square the error. A square is never negative,
+
+26
+00:02:06,799 --> 00:02:10,520
+so mistakes can no longer cancel. And a square grows fast,
+
+27
+00:02:10,540 --> 00:02:13,745
+so a big mistake costs much more than a small one.
+
+28
+00:02:14,215 --> 00:02:19,206
+The one half in front is only there to make the derivative neat in the next episode.
+
+29
+00:02:19,226 --> 00:02:21,711
+It does not change which weights are best.
+
+30
+00:02:22,181 --> 00:02:30,316
+By hand, for the input one zero: the error is minus 0.4534. Squared, it is 0.2056.
+
+31
+00:02:30,336 --> 00:02:38,173
+Half of that is 0.1028. That is the loss we saw at the end of the last episode.
+
+32
+00:02:38,643 --> 00:02:43,953
+Why a square, and not just the size of the error? The absolute error, 0.4534 here,
+
+33
+00:02:43,973 --> 00:02:47,658
+also removes the sign. But it has a sharp corner at zero,
+
+34
+00:02:47,678 --> 00:02:51,428
+and it treats one big mistake the same as many small ones.
+
+35
+00:02:51,448 --> 00:02:56,758
+The square is smooth everywhere, and it insists that big mistakes get fixed first.
+
+36
+00:02:57,228 --> 00:03:05,390
+Do it for all four inputs and the losses are 0.1441, 0.1300, 0.1028 and 0.1260.
+
+37
+00:03:05,410 --> 00:03:13,158
+Their average, the mean squared error, is 0.1257. Now every mistake counts,
+
+38
+00:03:13,178 --> 00:03:15,229
+and nothing cancels.
+
+39
+00:03:15,699 --> 00:03:19,670
+Why the average and not the sum? The sum here is 0.5029.
+
+40
+00:03:19,690 --> 00:03:24,373
+But the sum grows with the size of the dataset, four inputs today,
+
+41
+00:03:24,393 --> 00:03:29,860
+sixty thousand images tomorrow. The average keeps the loss on the same scale,
+
+42
+00:03:29,880 --> 00:03:32,140
+whatever the number of examples.
+
+43
+00:03:32,610 --> 00:03:37,624
+Here is the shape of this loss when the target is one. At an output of one,
+
+44
+00:03:37,644 --> 00:03:41,651
+the loss is zero. As the output slides away from the target,
+
+45
+00:03:41,671 --> 00:03:43,799
+the loss rises in a smooth bowl.
+
+46
+00:03:45,219 --> 00:03:49,798
+Squared error works. But when the output is a probability, like yes or no,
+
+47
+00:03:49,818 --> 00:03:52,222
+there is a sharper tool: cross-entropy.
+
+48
+00:03:52,692 --> 00:03:56,411
+It looks scary, but it is simple. When the target is one,
+
+49
+00:03:56,431 --> 00:04:00,675
+only the first part survives, and the loss is minus the log of y.
+
+50
+00:04:00,695 --> 00:04:04,283
+When the target is zero, only the second part survives.
+
+51
+00:04:04,753 --> 00:04:11,870
+For the input one zero: minus the log of 0.5466 is 0.6040.
+
+52
+00:04:11,890 --> 00:04:17,653
+And the average over all four inputs is 0.6960.
+
+53
+00:04:18,123 --> 00:04:23,797
+Think of cross-entropy as surprise. If the network says 0.99 and it is right,
+
+54
+00:04:23,817 --> 00:04:28,899
+there is almost no surprise: the loss is 0.0101. If it says one half,
+
+55
+00:04:28,919 --> 00:04:34,814
+a pure coin flip, the loss is 0.6931. The less probability it gave to the truth,
+
+56
+00:04:34,834 --> 00:04:36,589
+the bigger the surprise.
+
+57
+00:04:37,059 --> 00:04:43,796
+Now watch what happens with a confident mistake. Suppose the network says 0.01,
+
+58
+00:04:43,816 --> 00:04:48,756
+completely sure the answer is zero, but the answer is one.
+
+59
+00:04:48,776 --> 00:04:55,684
+Squared error gives 0.4900. Cross-entropy gives 4.6052. That is 9.4 times bigger.
+
+60
+00:04:56,154 --> 00:05:00,371
+Look at the two curves. Squared error flattens out near the wrong end,
+
+61
+00:05:00,391 --> 00:05:03,336
+so a badly wrong network gets only a gentle push.
+
+62
+00:05:03,356 --> 00:05:05,757
+Cross-entropy shoots up toward infinity,
+
+63
+00:05:05,777 --> 00:05:08,904
+so it screams when the network is confidently wrong.
+
+64
+00:05:08,924 --> 00:05:12,233
+That is why it is the standard loss for classification.
+
+65
+00:05:13,653 --> 00:05:19,621
+In Python, each loss is one line. Squared error is a half times y minus t, squared.
+
+66
+00:05:19,641 --> 00:05:24,239
+Cross-entropy is the log formula, applied to all inputs at once.
+
+67
+00:05:24,709 --> 00:05:31,324
+Run it, and the numbers match our hand work: a mean squared error of 0.1257,
+
+68
+00:05:31,344 --> 00:05:37,696
+and a mean cross-entropy of 0.6960. The last line counts correct answers:
+
+69
+00:05:37,716 --> 00:05:38,744
+only 1 of 4.
+
+70
+00:05:40,164 --> 00:05:45,581
+Here is the idea that powers all of deep learning. The loss depends on the weights.
+
+71
+00:05:45,601 --> 00:05:49,905
+So pick one weight, the wire from hidden neuron one to the output,
+
+72
+00:05:49,925 --> 00:05:54,228
+which is 0.7 right now, and slide it from minus four to plus four.
+
+73
+00:05:54,698 --> 00:05:57,225
+For the input one zero,
+
+74
+00:05:57,245 --> 00:06:04,092
+the loss falls from 0.4467 on the left to 0.0040 on the right.
+
+75
+00:06:04,112 --> 00:06:09,298
+Our network sits at 0.7, with a loss of 0.1028.
+
+76
+00:06:09,768 --> 00:06:13,974
+The slope of the curve at that point is minus 0.0725.
+
+77
+00:06:13,994 --> 00:06:20,432
+Negative means downhill to the right: make this weight bigger and the loss drops.
+
+78
+00:06:20,452 --> 00:06:25,695
+Move it to one point seven and the loss is already down to 0.0459.
+
+79
+00:06:26,165 --> 00:06:28,513
+Real networks have millions of weights,
+
+80
+00:06:28,533 --> 00:06:32,823
+so the loss is not a curve but a landscape with millions of directions.
+
+81
+00:06:32,843 --> 00:06:37,618
+We cannot draw it, but the rule is the same in every direction: feel the slope,
+
+82
+00:06:37,638 --> 00:06:38,468
+step downhill.
+
+83
+00:06:38,488 --> 00:06:43,264
+In episode twelve we will watch a ball roll across a three dimensional version.
+
+84
+00:06:43,734 --> 00:06:45,245
+That is the whole secret.
+
+85
+00:06:45,265 --> 00:06:48,859
+The slope of the loss tells every weight which way to move.
+
+86
+00:06:48,879 --> 00:06:52,351
+Our network has nine parameters, so it needs nine slopes.
+
+87
+00:06:52,371 --> 00:06:55,781
+Computing all of them at once is called backpropagation.
+
+88
+00:06:57,201 --> 00:07:01,810
+You might ask: why not just count right answers? Our network gets 1 of 4 right.
+
+89
+00:07:01,830 --> 00:07:03,275
+Isn't that the real goal?
+
+90
+00:07:03,745 --> 00:07:06,421
+It is the goal, but it is a terrible guide.
+
+91
+00:07:06,441 --> 00:07:11,311
+Nudge a weight a tiny bit and the count does not change at all. It stays flat,
+
+92
+00:07:11,331 --> 00:07:13,818
+then jumps. A flat surface has no slope,
+
+93
+00:07:13,838 --> 00:07:17,705
+and without a slope the network has no idea which way to move.
+
+94
+00:07:18,175 --> 00:07:23,564
+Here is proof. When we moved that one weight from 0.7 to 1.7,
+
+95
+00:07:23,584 --> 00:07:29,239
+the loss for one zero fell from 0.1028 to 0.0459. Real progress.
+
+96
+00:07:29,259 --> 00:07:35,801
+Yet the count of right answers did not move at all. Only the loss noticed.
+
+97
+00:07:36,271 --> 00:07:40,012
+So we measure success with accuracy, but we train with loss.
+
+98
+00:07:40,032 --> 00:07:43,208
+A smooth loss turns learning into walking downhill.
+
+99
+00:07:44,628 --> 00:07:47,392
+These ideas are older than computers.
+
+100
+00:07:47,412 --> 00:07:51,456
+Adrien-Marie Legendre published least squares in 1805,
+
+101
+00:07:51,476 --> 00:07:55,896
+and Carl Friedrich Gauss used it to track planets. In 1948,
+
+102
+00:07:55,916 --> 00:07:58,229
+Claude Shannon defined entropy,
+
+103
+00:07:58,249 --> 00:08:02,368
+the measure of surprise that cross-entropy is built on.
+
+104
+00:08:02,838 --> 00:08:05,966
+And in engineering, squared error is everywhere.
+
+105
+00:08:05,986 --> 00:08:11,409
+When a receiver estimates a radio channel, or a filter removes noise from a signal,
+
+106
+00:08:11,429 --> 00:08:14,688
+the quality is measured by the mean squared error.
+
+107
+00:08:14,708 --> 00:08:17,442
+The same idea now teaches neural networks.
+
+108
+00:08:18,862 --> 00:08:25,589
+Recap. One: raw errors cancel out; over our four inputs they sum to just 0.0756.
+
+109
+00:08:25,609 --> 00:08:31,576
+Two: squared error fixes that, and our network's mean is 0.1257. Three:
+
+110
+00:08:31,596 --> 00:08:38,323
+cross-entropy punishes confident mistakes hardest, 4.6052 for an output of 0.01.
+
+111
+00:08:38,793 --> 00:08:44,051
+Homework: the target for zero zero is zero, and our network says 0.5368.
+
+112
+00:08:44,071 --> 00:08:49,842
+Compute the cross-entropy loss for that input. Put your answer in the comments.
+
+113
+00:08:51,262 --> 00:08:55,303
+Next time is the big one: backpropagation, every derivative by hand,
+
+114
+00:08:55,323 --> 00:09:00,320
+and the moment our network takes its first step downhill. Until then, open the code,
+
+115
+00:09:00,340 --> 00:09:02,888
+change one weight, and watch the loss move.
+
+116
+00:09:02,908 --> 00:09:06,471
+Subscribe and tap the bell so you are there when it happens.

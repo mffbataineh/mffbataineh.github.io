@@ -1,0 +1,471 @@
+1
+00:00:00,870 --> 00:00:02,194
+Here is a bold claim.
+
+2
+00:00:02,214 --> 00:00:07,123
+A neural network with just one hidden layer can draw any smooth curve you can
+
+3
+00:00:07,143 --> 00:00:09,875
+imagine. Any shape, as closely as you like.
+
+4
+00:00:10,345 --> 00:00:15,782
+Watch a sine wave being built from simple steps. Two neurons, a rough guess. Five,
+
+5
+00:00:15,802 --> 00:00:19,176
+better. Twenty, close. One hundred, nearly perfect.
+
+6
+00:00:19,646 --> 00:00:23,198
+This is not a trick of this one curve. It is a theorem.
+
+7
+00:00:23,218 --> 00:00:26,251
+And it is the real reason neural networks work.
+
+8
+00:00:26,271 --> 00:00:28,654
+Today we prove it with our own hands.
+
+9
+00:00:32,724 --> 00:00:37,367
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+10
+00:00:37,837 --> 00:00:43,972
+Last time I asked what 10 dB more SNR means. 10 dB is a factor of 10 in power,
+
+11
+00:00:43,992 --> 00:00:46,655
+so the noise power drops 10 times,
+
+12
+00:00:46,675 --> 00:00:52,415
+and the noise amplitude drops by the square root of 10, about 3.16 times.
+
+13
+00:00:52,885 --> 00:00:57,033
+For twenty eight episodes we have trained networks to read digits,
+
+14
+00:00:57,053 --> 00:01:02,021
+hear radios and paint spirals. Today we ask the deepest question of the series.
+
+15
+00:01:02,041 --> 00:01:03,789
+Why should this work at all?
+
+16
+00:01:05,209 --> 00:01:10,699
+Start with a single sigmoid neuron, with a large weight. Remember from episode five:
+
+17
+00:01:10,719 --> 00:01:12,339
+when the weight is large,
+
+18
+00:01:12,359 --> 00:01:17,521
+the sigmoid stops being a gentle S and becomes almost a step. Zero on the left,
+
+19
+00:01:17,541 --> 00:01:18,636
+one on the right.
+
+20
+00:01:19,106 --> 00:01:24,669
+Its weight is 10, and the step sits at x equals zero. A second neuron, same weight,
+
+21
+00:01:24,689 --> 00:01:26,620
+makes a step at x equals one.
+
+22
+00:01:27,090 --> 00:01:32,539
+Now subtract the second from the first. Left of zero, both are zero. Right of one,
+
+23
+00:01:32,559 --> 00:01:37,808
+both are one. Only between them, the first is on while the second is still off.
+
+24
+00:01:37,828 --> 00:01:39,209
+The result is a bump.
+
+25
+00:01:39,679 --> 00:01:44,694
+Does it have to be a sigmoid? No. Take ReLU, the activation of modern networks.
+
+26
+00:01:44,714 --> 00:01:48,582
+One ReLU is a ramp. Two ReLUs, one subtracted from the other,
+
+27
+00:01:48,602 --> 00:01:53,362
+make a ramp that levels off. Three make a little triangle, a hat. And hats,
+
+28
+00:01:53,382 --> 00:01:56,357
+just like bumps, can be stacked into any curve.
+
+29
+00:01:57,777 --> 00:02:04,491
+Let us check by hand. At x equals 0.5, the first neuron sees 5,
+
+30
+00:02:04,511 --> 00:02:11,652
+and sigmoid of 5 is 0.9933. The second sees minus 5, giving 0.0067.
+
+31
+00:02:11,672 --> 00:02:15,820
+The bump is 0.9866. Almost exactly one.
+
+32
+00:02:16,290 --> 00:02:22,535
+At x equals 2, outside the bump, both neurons are fully on, so the difference is 0.
+
+33
+00:02:22,555 --> 00:02:28,045
+And at the left edge, x equals zero, the first neuron is exactly half on:
+
+34
+00:02:28,065 --> 00:02:29,253
+the bump is 0.5.
+
+35
+00:02:29,723 --> 00:02:33,655
+Make the weight larger, and the walls of the bump become steeper.
+
+36
+00:02:33,675 --> 00:02:37,059
+With a weight of fifty it is almost a perfect rectangle.
+
+37
+00:02:37,079 --> 00:02:40,707
+So with two neurons we can switch on any interval we choose.
+
+38
+00:02:42,127 --> 00:02:46,905
+Now the big idea. Cut the x axis into many narrow pieces. Over each piece,
+
+39
+00:02:46,925 --> 00:02:51,248
+place a bump, and make its height equal to the curve's value there.
+
+40
+00:02:51,268 --> 00:02:54,101
+The output neuron simply adds all the bumps.
+
+41
+00:02:54,571 --> 00:02:59,021
+Let us do it for sine, from minus pi to pi. With only 2 neurons,
+
+42
+00:02:59,041 --> 00:03:02,304
+the staircase is crude. The largest error is 1.
+
+43
+00:03:02,774 --> 00:03:08,625
+With 5 neurons: error 0.5. With 20: 0.13. With 100: 0.024.
+
+44
+00:03:08,645 --> 00:03:15,913
+Every time we add neurons, the steps get narrower and the error shrinks.
+
+45
+00:03:16,383 --> 00:03:20,278
+Think of a screen. Each pixel is just a small colored square,
+
+46
+00:03:20,298 --> 00:03:23,744
+yet with enough of them a screen can show any picture.
+
+47
+00:03:23,764 --> 00:03:26,375
+Bumps are the pixels of a neural network.
+
+48
+00:03:26,395 --> 00:03:30,483
+Each hidden neuron pair lights up one small piece of the x axis.
+
+49
+00:03:30,953 --> 00:03:33,443
+And nothing here was special about sine.
+
+50
+00:03:33,463 --> 00:03:37,648
+Any continuous curve can be cut into pieces and covered with bumps.
+
+51
+00:03:37,668 --> 00:03:41,853
+Want a smaller error? Use narrower bumps, which means more neurons.
+
+52
+00:03:43,273 --> 00:03:43,848
+In 1989,
+
+53
+00:03:43,868 --> 00:03:49,719
+George Cybenko turned this picture into a precise theorem for sigmoid networks.
+
+54
+00:03:49,739 --> 00:03:55,070
+In 1991, Kurt Hornik showed that almost any non linear activation works.
+
+55
+00:03:55,090 --> 00:03:58,712
+It is called the universal approximation theorem.
+
+56
+00:03:59,182 --> 00:04:03,241
+In plain words: give me any continuous function on a closed interval,
+
+57
+00:04:03,261 --> 00:04:06,079
+and any tolerance epsilon, as small as you like.
+
+58
+00:04:06,099 --> 00:04:10,986
+Then there exists a network with one hidden layer whose output stays within epsilon
+
+59
+00:04:11,006 --> 00:04:13,646
+of your function everywhere on that interval.
+
+60
+00:04:14,116 --> 00:04:18,104
+Our staircase is basically the proof. Bumps can cover any curve,
+
+61
+00:04:18,124 --> 00:04:22,362
+and two neurons make a bump. That is why a network can learn digits,
+
+62
+00:04:22,382 --> 00:04:26,809
+speech or radio signals: somewhere inside the space of all its weights,
+
+63
+00:04:26,829 --> 00:04:28,562
+a good answer always exists.
+
+64
+00:04:29,982 --> 00:04:32,005
+Our staircase was built by hand.
+
+65
+00:04:32,025 --> 00:04:36,283
+What happens if we let gradient descent choose the weights instead?
+
+66
+00:04:36,303 --> 00:04:40,816
+Here is a one hidden layer tanh network, trained with Adam to fit sine.
+
+67
+00:04:41,286 --> 00:04:46,688
+The hidden layer is a set of tanh curves, and the output is their weighted sum.
+
+68
+00:04:46,708 --> 00:04:52,385
+That is all. We train for 20,000 steps on 400 points, then print the largest error.
+
+69
+00:04:52,855 --> 00:05:00,401
+Look at the first line. Just 2 trained neurons reach a largest error of 0.0178.
+
+70
+00:05:00,421 --> 00:05:06,052
+Our hand built staircase needed 100 neurons to reach 0.024.
+
+71
+00:05:06,522 --> 00:05:11,897
+How? Training found a clever trick. Its two neurons have small input weights,
+
+72
+00:05:11,917 --> 00:05:15,189
+-0.47 and -0.15, so each tanh is gently curved,
+
+73
+00:05:15,209 --> 00:05:19,323
+and large output weights of opposite signs, -6.51 and 13.1.
+
+74
+00:05:19,343 --> 00:05:24,437
+Their difference cancels the straight part and leaves the bend of a sine.
+
+75
+00:05:24,457 --> 00:05:25,558
+No bumps at all.
+
+76
+00:05:26,978 --> 00:05:31,855
+Now the fine print. The theorem says a good network exists.
+
+77
+00:05:31,875 --> 00:05:38,743
+It does not say how to find it. Look again at the output: 5 neurons reached 0.0033,
+
+78
+00:05:38,763 --> 00:05:44,553
+but 20 neurons reached 0.0035. Four times the neurons, no improvement.
+
+79
+00:05:45,023 --> 00:05:50,102
+Existence is free. Finding is hard. Better optimizers, better initialization,
+
+80
+00:05:50,122 --> 00:05:54,870
+more data: everything in part three of this series is about the finding.
+
+81
+00:05:55,340 --> 00:05:59,080
+And the second piece of fine print is even more important.
+
+82
+00:05:59,100 --> 00:06:04,073
+The promise holds only on the interval we trained on. Let us look outside it,
+
+83
+00:06:04,093 --> 00:06:05,888
+from minus two pi to two pi.
+
+84
+00:06:06,358 --> 00:06:12,309
+Inside, the network and sine are glued together. Outside, sine keeps waving,
+
+85
+00:06:12,329 --> 00:06:17,572
+but the network goes its own way. At x equals two pi, sine is zero,
+
+86
+00:06:17,592 --> 00:06:22,443
+and the network says -1.41. The largest error outside is 1.97.
+
+87
+00:06:22,913 --> 00:06:26,448
+Funny detail: at x equals 4.71, three halves pi,
+
+88
+00:06:26,468 --> 00:06:30,077
+the network says -1.03 and sine is -1. Pure luck.
+
+89
+00:06:30,097 --> 00:06:33,558
+The curve happened to bend the right way there,
+
+90
+00:06:33,578 --> 00:06:39,631
+and a moment later it is wrong again. A lucky hit outside the data proves nothing.
+
+91
+00:06:40,101 --> 00:06:43,366
+The network never learned the law that sine repeats.
+
+92
+00:06:43,386 --> 00:06:47,977
+It only learned the shape it was shown. Neural networks interpolate well.
+
+93
+00:06:47,997 --> 00:06:50,820
+They do not reliably extrapolate. Always ask:
+
+94
+00:06:50,840 --> 00:06:54,547
+is my new input inside the world my network was trained on?
+
+95
+00:06:55,967 --> 00:07:00,648
+If one hidden layer is enough, why do modern networks have dozens of layers?
+
+96
+00:07:00,668 --> 00:07:05,102
+Because enough can mean astronomically many neurons. For some functions,
+
+97
+00:07:05,122 --> 00:07:09,247
+a shallow network needs exponentially more neurons than a deep one.
+
+98
+00:07:09,717 --> 00:07:15,187
+Depth lets a network reuse what it built: edges become shapes, shapes become digits,
+
+99
+00:07:15,207 --> 00:07:20,089
+sounds become words. Width proves it is possible. Depth makes it practical.
+
+100
+00:07:20,559 --> 00:07:24,915
+This theorem is also why engineers trust networks as surrogate models.
+
+101
+00:07:24,935 --> 00:07:26,916
+A slow simulation of an antenna,
+
+102
+00:07:26,936 --> 00:07:31,167
+a circuit or a power grid is just a complicated function. Sample it,
+
+103
+00:07:31,187 --> 00:07:33,105
+train a network on the samples,
+
+104
+00:07:33,125 --> 00:07:36,732
+and you get an approximation that answers in microseconds,
+
+105
+00:07:36,752 --> 00:07:39,795
+as long as you stay inside the range you sampled.
+
+106
+00:07:41,215 --> 00:07:45,048
+Let us recap. One: two steep sigmoids make a bump,
+
+107
+00:07:45,068 --> 00:07:48,207
+and bumps can cover any continuous curve.
+
+108
+00:07:48,227 --> 00:07:54,064
+Our staircase went from an error of 1 with 2 neurons to 0.024 with 100. Two:
+
+109
+00:07:54,084 --> 00:07:59,920
+that is the universal approximation theorem, and training can do far better,
+
+110
+00:07:59,940 --> 00:08:06,393
+0.0178 with just 2 neurons. Three: the theorem promises existence, not easy finding,
+
+111
+00:08:06,413 --> 00:08:12,018
+and only inside the training range. Outside, our network was off by 1.97.
+
+112
+00:08:12,488 --> 00:08:18,189
+Your homework. Our bump is sigmoid of ten x, minus sigmoid of ten times x minus one.
+
+113
+00:08:18,209 --> 00:08:22,139
+What is its value exactly at the right edge, x equals one?
+
+114
+00:08:22,159 --> 00:08:24,386
+Write the number in the comments.
+
+115
+00:08:24,856 --> 00:08:30,175
+Next time is the grand finale. We take the digit network we built by hand in NumPy,
+
+116
+00:08:30,195 --> 00:08:33,392
+rebuild it in PyTorch, the tool professionals use,
+
+117
+00:08:33,412 --> 00:08:38,603
+and look back at the whole journey of our hero network. Episode 30: the capstone.
+
+118
+00:08:38,623 --> 00:08:41,755
+Subscribe and tap the bell so you do not miss it.

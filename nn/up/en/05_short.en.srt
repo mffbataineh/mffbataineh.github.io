@@ -1,0 +1,39 @@
+1
+00:00:00,570 --> 00:00:06,202
+A neural network with a hundred layers can be exactly as dumb as one single neuron.
+
+2
+00:00:06,222 --> 00:00:08,517
+Here is the surprising reason why.
+
+3
+00:00:08,987 --> 00:00:13,437
+Without an activation, layers just multiply together.
+
+4
+00:00:13,457 --> 00:00:20,016
+Our two layer network gives 0.41. One neuron with combined weights gives 0.41.
+
+5
+00:00:20,036 --> 00:00:20,859
+Identical.
+
+6
+00:00:21,329 --> 00:00:27,248
+The fix is a bend in every neuron. Sigmoid squeezes values between zero and one.
+
+7
+00:00:27,268 --> 00:00:30,589
+ReLU keeps positives and zeros out negatives.
+
+8
+00:00:30,609 --> 00:00:33,781
+That tiny bend lets layers build any shape.
+
+9
+00:00:34,251 --> 00:00:39,307
+No bend, no deep learning. The full episode, with every activation by the numbers,
+
+10
+00:00:39,327 --> 00:00:40,421
+is on the channel.

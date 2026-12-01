@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:07,300
+Your AI says 0.01. It is completely sure. The answer is one. How do you punish that?
+
+2
+00:00:07,770 --> 00:00:14,107
+Squared error says the loss is 0.4900. A gentle tap on the shoulder.
+
+3
+00:00:14,577 --> 00:00:18,958
+Cross-entropy says 4.6052. That is 9.4 times louder,
+
+4
+00:00:18,978 --> 00:00:24,629
+and it keeps rising toward infinity the more confident the mistake.
+
+5
+00:00:25,099 --> 00:00:32,233
+When the network is right and sure, saying 0.99, cross-entropy is almost silent:
+
+6
+00:00:32,253 --> 00:00:36,972
+0.0101. It only shouts when the mistake is confident.
+
+7
+00:00:37,442 --> 00:00:42,332
+That is why almost every classifier you use today is trained with cross-entropy.
+
+8
+00:00:42,802 --> 00:00:44,198
+Full episode on the channel.

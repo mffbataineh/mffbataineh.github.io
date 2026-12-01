@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:04,655
+A thousand random dots. Pure noise, like a TV with no signal.
+
+2
+00:00:05,125 --> 00:00:09,193
+A neural network nudges them forty times, and a spiral appears.
+
+3
+00:00:09,663 --> 00:00:13,691
+The secret? We destroyed real spirals with noise, step by step,
+
+4
+00:00:13,711 --> 00:00:17,997
+and trained the network on one question only: what noise was added?
+
+5
+00:00:18,467 --> 00:00:23,405
+Run it backwards, and 90.9 percent of the dots land on the spiral.
+
+6
+00:00:23,425 --> 00:00:26,260
+That is how AI image generators paint.
+
+7
+00:00:26,730 --> 00:00:30,724
+Swap the dots for the pixels of a picture, use a bigger network,
+
+8
+00:00:30,744 --> 00:00:34,988
+and let a text prompt guide every step. Full episode on the channel.

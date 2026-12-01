@@ -1,0 +1,39 @@
+1
+00:00:00,570 --> 00:00:05,278
+A radio receiver catches 128 noisy samples from the air.
+
+2
+00:00:05,298 --> 00:00:07,726
+Which modulation is it using?
+
+3
+00:00:08,196 --> 00:00:13,940
+Each modulation leaves its own fingerprint on the IQ plane: two points, four points,
+
+4
+00:00:13,960 --> 00:00:15,381
+or a grid of sixteen.
+
+5
+00:00:15,851 --> 00:00:19,251
+Turn the samples into an 8 by 8 picture,
+
+6
+00:00:19,271 --> 00:00:23,269
+and a tiny network with 2,179 weights reads it.
+
+7
+00:00:23,739 --> 00:00:30,454
+At 10 dB it is right 99.5 percent of the time. At 0 dB, only 75.5,
+
+8
+00:00:30,474 --> 00:00:33,822
+because the clouds melt together.
+
+9
+00:00:34,292 --> 00:00:37,779
+The fix? Listen longer, and the picture sharpens again.
+
+10
+00:00:37,799 --> 00:00:42,243
+This is how smart radios learn to listen. Full episode on the channel.

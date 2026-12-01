@@ -1,0 +1,463 @@
+1
+00:00:00,870 --> 00:00:02,329
+Here is a strange fact.
+
+2
+00:00:02,349 --> 00:00:06,253
+Take a network with a hundred layers and millions of weights.
+
+3
+00:00:06,273 --> 00:00:07,990
+Remove one tiny ingredient,
+
+4
+00:00:08,010 --> 00:00:12,300
+and the whole thing becomes exactly as powerful as a single neuron.
+
+5
+00:00:12,770 --> 00:00:17,430
+That ingredient is the activation function, the bend inside every neuron.
+
+6
+00:00:17,450 --> 00:00:21,725
+Today we see why it matters, meet the famous ones by their numbers,
+
+7
+00:00:21,745 --> 00:00:23,841
+and learn which one to use where.
+
+8
+00:00:27,911 --> 00:00:32,554
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:33,974 --> 00:00:39,477
+Previously, one neuron could not solve XOR, but a hidden layer of two neurons,
+
+10
+00:00:39,497 --> 00:00:45,143
+OR and NAND, with an AND on top, solved it perfectly. Our hero network was born:
+
+11
+00:00:45,163 --> 00:00:46,134
+two, two, one.
+
+12
+00:00:46,604 --> 00:00:52,537
+Homework: with the output bias at minus zero point five, the outputs are one, one,
+
+13
+00:00:52,557 --> 00:00:57,837
+one, one. The output neuron becomes an OR, and OR or NAND is always true.
+
+14
+00:00:57,857 --> 00:01:00,088
+A network that always says yes.
+
+15
+00:01:01,508 --> 00:01:05,155
+Let's take our hero network with its real starting weights,
+
+16
+00:01:05,175 --> 00:01:10,252
+and remove the activation completely. Each neuron just passes on its weighted sum.
+
+17
+00:01:10,722 --> 00:01:13,730
+Input one, zero. Hidden neuron one:
+
+18
+00:01:13,750 --> 00:01:20,133
+zero point five plus the bias zero point one gives 0.6. Hidden neuron two:
+
+19
+00:01:20,153 --> 00:01:24,286
+zero point three minus zero point two gives 0.1.
+
+20
+00:01:24,756 --> 00:01:32,060
+Output: zero point seven times 0.6, minus zero point six times 0.1,
+
+21
+00:01:32,080 --> 00:01:36,432
+plus zero point zero five. That is 0.41.
+
+22
+00:01:36,902 --> 00:01:43,354
+Now the trick. Multiply the layers together before any input arrives.
+
+23
+00:01:43,374 --> 00:01:50,013
+The combined weights are 0.17 and -0.76, and the combined bias is 0.24.
+
+24
+00:01:50,483 --> 00:01:57,467
+One single neuron with those numbers: 0.17 times one plus 0.24 gives 0.41.
+
+25
+00:01:57,487 --> 00:02:02,578
+Exactly the same answer. The hidden layer did nothing.
+
+26
+00:02:03,048 --> 00:02:07,945
+This is always true. A straight function of a straight function is still straight.
+
+27
+00:02:07,965 --> 00:02:12,682
+Stack a hundred linear layers and you still get one line. To get anything more,
+
+28
+00:02:12,702 --> 00:02:14,661
+each neuron must bend its output.
+
+29
+00:02:16,081 --> 00:02:20,353
+We already have a bend: the step. It solved XOR. So why replace it?
+
+30
+00:02:20,373 --> 00:02:22,275
+Because of how networks learn.
+
+31
+00:02:22,745 --> 00:02:26,868
+To improve a weight, a network asks: if I nudge this weight a little,
+
+32
+00:02:26,888 --> 00:02:29,030
+does the output get better or worse?
+
+33
+00:02:29,050 --> 00:02:32,452
+That question is answered by the slope of the activation.
+
+34
+00:02:32,922 --> 00:02:37,154
+The step is flat everywhere, except at one cliff. Its slope is zero.
+
+35
+00:02:37,174 --> 00:02:41,282
+A small nudge changes nothing, so the network gets no hint at all.
+
+36
+00:02:41,302 --> 00:02:45,909
+It is like searching for the bottom of a valley on a perfectly flat floor.
+
+37
+00:02:46,379 --> 00:02:51,239
+So we want a bend that is smooth: a curve whose slope is never stuck at zero.
+
+38
+00:02:51,259 --> 00:02:53,584
+Here are the famous ones, one by one.
+
+39
+00:02:55,004 --> 00:02:58,837
+First, the sigmoid. One over one plus e to the minus z.
+
+40
+00:02:58,857 --> 00:03:04,581
+It squeezes any number into the range zero to one, so it reads like a probability.
+
+41
+00:03:05,051 --> 00:03:14,060
+At minus two it gives 0.119. At zero, exactly 0.5. At plus two, 0.881.
+
+42
+00:03:14,530 --> 00:03:20,091
+And its slope has a beautiful formula: sigma times one minus sigma.
+
+43
+00:03:20,111 --> 00:03:25,088
+At zero that is zero point five times zero point five, 0.25,
+
+44
+00:03:25,108 --> 00:03:31,169
+the steepest it ever gets. At plus or minus two the slope falls to 0.105.
+
+45
+00:03:31,639 --> 00:03:35,406
+For decades, the sigmoid was the classic choice. It is smooth,
+
+46
+00:03:35,426 --> 00:03:36,872
+it never stops changing,
+
+47
+00:03:36,892 --> 00:03:41,086
+and it looks like a soft version of a real neuron's firing threshold.
+
+48
+00:03:41,106 --> 00:03:44,446
+When backpropagation took off in the nineteen eighties,
+
+49
+00:03:44,466 --> 00:03:46,217
+nearly every network used it.
+
+50
+00:03:46,687 --> 00:03:49,653
+Remember that maximum of zero point two five.
+
+51
+00:03:49,673 --> 00:03:53,967
+It hides a serious problem that we will meet later in the series.
+
+52
+00:03:55,387 --> 00:03:59,837
+Next, tanh, the hyperbolic tangent. Same S shape,
+
+53
+00:03:59,857 --> 00:04:07,136
+but stretched from minus one to plus one, centred on zero. At minus two, -0.964.
+
+54
+00:04:07,156 --> 00:04:09,782
+At zero, zero. At two, 0.964.
+
+55
+00:04:10,252 --> 00:04:14,065
+Its slope at zero is 1, four times steeper than the sigmoid.
+
+56
+00:04:14,085 --> 00:04:19,238
+And because its outputs are centred on zero, the next layer gets balanced inputs,
+
+57
+00:04:19,258 --> 00:04:21,538
+which usually makes learning faster.
+
+58
+00:04:22,958 --> 00:04:28,060
+Now the star of modern deep learning: ReLU, the rectified linear unit.
+
+59
+00:04:28,080 --> 00:04:33,329
+Its rule is almost too simple: if z is negative, output zero. Otherwise,
+
+60
+00:04:33,349 --> 00:04:34,500
+output z itself.
+
+61
+00:04:34,970 --> 00:04:39,182
+Minus two gives zero. Two gives two. The slope is zero on the left,
+
+62
+00:04:39,202 --> 00:04:44,109
+and exactly one on the right. It never shrinks the signal for positive values,
+
+63
+00:04:44,129 --> 00:04:48,278
+which, as we will see later, matters enormously for deep networks.
+
+64
+00:04:48,748 --> 00:04:53,232
+It looks almost linear, but that one corner at zero is enough of a bend.
+
+65
+00:04:53,252 --> 00:04:58,299
+Stack many of them and you can build any shape. It is also very cheap to compute,
+
+66
+00:04:58,319 --> 00:05:02,678
+and since about 2012 it has been the default choice for hidden layers.
+
+67
+00:05:03,148 --> 00:05:04,575
+Why does cheap matter?
+
+68
+00:05:04,595 --> 00:05:09,904
+A big network evaluates its activation billions of times for every batch of data.
+
+69
+00:05:09,924 --> 00:05:15,167
+The sigmoid needs an exponential each time. ReLU needs one comparison with zero.
+
+70
+00:05:15,187 --> 00:05:19,048
+Over a whole training run, that difference adds up to days.
+
+71
+00:05:20,468 --> 00:05:26,362
+But ReLU has a dark side. Imagine a neuron whose z is negative for every example:
+
+72
+00:05:26,382 --> 00:05:31,181
+minus one point three, minus zero point four, minus two point one.
+
+73
+00:05:31,201 --> 00:05:34,613
+Its output is always zero, and so is its slope.
+
+74
+00:05:35,083 --> 00:05:38,929
+No slope means no learning signal, ever. The neuron is dead,
+
+75
+00:05:38,949 --> 00:05:41,765
+and it may never come back. In big networks,
+
+76
+00:05:41,785 --> 00:05:44,600
+a good fraction of neurons can die this way.
+
+77
+00:05:45,070 --> 00:05:52,262
+The fix is Leaky ReLU: on the left, instead of zero, output a tiny slope,
+
+78
+00:05:52,282 --> 00:05:58,091
+0.01 times z. At minus two that is -0.02. Small, but alive.
+
+79
+00:05:58,561 --> 00:06:03,563
+And in today's large language models you will often find GELU,
+
+80
+00:06:03,583 --> 00:06:09,963
+a smooth cousin of ReLU, introduced in 2016. At two it gives 1.954, almost two.
+
+81
+00:06:09,983 --> 00:06:16,605
+At minus two, -0.046, almost zero, but with a gentle dip instead of a hard corner.
+
+82
+00:06:18,025 --> 00:06:23,115
+Let's put a smooth bend into our XOR network. Same weights as last episode,
+
+83
+00:06:23,135 --> 00:06:25,363
+but every step becomes a sigmoid,
+
+84
+00:06:25,383 --> 00:06:29,246
+and we multiply all the weights and biases by a number k.
+
+85
+00:06:29,716 --> 00:06:33,959
+With k equal to one, the network is unsure about everything:
+
+86
+00:06:33,979 --> 00:06:39,074
+all four outputs sit near zero point four. Watch the colours as k grows.
+
+87
+00:06:39,544 --> 00:06:46,311
+At k equals ten, the outputs are 0.007, 0.992, 0.992 and 0.007. XOR again,
+
+88
+00:06:46,331 --> 00:06:53,282
+but now with a smooth surface instead of cliffs. And smooth means learnable:
+
+89
+00:06:53,302 --> 00:06:57,409
+every weight has a slope that points the way.
+
+90
+00:06:58,829 --> 00:07:02,599
+In Python, each activation is one line, and so is its slope.
+
+91
+00:07:03,069 --> 00:07:06,670
+We print the values and slopes at minus two, zero and two.
+
+92
+00:07:06,690 --> 00:07:08,543
+They match everything we said.
+
+93
+00:07:09,013 --> 00:07:14,497
+And the last lines prove the collapse: two linear layers give 0.41,
+
+94
+00:07:14,517 --> 00:07:18,276
+and the single combined layer also gives 0.41.
+
+95
+00:07:19,696 --> 00:07:24,632
+So which one should you use? Here is a simple guide. For hidden layers,
+
+96
+00:07:24,652 --> 00:07:30,426
+start with ReLU, or Leaky ReLU if neurons are dying. Transformers usually use GELU.
+
+97
+00:07:30,896 --> 00:07:34,281
+For an output that answers yes or no, use the sigmoid,
+
+98
+00:07:34,301 --> 00:07:37,560
+because it gives a probability between zero and one.
+
+99
+00:07:37,580 --> 00:07:42,226
+Tanh shines inside networks with memory, which we will build in part five.
+
+100
+00:07:42,246 --> 00:07:47,207
+And for choosing between many classes, there is softmax, coming in episode ten.
+
+101
+00:07:47,677 --> 00:07:49,551
+One warning to carry forward.
+
+102
+00:07:49,571 --> 00:07:54,580
+Every sigmoid layer can shrink the learning signal by up to a factor of four.
+
+103
+00:07:54,600 --> 00:07:58,368
+Ten layers in a row: zero point two five to the power ten,
+
+104
+00:07:58,388 --> 00:08:01,829
+more than a million times smaller. Keep that in mind.
+
+105
+00:08:03,249 --> 00:08:10,254
+Recap. One: without activations, layers collapse. Our two layer network gave 0.41,
+
+106
+00:08:10,274 --> 00:08:17,279
+exactly like one neuron with weights 0.17 and -0.76. Two: the step has zero slope,
+
+107
+00:08:17,299 --> 00:08:22,934
+so we use smooth bends. Sigmoid gives 0.5 at zero with slope 0.25.
+
+108
+00:08:22,954 --> 00:08:29,959
+Tanh goes from minus one to one with slope one at zero. ReLU is max of zero and z.
+
+109
+00:08:29,979 --> 00:08:35,185
+Three: ReLU for hidden layers, sigmoid for yes or no outputs,
+
+110
+00:08:35,205 --> 00:08:37,841
+and watch out for dead neurons.
+
+111
+00:08:38,311 --> 00:08:42,388
+Homework. For z equals one, compute the sigmoid, tanh and ReLU,
+
+112
+00:08:42,408 --> 00:08:47,850
+and the slope of the sigmoid. Use a calculator if you like. Answers in the comments,
+
+113
+00:08:47,870 --> 00:08:49,411
+and in the next episode.
+
+114
+00:08:49,881 --> 00:08:54,401
+That completes part one: the neuron. Next episode, part two begins.
+
+115
+00:08:54,421 --> 00:08:59,619
+We run our hero network forward, with real sigmoids and every number by hand.
+
+116
+00:08:59,639 --> 00:09:01,449
+Subscribe and tap the bell.

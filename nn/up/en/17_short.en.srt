@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:04,593
+This three by three grid of numbers is how computers find edges.
+
+2
+00:00:05,063 --> 00:00:10,242
+Put it on the image, multiply each pair, add the nine products. Slide, and repeat.
+
+3
+00:00:10,712 --> 00:00:14,503
+Where bright meets dark, the sum jumps to 11. That is an edge.
+
+4
+00:00:14,973 --> 00:00:18,718
+Run it over a picture of a house, and the walls and windows light up.
+
+5
+00:00:19,188 --> 00:00:23,459
+Change the nine numbers and you get a blur, or a sharpen filter.
+
+6
+00:00:23,479 --> 00:00:24,934
+Same multiply and add.
+
+7
+00:00:25,404 --> 00:00:30,377
+And here is the magic: a neural network learns these nine numbers on its own,
+
+8
+00:00:30,397 --> 00:00:35,305
+from examples. That is a convolutional network. Full episode on the channel.

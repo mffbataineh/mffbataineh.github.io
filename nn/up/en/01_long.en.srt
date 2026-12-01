@@ -1,0 +1,463 @@
+1
+00:00:00,870 --> 00:00:06,300
+Right now, inside your head, about 86 billion tiny cells are talking to each other.
+
+2
+00:00:06,770 --> 00:00:11,414
+Every single one of them does something surprisingly simple. It listens,
+
+3
+00:00:11,434 --> 00:00:15,689
+it adds things up, and it makes one decision: fire, or stay quiet.
+
+4
+00:00:16,159 --> 00:00:20,839
+Today we copy that idea with three numbers and one line of math, by hand.
+
+5
+00:00:20,859 --> 00:00:25,024
+And by the end, you will have built your first artificial neuron.
+
+6
+00:00:29,094 --> 00:00:33,737
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+7
+00:00:34,207 --> 00:00:39,217
+In this series we start from a single neuron and grow it, episode by episode,
+
+8
+00:00:39,237 --> 00:00:43,528
+into the networks behind modern artificial intelligence. No magic,
+
+9
+00:00:43,548 --> 00:00:45,879
+only numbers you can check yourself.
+
+10
+00:00:47,299 --> 00:00:51,633
+Let's look at a real neuron first. These branches are the dendrites.
+
+11
+00:00:51,653 --> 00:00:56,820
+They are the neuron's ears: they receive signals from thousands of other neurons.
+
+12
+00:00:57,290 --> 00:01:01,149
+On average, one neuron connects to about 7,000 others.
+
+13
+00:01:01,169 --> 00:01:05,675
+Across the whole brain that is around 100 trillion connections.
+
+14
+00:01:06,145 --> 00:01:10,317
+The body in the middle, the soma, adds up everything that arrives.
+
+15
+00:01:10,337 --> 00:01:13,746
+Some signals push the voltage up, others push it down.
+
+16
+00:01:14,216 --> 00:01:18,129
+At rest, the inside sits at about minus 70 millivolts.
+
+17
+00:01:18,149 --> 00:01:24,029
+If the total climbs past a threshold, near minus 55 millivolts, the neuron fires:
+
+18
+00:01:24,049 --> 00:01:26,870
+the voltage shoots up to about plus 40.
+
+19
+00:01:27,340 --> 00:01:33,007
+That spike travels down the axon, in some neurons as fast as 120 meters per second,
+
+20
+00:01:33,027 --> 00:01:38,488
+and reaches the synapses, the junctions that pass the message to the next cells.
+
+21
+00:01:38,958 --> 00:01:43,224
+And here is the key detail. Not all synapses are equal. Some are strong,
+
+22
+00:01:43,244 --> 00:01:48,165
+some are weak. When you learn something, the strengths of these connections change.
+
+23
+00:01:48,185 --> 00:01:51,618
+Remember that, because it is the whole secret of learning.
+
+24
+00:01:53,038 --> 00:01:59,375
+In 1943, two scientists, Warren McCulloch and Walter Pitts, asked a bold question:
+
+25
+00:01:59,395 --> 00:02:02,553
+can we describe a neuron with pure logic?
+
+26
+00:02:03,023 --> 00:02:07,885
+Their neuron takes inputs that are either zero or one. It adds them up.
+
+27
+00:02:07,905 --> 00:02:12,491
+If the sum reaches a threshold, the output is one. Otherwise, zero.
+
+28
+00:02:12,961 --> 00:02:18,169
+With two inputs and a threshold of two, it only fires when both inputs are on.
+
+29
+00:02:18,189 --> 00:02:23,129
+That is the logic gate AND. Lower the threshold to one, and it becomes OR.
+
+30
+00:02:23,149 --> 00:02:24,536
+A neuron can compute.
+
+31
+00:02:25,006 --> 00:02:28,463
+But there was a problem. In their model nothing could learn.
+
+32
+00:02:28,483 --> 00:02:32,809
+Every connection counted the same, and a human had to choose the threshold.
+
+33
+00:02:32,829 --> 00:02:34,548
+The missing piece was weights.
+
+34
+00:02:35,968 --> 00:02:41,473
+So here is the modern artificial neuron. On the left, the inputs: x one, x two,
+
+35
+00:02:41,493 --> 00:02:44,411
+x three. These are just numbers coming in,
+
+36
+00:02:44,431 --> 00:02:47,418
+like the signals arriving at the dendrites.
+
+37
+00:02:47,888 --> 00:02:52,032
+Each connection has a weight, w. A weight is a synapse strength.
+
+38
+00:02:52,052 --> 00:02:54,894
+A big weight means this input matters a lot.
+
+39
+00:02:54,914 --> 00:03:00,359
+A weight near zero means it barely matters. A negative weight pushes against firing.
+
+40
+00:03:00,829 --> 00:03:05,221
+The neuron multiplies every input by its weight, adds them all,
+
+41
+00:03:05,241 --> 00:03:09,844
+and then adds one extra number, b, the bias. We call the result z.
+
+42
+00:03:10,314 --> 00:03:13,284
+The bias is like the neuron's personality.
+
+43
+00:03:13,304 --> 00:03:16,844
+A very negative bias means it is hard to convince:
+
+44
+00:03:16,864 --> 00:03:22,468
+it needs a lot of input before it fires. A positive bias means it fires easily.
+
+45
+00:03:22,938 --> 00:03:28,554
+Finally, z goes through an activation function, f, which turns it into the output.
+
+46
+00:03:28,574 --> 00:03:33,984
+The simplest one is a step: if z is zero or more, output one. If z is negative,
+
+47
+00:03:34,004 --> 00:03:37,696
+output zero. Just like the threshold of a real neuron.
+
+48
+00:03:39,116 --> 00:03:44,180
+Let's make it real. Our neuron will decide one thing: should you go outside today?
+
+49
+00:03:44,200 --> 00:03:48,459
+Three inputs. Is it sunny? Is your homework done? Is a friend coming?
+
+50
+00:03:48,479 --> 00:03:50,505
+Each is one for yes, zero for no.
+
+51
+00:03:50,975 --> 00:03:56,842
+We pick the weights: 0.5 for sunny, 0.8 for homework, 0.6 for a friend.
+
+52
+00:03:56,862 --> 00:04:02,232
+And a bias of minus one. This person really cares about homework.
+
+53
+00:04:02,702 --> 00:04:07,209
+Day A. It is sunny, the homework is not done, and a friend is coming.
+
+54
+00:04:07,229 --> 00:04:08,981
+So x equals one, zero, one.
+
+55
+00:04:09,451 --> 00:04:17,132
+Multiply and add. 0.5 times one is 0.5. 0.8 times zero is zero.
+
+56
+00:04:17,152 --> 00:04:24,955
+0.6 times one is 0.6. Add the bias, minus one, and z equals 0.1.
+
+57
+00:04:25,425 --> 00:04:31,500
+Is 0.1 zero or more? Yes, just barely. The neuron fires. On day A, you go out.
+
+58
+00:04:31,970 --> 00:04:37,925
+Day B. Sunny, no homework done, no friend. x equals one, zero, zero.
+
+59
+00:04:37,945 --> 00:04:44,252
+Now z is 0.5 minus one, which is -0.5. Negative. The neuron stays quiet.
+
+60
+00:04:44,272 --> 00:04:45,482
+You stay home.
+
+61
+00:04:45,952 --> 00:04:51,257
+Day C. Cloudy, but the homework is done and a friend is coming.
+
+62
+00:04:51,277 --> 00:04:57,004
+z equals 0.8 plus 0.6 minus one, which is 0.4. Positive. You go out,
+
+63
+00:04:57,024 --> 00:04:58,779
+even without the sun.
+
+64
+00:05:00,199 --> 00:05:04,718
+Now, a different person. Same three questions, same day A.
+
+65
+00:05:04,738 --> 00:05:10,195
+But this person loves homework even more and cares less about the sun.
+
+66
+00:05:10,215 --> 00:05:12,934
+Their weights are 0.3, 1.2 and 0.4.
+
+67
+00:05:13,404 --> 00:05:20,254
+Day A again: z equals 0.3 plus 0.4 minus one, which is -0.3. Negative.
+
+68
+00:05:20,274 --> 00:05:24,572
+This person stays home on the very same day.
+
+69
+00:05:25,042 --> 00:05:29,076
+Same inputs. Same formula. Different weights, different decision.
+
+70
+00:05:29,096 --> 00:05:33,815
+The weights are the personality, the knowledge, the experience. Change them,
+
+71
+00:05:33,835 --> 00:05:36,310
+and you change what the neuron believes.
+
+72
+00:05:36,780 --> 00:05:40,726
+And that is exactly what learning means for a neural network:
+
+73
+00:05:40,746 --> 00:05:44,887
+finding the right weights and bias automatically, from examples.
+
+74
+00:05:44,907 --> 00:05:50,024
+Our neuron has only four numbers to learn. Large modern networks have billions.
+
+75
+00:05:51,444 --> 00:05:55,709
+Now the same neuron in Python. The function neuron takes the inputs,
+
+76
+00:05:55,729 --> 00:05:57,285
+the weights and the bias.
+
+77
+00:05:57,755 --> 00:06:03,032
+This line is our whole formula: multiply each input by its weight, sum them,
+
+78
+00:06:03,052 --> 00:06:07,981
+add the bias. Then the step: one if z is at least zero, otherwise zero.
+
+79
+00:06:08,451 --> 00:06:11,346
+Here are our weights and bias, and the three days.
+
+80
+00:06:11,366 --> 00:06:13,794
+We loop over them and print each decision.
+
+81
+00:06:14,264 --> 00:06:21,432
+Run it, and the computer agrees with our hand calculation: day A, 0.1, go out.
+
+82
+00:06:21,452 --> 00:06:25,394
+Day B, -0.5, stay home. Day C, 0.4, go out.
+
+83
+00:06:26,814 --> 00:06:31,905
+Let's play with the personality knob, the bias. There are 8 possible situations,
+
+84
+00:06:31,925 --> 00:06:37,144
+every mix of yes and no for our three questions. How many of them make you go out?
+
+85
+00:06:37,614 --> 00:06:42,851
+With a bias of minus two, the answer is 0. You never go out, no matter what.
+
+86
+00:06:42,871 --> 00:06:45,964
+With our bias of minus one, it is 4 out of 8.
+
+87
+00:06:46,434 --> 00:06:50,850
+At minus zero point five, 7 situations. And at zero, all 8:
+
+88
+00:06:50,870 --> 00:06:55,136
+this neuron goes out even when nothing good is happening.
+
+89
+00:06:55,156 --> 00:06:58,745
+The bias decides how easily the neuron says yes.
+
+90
+00:06:59,215 --> 00:07:03,875
+One more thing. The step is harsh: 0.1 and -0.5 are close,
+
+91
+00:07:03,895 --> 00:07:06,699
+but one gives yes and the other no.
+
+92
+00:07:06,719 --> 00:07:12,347
+Modern neurons often use a smooth curve called the sigmoid. For day A,
+
+93
+00:07:12,367 --> 00:07:16,543
+it gives 0.525: a gentle yes, about 52 percent sure.
+
+94
+00:07:17,013 --> 00:07:20,222
+We will meet the sigmoid again and again in this series.
+
+95
+00:07:20,242 --> 00:07:22,528
+It is what lets networks learn smoothly.
+
+96
+00:07:23,948 --> 00:07:29,361
+So how close is our artificial neuron to the real one? It keeps the big idea:
+
+97
+00:07:29,381 --> 00:07:31,901
+weighted inputs, a sum, a threshold.
+
+98
+00:07:32,371 --> 00:07:37,679
+But real neurons are far richer. They talk in timed spikes, they change chemically,
+
+99
+00:07:37,699 --> 00:07:41,981
+and the whole brain runs on about 20 watts, less than a light bulb.
+
+100
+00:07:42,001 --> 00:07:46,924
+Our neuron is a cartoon of the real thing. But it is a very powerful cartoon.
+
+101
+00:07:47,394 --> 00:07:52,145
+Because when we connect many of these simple neurons and let them learn their
+
+102
+00:07:52,165 --> 00:07:56,482
+weights, they can recognize faces, translate languages and drive cars.
+
+103
+00:07:56,502 --> 00:07:58,960
+That journey starts in the next episode.
+
+104
+00:08:00,380 --> 00:08:01,468
+Let's recap. One:
+
+105
+00:08:01,488 --> 00:08:06,487
+a real neuron adds up its inputs and fires when the total passes a threshold,
+
+106
+00:08:06,507 --> 00:08:08,507
+about minus 55 millivolts. Two:
+
+107
+00:08:08,527 --> 00:08:13,917
+an artificial neuron computes z equals w times x plus b, then an activation. Three:
+
+108
+00:08:13,937 --> 00:08:19,066
+with weights 0.5, 0.8, 0.6 and bias minus one, day A gave z equals 0.1: go out.
+
+109
+00:08:19,086 --> 00:08:20,761
+New weights, new decision.
+
+110
+00:08:21,231 --> 00:08:25,082
+Your homework. Same neuron. It is sunny, your homework is done,
+
+111
+00:08:25,102 --> 00:08:27,478
+but no friend is coming. Do you go out?
+
+112
+00:08:27,498 --> 00:08:31,042
+Calculate z by hand and write your answer in the comments.
+
+113
+00:08:31,062 --> 00:08:34,114
+I will reveal it at the start of the next episode.
+
+114
+00:08:34,584 --> 00:08:39,100
+Next time, our neuron gets a name and a famous history: the perceptron.
+
+115
+00:08:39,120 --> 00:08:42,742
+We will draw the line it uses to make decisions, by hand.
+
+116
+00:08:42,762 --> 00:08:47,342
+Subscribe and tap the bell so you don't miss it. See you in episode two.

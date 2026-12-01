@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:04,417
+Can a network with just one hidden layer draw any curve at all?
+
+2
+00:00:04,437 --> 00:00:07,057
+Let us build a sine wave from simple steps.
+
+3
+00:00:07,527 --> 00:00:11,879
+Two steep sigmoid neurons, one subtracted from the other, make a bump.
+
+4
+00:00:11,899 --> 00:00:16,251
+Stack enough bumps side by side, and you can cover any shape you like.
+
+5
+00:00:16,721 --> 00:00:24,393
+Five neurons, error 0.5. Twenty, 0.13. One hundred, 0.024.
+
+6
+00:00:24,863 --> 00:00:29,575
+That is the universal approximation theorem: a good network always exists.
+
+7
+00:00:29,595 --> 00:00:34,115
+But step outside the training range, and it gets sine completely wrong.
+
+8
+00:00:34,585 --> 00:00:39,215
+Networks interpolate, they do not discover laws. Full episode on the channel.

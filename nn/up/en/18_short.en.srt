@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:07,907
+This tiny network has 1,610 weights and reads handwritten digits with 98.9 percent
+
+2
+00:00:07,927 --> 00:00:08,715
+accuracy.
+
+3
+00:00:09,185 --> 00:00:12,599
+Its secret: sixteen small kernels slide over the image,
+
+4
+00:00:12,619 --> 00:00:16,533
+then max pooling keeps only the strongest signal in each block.
+
+5
+00:00:16,553 --> 00:00:19,843
+Pooling has no weights at all, it just takes the max.
+
+6
+00:00:20,313 --> 00:00:26,373
+It even beats a dense network that has 2,410 weights, about one third more.
+
+7
+00:00:26,843 --> 00:00:32,850
+But move every digit one pixel to the right, and accuracy crashes to 50.3 percent.
+
+8
+00:00:33,320 --> 00:00:39,001
+The fix? Train it on shifted copies of every digit. Back up to 94.2 percent.
+
+9
+00:00:39,021 --> 00:00:41,101
+Full episode on the channel.

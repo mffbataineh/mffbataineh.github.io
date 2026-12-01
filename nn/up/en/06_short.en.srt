@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:03,504
+Watch a neural network think, one number at a time.
+
+2
+00:00:03,974 --> 00:00:09,075
+In go one and zero. Each neuron multiplies by its weights, adds them up,
+
+3
+00:00:09,095 --> 00:00:12,346
+then squeezes the result between zero and one.
+
+4
+00:00:12,816 --> 00:00:18,347
+The hidden neurons answer 0.6457 and 0.5250.
+
+5
+00:00:18,367 --> 00:00:27,430
+The output neuron mixes them into 0.1870, and squeezes that into 0.5466.
+
+6
+00:00:27,900 --> 00:00:31,949
+Six weights, three biases. Mix, then bend, layer after layer.
+
+7
+00:00:31,969 --> 00:00:36,152
+That is all a forward pass is, and you can do it with a pencil.
+
+8
+00:00:36,622 --> 00:00:40,779
+The right answer was one. Our network is still guessing. Next, we teach it.
+
+9
+00:00:41,249 --> 00:00:42,645
+Full episode on the channel.

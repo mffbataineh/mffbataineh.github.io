@@ -1,0 +1,27 @@
+1
+00:00:00,570 --> 00:00:06,372
+This one neuron from 1958 is secretly just a straight line. Watch.
+
+2
+00:00:06,842 --> 00:00:13,414
+Inputs: hours studied, hours on the phone. Weights 0.6 and minus 0.4,
+
+3
+00:00:13,434 --> 00:00:18,860
+bias minus 0.1. Where z equals zero, it changes its mind.
+
+4
+00:00:19,330 --> 00:00:24,107
+That is a line. Pass on one side, fail on the other. It gets 7 of 10 right.
+
+5
+00:00:24,127 --> 00:00:28,968
+Slide the bias, turn the weights, and the line moves until all 10 are right.
+
+6
+00:00:29,438 --> 00:00:34,666
+Next: how the perceptron finds that line by itself, with no human turning the knobs.
+
+7
+00:00:34,686 --> 00:00:36,852
+The full episode is on the channel.

@@ -1,0 +1,463 @@
+1
+00:00:00,870 --> 00:00:05,270
+Two sentences. I sat on the bank of the river. I put my money in the bank.
+
+2
+00:00:05,290 --> 00:00:08,317
+Same word, bank. Two completely different meanings.
+
+3
+00:00:08,787 --> 00:00:11,758
+How do you know which one? You look at the other words.
+
+4
+00:00:11,778 --> 00:00:14,913
+River pulls the meaning one way, money pulls it the other.
+
+5
+00:00:15,383 --> 00:00:19,305
+That act of looking at the right words is called attention.
+
+6
+00:00:19,325 --> 00:00:24,316
+It is the heart of ChatGPT, Claude, Gemini and every modern language model.
+
+7
+00:00:24,336 --> 00:00:26,521
+And today, we compute it by hand.
+
+8
+00:00:30,591 --> 00:00:35,234
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:36,654 --> 00:00:39,723
+Last time we opened the LSTM, and I asked you:
+
+10
+00:00:39,743 --> 00:00:42,274
+what if the forget gate were one half?
+
+11
+00:00:42,744 --> 00:00:50,744
+With a forget gate of one half, the new cell state is 0.5 times 0.8, plus 0.419,
+
+12
+00:00:50,764 --> 00:00:55,255
+which equals 0.819. Less of the past is kept.
+
+13
+00:00:55,725 --> 00:00:59,750
+We also hit two limits. An LSTM reads one word at a time,
+
+14
+00:00:59,770 --> 00:01:03,866
+and it must squeeze the whole past into one memory vector.
+
+15
+00:01:03,886 --> 00:01:05,995
+Attention removes both limits.
+
+16
+00:01:07,415 --> 00:01:12,734
+Here is the idea, with a library. You walk in with a question. That is your query.
+
+17
+00:01:12,754 --> 00:01:16,184
+Every book has a label on its spine. That is its key.
+
+18
+00:01:16,204 --> 00:01:19,765
+And inside each book is its content. That is its value.
+
+19
+00:01:20,235 --> 00:01:24,208
+You compare your query with every key. Good matches get a high score.
+
+20
+00:01:24,228 --> 00:01:28,721
+Then you read mostly from the best matching books, and a little from the rest.
+
+21
+00:01:29,191 --> 00:01:34,118
+In self attention, every word does this with every other word in the sentence,
+
+22
+00:01:34,138 --> 00:01:38,240
+all at the same time. Each word makes a query, a key and a value,
+
+23
+00:01:38,260 --> 00:01:41,728
+by multiplying its embedding by three learned matrices.
+
+24
+00:01:42,198 --> 00:01:45,359
+And the whole mechanism fits in one line.
+
+25
+00:01:45,379 --> 00:01:51,722
+Attention equals softmax of Q times K transposed, divided by the square root of d,
+
+26
+00:01:51,742 --> 00:01:52,653
+all times V.
+
+27
+00:01:54,073 --> 00:01:58,031
+Let's do it. Our sentence has three words: I, love, Arabic.
+
+28
+00:01:58,051 --> 00:02:03,424
+Each word has a tiny embedding of just two numbers, so we can follow everything.
+
+29
+00:02:03,894 --> 00:02:09,500
+Multiply by the three weight matrices, and every word gets its query, key and value.
+
+30
+00:02:09,520 --> 00:02:12,983
+For example, the word Arabic has the query two, one.
+
+31
+00:02:13,453 --> 00:02:15,181
+Why three different matrices?
+
+32
+00:02:15,201 --> 00:02:19,341
+Because what a word is looking for is not the same as what it offers.
+
+33
+00:02:19,361 --> 00:02:22,597
+A verb like love may look for who is doing the loving,
+
+34
+00:02:22,617 --> 00:02:24,767
+while it offers itself as an action.
+
+35
+00:02:24,787 --> 00:02:28,686
+Separate matrices let each word ask one thing and answer another.
+
+36
+00:02:29,156 --> 00:02:35,425
+Now the word Arabic asks its question. Its query is dotted with every key. With I,
+
+37
+00:02:35,445 --> 00:02:40,870
+two times one plus one times one gives 3. With love, 1. With itself, 4.
+
+38
+00:02:41,340 --> 00:02:49,698
+We divide by the square root of d. Here d is two, so we divide by 1.414.
+
+39
+00:02:49,718 --> 00:02:54,469
+The scores become 2.121, 0.707 and 2.828.
+
+40
+00:02:54,939 --> 00:03:01,286
+Softmax turns scores into weights that add up to one. First,
+
+41
+00:03:01,306 --> 00:03:09,245
+e to the power of each score: 8.342, 2.028 and 16.919. Their sum is 27.289.
+
+42
+00:03:09,715 --> 00:03:16,208
+Divide each by the sum, and the attention weights are 0.306, 0.074 and 0.62.
+
+43
+00:03:16,228 --> 00:03:21,522
+So the word Arabic pays 62 percent of its attention to itself,
+
+44
+00:03:21,542 --> 00:03:25,893
+about thirty percent to I, and very little to love.
+
+45
+00:03:26,363 --> 00:03:32,954
+Last step. The new vector for Arabic is a weighted mix of the values:
+
+46
+00:03:32,974 --> 00:03:38,990
+0.306 times the value of I, plus 0.074 times the value of love,
+
+47
+00:03:39,010 --> 00:03:44,834
+plus 0.62 times its own value. The result is 1.851 and 0.694.
+
+48
+00:03:45,304 --> 00:03:49,468
+That new vector no longer means just Arabic. It means Arabic,
+
+49
+00:03:49,488 --> 00:03:53,925
+in the context of this sentence. That is what attention produces:
+
+50
+00:03:53,945 --> 00:03:55,297
+context aware words.
+
+51
+00:03:56,717 --> 00:03:57,825
+We did one word.
+
+52
+00:03:57,845 --> 00:04:02,618
+But the real power is that all three words do this at the same time,
+
+53
+00:04:02,638 --> 00:04:04,803
+with one matrix multiplication.
+
+54
+00:04:04,823 --> 00:04:09,032
+Q times K transposed gives a three by three table of scores.
+
+55
+00:04:09,502 --> 00:04:13,890
+Apply softmax to every row, and we get the full attention table.
+
+56
+00:04:13,910 --> 00:04:18,643
+Each row is one word asking. Each column is one word being looked at.
+
+57
+00:04:18,663 --> 00:04:20,365
+Every row adds up to one.
+
+58
+00:04:20,835 --> 00:04:25,161
+Drawn as arcs, the thicker the line, the more attention flows.
+
+59
+00:04:25,181 --> 00:04:29,997
+No word waits for another. A GPU can compute all of them in parallel,
+
+60
+00:04:30,017 --> 00:04:33,081
+which is exactly what the LSTM could not do.
+
+61
+00:04:33,551 --> 00:04:37,587
+And a far away word is just as easy to reach as a neighbour.
+
+62
+00:04:37,607 --> 00:04:42,117
+Word one and word five hundred are connected directly, in one step.
+
+63
+00:04:42,137 --> 00:04:44,821
+No memory has to survive a long journey.
+
+64
+00:04:46,241 --> 00:04:50,202
+In our example we chose the matrices by hand. In a real model,
+
+65
+00:04:50,222 --> 00:04:53,027
+they are learned from billions of sentences,
+
+66
+00:04:53,047 --> 00:04:55,980
+and the patterns they discover are remarkable.
+
+67
+00:04:56,450 --> 00:05:01,274
+Take this sentence: the animal did not cross the street because it was too tired.
+
+68
+00:05:01,294 --> 00:05:02,590
+What does it refer to?
+
+69
+00:05:02,610 --> 00:05:06,776
+Trained models learn to send the attention of it mostly to the animal,
+
+70
+00:05:06,796 --> 00:05:07,852
+not to the street.
+
+71
+00:05:08,322 --> 00:05:11,419
+And if we change one word, because it was too wide,
+
+72
+00:05:11,439 --> 00:05:13,497
+the attention moves to the street.
+
+73
+00:05:13,517 --> 00:05:17,348
+The meaning of a single word is decided by the words around it.
+
+74
+00:05:17,818 --> 00:05:24,676
+Attention also handles translation beautifully. In English we say the red car.
+
+75
+00:05:24,696 --> 00:05:30,408
+In Arabic we say السيارة الحمراء, the car first, then the colour.
+
+76
+00:05:30,428 --> 00:05:37,463
+When writing each Arabic word, attention simply looks at the right English word,
+
+77
+00:05:37,483 --> 00:05:38,786
+wherever it is.
+
+78
+00:05:40,206 --> 00:05:47,224
+Why did we divide by the square root of d? Watch what happens without it.
+
+79
+00:05:47,244 --> 00:05:53,877
+The weights for Arabic would be 0.259, 0.035 and 0.705. More extreme.
+
+80
+00:05:54,347 --> 00:05:59,277
+In real models, d is not two. It can be sixty four or one hundred twenty eight.
+
+81
+00:05:59,297 --> 00:06:01,846
+Dot products of long vectors become huge,
+
+82
+00:06:01,866 --> 00:06:06,921
+softmax gives almost all the weight to one word, and its gradients almost vanish.
+
+83
+00:06:06,941 --> 00:06:11,244
+Dividing by the square root of d keeps the scores in a healthy range.
+
+84
+00:06:12,664 --> 00:06:17,359
+In NumPy, the whole of attention is four lines: make Q, K and V,
+
+85
+00:06:17,379 --> 00:06:21,779
+compute the scaled scores, apply softmax, and multiply by V.
+
+86
+00:06:22,249 --> 00:06:27,249
+Run it, and the printed table of weights is exactly the one we built by hand.
+
+87
+00:06:27,269 --> 00:06:29,335
+The last row is the word Arabic.
+
+88
+00:06:30,755 --> 00:06:36,562
+Attention is powerful, but it has a strange blind spot. Let's reverse the sentence:
+
+89
+00:06:36,582 --> 00:06:39,019
+Arabic, love, I. And compute again.
+
+90
+00:06:39,489 --> 00:06:45,390
+The new vector for Arabic is 1.851 and 0.694. Exactly the same as before.
+
+91
+00:06:45,410 --> 00:06:51,717
+Attention looks at which words are present, but it has no idea of their order.
+
+92
+00:06:52,187 --> 00:06:56,753
+But the dog bit the man, and the man bit the dog, are very different stories.
+
+93
+00:06:56,773 --> 00:07:00,327
+So we must add the position of each word into its embedding.
+
+94
+00:07:00,347 --> 00:07:04,199
+That is called positional encoding, and we build it next episode.
+
+95
+00:07:04,669 --> 00:07:08,655
+The second problem is cost. Every word looks at every word.
+
+96
+00:07:08,675 --> 00:07:12,932
+Three words means 9 scores. A thousand words means one million.
+
+97
+00:07:12,952 --> 00:07:17,142
+A hundred thousand words, ten billion scores, for every layer.
+
+98
+00:07:17,612 --> 00:07:21,815
+That quadratic cost is why long context models are expensive,
+
+99
+00:07:21,835 --> 00:07:26,246
+and why researchers keep inventing faster versions of attention.
+
+100
+00:07:27,666 --> 00:07:31,480
+Attention first appeared in 2014, when Dzmitry Bahdanau,
+
+101
+00:07:31,500 --> 00:07:37,026
+Kyunghyun Cho and Yoshua Bengio let a translation network look back at the source
+
+102
+00:07:37,046 --> 00:07:39,285
+sentence while writing each word.
+
+103
+00:07:39,755 --> 00:07:43,756
+In 2017, a team at Google published a paper with a bold title:
+
+104
+00:07:43,776 --> 00:07:48,232
+Attention Is All You Need. They threw away the recurrence completely,
+
+105
+00:07:48,252 --> 00:07:52,577
+and built a network from attention alone. The transformer was born,
+
+106
+00:07:52,597 --> 00:07:57,442
+and within five years it powered almost every major AI system in the world.
+
+107
+00:07:58,862 --> 00:08:02,694
+Recap. One: every word makes a query, a key and a value,
+
+108
+00:08:02,714 --> 00:08:08,059
+and attention is softmax of Q K transposed over root d, times V. Two: by hand,
+
+109
+00:08:08,079 --> 00:08:13,562
+the word Arabic gave weights 0.306, 0.074 and 0.62, and became the vector 1.851,
+
+110
+00:08:13,582 --> 00:08:16,451
+0.694. Three: attention is blind to order,
+
+111
+00:08:16,471 --> 00:08:19,821
+and its cost grows with the square of the length.
+
+112
+00:08:21,241 --> 00:08:27,282
+Homework. The scaled scores for the word I are 0.707, zero, and 0.707.
+
+113
+00:08:27,302 --> 00:08:33,602
+Compute its three attention weights. The answer is in the pinned comment.
+
+114
+00:08:35,022 --> 00:08:40,284
+Next episode, we build the full transformer, block by block: embeddings, positions,
+
+115
+00:08:40,304 --> 00:08:44,356
+multi head attention, and the final prediction of the next word.
+
+116
+00:08:44,376 --> 00:08:47,474
+Subscribe and tap the bell, so you don't miss it.

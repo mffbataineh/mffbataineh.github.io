@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:03,770
+Deeper networks should be smarter, right?
+
+2
+00:00:03,790 --> 00:00:09,269
+We built two plain networks to read digits. Five layers: 96.7 percent.
+
+3
+00:00:09,289 --> 00:00:12,882
+Thirty layers: 70.0 percent. Deeper was worse.
+
+4
+00:00:13,352 --> 00:00:17,169
+Why? The gradient fades as it travels back through thirty layers,
+
+5
+00:00:17,189 --> 00:00:20,002
+so the first layers almost never learn anything.
+
+6
+00:00:20,472 --> 00:00:26,270
+In 2015 ResNet fixed it with one plus sign: y equals F of x, plus x.
+
+7
+00:00:26,290 --> 00:00:32,087
+That is a skip connection. Our thirty layers jumped to 98.6 percent.
+
+8
+00:00:32,557 --> 00:00:38,485
+The real ResNet used 152 layers and beat humans at recognising photos.
+
+9
+00:00:38,505 --> 00:00:40,864
+Full episode on the channel.

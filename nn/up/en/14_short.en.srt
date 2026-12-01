@@ -1,0 +1,31 @@
+1
+00:00:00,570 --> 00:00:05,427
+Why couldn't we train deep neural networks for twenty years? One multiplication.
+
+2
+00:00:05,897 --> 00:00:09,155
+The gradient travels back through every layer,
+
+3
+00:00:09,175 --> 00:00:14,928
+and each sigmoid layer multiplies it by one quarter at best. After twenty layers,
+
+4
+00:00:14,948 --> 00:00:20,844
+the first layer got about 2 times ten to the power minus 13. Accuracy: 7.8 percent.
+
+5
+00:00:21,314 --> 00:00:26,578
+The fix: add the input back to every layer's output. A skip connection.
+
+6
+00:00:26,598 --> 00:00:29,034
+Same twenty layers: 93.6 percent.
+
+7
+00:00:29,504 --> 00:00:35,035
+That one line, from ResNet in 2015, is inside almost every big model today.
+
+8
+00:00:35,055 --> 00:00:40,511
+Full episode with every number on the channel. Subscribe and tap the bell.

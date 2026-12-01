@@ -1,0 +1,499 @@
+1
+00:00:00,870 --> 00:00:05,974
+This is a handwritten three. It is made of 64 pixels. Now watch.
+
+2
+00:00:05,994 --> 00:00:10,218
+A network squeezes all 64 pixels into just 2 numbers.
+
+3
+00:00:10,688 --> 00:00:14,761
+And then, from those two numbers alone, it draws the digit back.
+
+4
+00:00:14,781 --> 00:00:17,959
+No copy of the picture was kept. Only two numbers.
+
+5
+00:00:18,429 --> 00:00:23,280
+How can that possibly work? Today we build this network, called an autoencoder,
+
+6
+00:00:23,300 --> 00:00:24,267
+and we find out.
+
+7
+00:00:28,337 --> 00:00:32,980
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+8
+00:00:33,450 --> 00:00:40,426
+Last time I asked you to apply layer normalization to the vector 2, 4, 6, 8.
+
+9
+00:00:40,446 --> 00:00:46,779
+The mean is 5, the variance is 5, so the standard deviation is 2.236.
+
+10
+00:00:46,799 --> 00:00:52,210
+Subtract the mean and divide: -1.342, -0.447, 0.447, 1.342.
+
+11
+00:00:52,680 --> 00:00:57,300
+So far our hero network has always learned from labels. Is this a three?
+
+12
+00:00:57,320 --> 00:01:01,232
+Which word comes next? Today it learns with no labels at all.
+
+13
+00:01:01,252 --> 00:01:03,230
+The picture is its own teacher.
+
+14
+00:01:04,650 --> 00:01:09,950
+Here is the whole idea. The network has the shape of an hourglass. The first half,
+
+15
+00:01:09,970 --> 00:01:13,908
+the encoder, shrinks the input step by step into a tiny code.
+
+16
+00:01:14,378 --> 00:01:17,761
+The narrow middle is called the bottleneck, or the code.
+
+17
+00:01:17,781 --> 00:01:20,252
+In our network it holds just two numbers.
+
+18
+00:01:20,722 --> 00:01:23,524
+The second half, the decoder, does the opposite.
+
+19
+00:01:23,544 --> 00:01:26,817
+It takes the code and grows it back into a full picture.
+
+20
+00:01:27,287 --> 00:01:30,479
+And the training target is strange at first sight.
+
+21
+00:01:30,499 --> 00:01:35,425
+The correct output is the input itself. We ask the network to copy its input,
+
+22
+00:01:35,445 --> 00:01:38,830
+but through a hole far too small to copy it directly.
+
+23
+00:01:39,300 --> 00:01:44,240
+So to pass the test, the network must discover what really matters in the picture,
+
+24
+00:01:44,260 --> 00:01:48,233
+and throw away the rest. That forced summary is what we are after.
+
+25
+00:01:49,653 --> 00:01:55,301
+Let us do a tiny one by hand. Four inputs, a code of two numbers, and four outputs.
+
+26
+00:01:55,321 --> 00:01:57,896
+No activation functions, just weights.
+
+27
+00:01:58,366 --> 00:02:03,644
+The encoder averages pixel one with pixel three, and pixel two with pixel four.
+
+28
+00:02:03,664 --> 00:02:05,253
+Each weight is one half.
+
+29
+00:02:05,723 --> 00:02:11,059
+Feed it the pattern one, zero, one, zero. The code comes out as one and zero.
+
+30
+00:02:11,079 --> 00:02:15,023
+Then the decoder copies z one into outputs one and three,
+
+31
+00:02:15,043 --> 00:02:17,527
+and z two into outputs two and four.
+
+32
+00:02:17,997 --> 00:02:23,033
+A perfect rebuild. Four numbers went through a hole of two, and nothing was lost.
+
+33
+00:02:23,053 --> 00:02:28,089
+Why? Because this pattern repeats itself. The second half is a copy of the first.
+
+34
+00:02:28,559 --> 00:02:32,827
+Now feed it one, zero, zero, one, a pattern that does not repeat.
+
+35
+00:02:32,847 --> 00:02:38,040
+The code becomes one half and one half, and the rebuild is one half everywhere.
+
+36
+00:02:38,060 --> 00:02:39,425
+The details are gone.
+
+37
+00:02:39,895 --> 00:02:41,019
+That is the lesson.
+
+38
+00:02:41,039 --> 00:02:44,934
+A bottleneck can only keep the patterns that the data really has.
+
+39
+00:02:44,954 --> 00:02:49,330
+Training is the search for the weights that fit the patterns of OUR data.
+
+40
+00:02:50,750 --> 00:02:55,302
+How do we score a rebuild? Compare it with the original, pixel by pixel.
+
+41
+00:02:55,322 --> 00:03:00,255
+Square every difference and take the average. This is the reconstruction loss.
+
+42
+00:03:00,725 --> 00:03:07,935
+The real network is bigger: 64 pixels in, a hidden layer of 32, the code of 2,
+
+43
+00:03:07,955 --> 00:03:13,867
+another 32, and 64 pixels out. That is 4,354 weights and biases.
+
+44
+00:03:14,337 --> 00:03:20,443
+The encoder uses tanh, the code is left linear, and the output uses a sigmoid,
+
+45
+00:03:20,463 --> 00:03:26,648
+so every pixel lands between zero and one. Before training, the loss is 0.1956.
+
+46
+00:03:28,068 --> 00:03:30,145
+Here is the whole thing in NumPy.
+
+47
+00:03:30,165 --> 00:03:33,829
+The constructor builds the hourglass from a list of sizes,
+
+48
+00:03:33,849 --> 00:03:36,307
+and marks the middle layer as the code.
+
+49
+00:03:36,777 --> 00:03:40,646
+Forward runs the layers in order. Encode stops at the middle.
+
+50
+00:03:40,666 --> 00:03:45,810
+Decode starts at the middle. That split is what lets us play with the code later.
+
+51
+00:03:46,280 --> 00:03:51,699
+In training, look at this line. The error is the rebuild minus X, the input itself.
+
+52
+00:03:51,719 --> 00:03:53,469
+There is no label anywhere.
+
+53
+00:03:53,489 --> 00:03:57,270
+Then we backpropagate layer by layer and update with Adam.
+
+54
+00:03:57,740 --> 00:04:03,828
+We train for 400 passes over all 1,797 digit images.
+
+55
+00:04:03,848 --> 00:04:08,996
+The final rebuild error is 0.0282 per pixel.
+
+56
+00:04:10,416 --> 00:04:12,312
+Watch the loss fall.
+
+57
+00:04:12,332 --> 00:04:18,828
+It starts at 0.1956 and drops quickly in the first few dozen passes,
+
+58
+00:04:18,848 --> 00:04:21,894
+then slowly settles near 0.0282.
+
+59
+00:04:22,364 --> 00:04:28,193
+Here is a real three next to its rebuild. Blurry at the edges, but clearly a three.
+
+60
+00:04:28,213 --> 00:04:32,914
+Every one of those 64 gray levels was regenerated from two numbers.
+
+61
+00:04:33,384 --> 00:04:38,415
+And a zero, rebuilt the same way. The network never saw the word zero or three.
+
+62
+00:04:38,435 --> 00:04:40,525
+It found these shapes on its own.
+
+63
+00:04:41,945 --> 00:04:45,619
+Now the beautiful part. Since the code is just two numbers,
+
+64
+00:04:45,639 --> 00:04:49,126
+we can draw every image as a single point on a flat map.
+
+65
+00:04:49,596 --> 00:04:54,811
+Each color is a digit. We colored them afterwards, the network never saw the colors.
+
+66
+00:04:54,831 --> 00:04:58,302
+Yet the zeros gather together, the ones gather together,
+
+67
+00:04:58,322 --> 00:05:00,296
+the sixes form their own island.
+
+68
+00:05:00,766 --> 00:05:05,859
+How good is this map? If we label each point by its nearest cluster center,
+
+69
+00:05:05,879 --> 00:05:10,427
+we get 67.9 percent right, from a map built without a single label.
+
+70
+00:05:10,897 --> 00:05:14,532
+This map is called the latent space. Latent means hidden.
+
+71
+00:05:14,552 --> 00:05:19,533
+It is the hidden language the network invented to describe handwritten digits.
+
+72
+00:05:20,953 --> 00:05:22,893
+Is a network really needed?
+
+73
+00:05:22,913 --> 00:05:27,538
+A classic method called PCA also squeezes data into two numbers,
+
+74
+00:05:27,558 --> 00:05:30,587
+using straight lines only. Let us compare.
+
+75
+00:05:31,057 --> 00:05:37,834
+Always guessing the average image gives 0.0733. PCA gives 0.0524.
+
+76
+00:05:37,854 --> 00:05:45,257
+Our autoencoder gives 0.0282. That is 46.1 percent less error than PCA,
+
+77
+00:05:45,277 --> 00:05:47,976
+with the same two numbers.
+
+78
+00:05:48,446 --> 00:05:52,343
+The reason is the bends. Tanh lets the encoder curve the map,
+
+79
+00:05:52,363 --> 00:05:56,645
+so it can follow the true shape of the data. Remember episode five:
+
+80
+00:05:56,665 --> 00:06:01,075
+without activation functions, layers collapse into one straight line.
+
+81
+00:06:02,495 --> 00:06:07,164
+Here is something PCA cannot make look this good. Pick the code of a zero,
+
+82
+00:06:07,184 --> 00:06:11,917
+and the code of a three. Now walk in a straight line from one to the other,
+
+83
+00:06:11,937 --> 00:06:13,311
+and decode every step.
+
+84
+00:06:13,781 --> 00:06:18,302
+The zero slowly opens on its left side, bends, and becomes a three.
+
+85
+00:06:18,322 --> 00:06:23,249
+These middle images were never drawn by anyone. The decoder dreamed them.
+
+86
+00:06:23,719 --> 00:06:26,661
+That is the first hint of a generative model:
+
+87
+00:06:26,681 --> 00:06:32,126
+a network that can create new pictures from a point on a map. Hold on to that idea.
+
+88
+00:06:32,146 --> 00:06:34,693
+It comes back in the next two episodes.
+
+89
+00:06:36,113 --> 00:06:41,976
+Now a test. Add random noise to every image, with a spread of 0.25.
+
+90
+00:06:41,996 --> 00:06:48,386
+The noisy picture already differs from the clean one by 0.0372 per pixel.
+
+91
+00:06:48,856 --> 00:06:54,993
+Give the noisy picture to our autoencoder. You might expect it to clean the noise.
+
+92
+00:06:55,013 --> 00:06:59,873
+It does not. The error grows to 0.0665, worse than doing nothing.
+
+93
+00:07:00,343 --> 00:07:02,865
+Why? It was trained only on clean digits,
+
+94
+00:07:02,885 --> 00:07:05,780
+and it squeezed everything through two numbers.
+
+95
+00:07:05,800 --> 00:07:08,943
+Noise pushes the code to the wrong spot on the map,
+
+96
+00:07:08,963 --> 00:07:11,299
+and the decoder draws the wrong digit.
+
+97
+00:07:11,769 --> 00:07:13,728
+The fix is simple and clever.
+
+98
+00:07:13,748 --> 00:07:17,892
+Train a new autoencoder where the input is the noisy picture,
+
+99
+00:07:17,912 --> 00:07:22,738
+but the target is still the clean one. This is a denoising autoencoder.
+
+100
+00:07:23,208 --> 00:07:28,842
+We give it a slightly wider code, 16 numbers, and the same training.
+
+101
+00:07:28,862 --> 00:07:34,994
+The error falls to 0.0152. That is 59.1 percent less than the noisy input.
+
+102
+00:07:35,014 --> 00:07:36,491
+The noise is gone.
+
+103
+00:07:36,961 --> 00:07:42,022
+The same trick cleans real signals too: noisy audio, noisy medical images,
+
+104
+00:07:42,042 --> 00:07:46,486
+noisy radio signals. You teach the network what clean looks like,
+
+105
+00:07:46,506 --> 00:07:48,752
+and it learns to ignore the rest.
+
+106
+00:07:50,172 --> 00:07:54,234
+Autoencoders are everywhere. Banks use them to catch fraud:
+
+107
+00:07:54,254 --> 00:07:59,077
+a strange transaction rebuilds badly, so a high error raises an alarm.
+
+108
+00:07:59,097 --> 00:08:03,020
+Factories use them the same way to spot failing machines.
+
+109
+00:08:03,490 --> 00:08:04,679
+They compress data,
+
+110
+00:08:04,699 --> 00:08:09,199
+they learn features before a network is trained on a small labeled set,
+
+111
+00:08:09,219 --> 00:08:13,336
+and their decoder idea leads straight to modern image generators.
+
+112
+00:08:13,356 --> 00:08:16,582
+Many of them work in a latent space just like ours.
+
+113
+00:08:18,002 --> 00:08:19,090
+Let us recap. One:
+
+114
+00:08:19,110 --> 00:08:23,462
+an autoencoder squeezes the input through a bottleneck and rebuilds it.
+
+115
+00:08:23,482 --> 00:08:26,909
+Its target is its own input, so it needs no labels. Two:
+
+116
+00:08:26,929 --> 00:08:30,850
+with just two numbers it rebuilt digits with an error of 0.0282,
+
+117
+00:08:30,870 --> 00:08:35,714
+46.1 percent lower than PCA. Three: trained on noisy inputs with clean targets,
+
+118
+00:08:35,734 --> 00:08:38,361
+it removed 59.1 percent of the noise error.
+
+119
+00:08:38,831 --> 00:08:42,934
+Your homework. Imagine a linear autoencoder: no tanh, no sigmoid,
+
+120
+00:08:42,954 --> 00:08:45,535
+a code of two numbers, and squared error.
+
+121
+00:08:45,555 --> 00:08:50,103
+It ends up learning exactly what a famous method from statistics learns.
+
+122
+00:08:50,123 --> 00:08:53,148
+Which method? Write your answer in the comments.
+
+123
+00:08:53,618 --> 00:08:58,484
+Next time, we turn the decoder into a forger. Two networks fight each other,
+
+124
+00:08:58,504 --> 00:09:03,756
+one creating fakes, one catching them, until the fakes become perfect. Episode 26:
+
+125
+00:09:03,776 --> 00:09:07,292
+GANs. Subscribe and tap the bell so you do not miss it.

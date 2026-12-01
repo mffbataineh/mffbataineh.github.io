@@ -1,0 +1,479 @@
+1
+00:00:00,870 --> 00:00:04,234
+Two numbers go in. One number comes out. In between,
+
+2
+00:00:04,254 --> 00:00:07,162
+six weights and three biases do all the work.
+
+3
+00:00:07,182 --> 00:00:12,107
+Today we follow every single number on its journey through a neural network,
+
+4
+00:00:12,127 --> 00:00:12,628
+by hand.
+
+5
+00:00:13,098 --> 00:00:15,980
+Feed in one and zero, and out comes 0.5466.
+
+6
+00:00:16,000 --> 00:00:21,176
+By the end of this episode you will know exactly where that number came from,
+
+7
+00:00:21,196 --> 00:00:25,090
+and you will be able to compute it yourself with a pencil.
+
+8
+00:00:29,160 --> 00:00:33,803
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:34,273 --> 00:00:35,632
+This is episode six,
+
+10
+00:00:35,652 --> 00:00:40,803
+and it is the moment our hero network takes its first real step: it thinks,
+
+11
+00:00:40,823 --> 00:00:42,251
+one number at a time.
+
+12
+00:00:43,671 --> 00:00:48,696
+Last time we saw why every network needs a bend. Without an activation function,
+
+13
+00:00:48,716 --> 00:00:53,994
+stacking layers collapses into one straight line. Our hero network uses the sigmoid,
+
+14
+00:00:54,014 --> 00:00:57,652
+which squeezes any number into the range from zero to one.
+
+15
+00:00:58,122 --> 00:01:06,591
+Homework from episode 5: at z equals one, the sigmoid is 0.731, tanh is 0.762,
+
+16
+00:01:06,611 --> 00:01:11,597
+ReLU is one, and the sigmoid's slope is 0.197.
+
+17
+00:01:13,017 --> 00:01:15,369
+Think of the network as a relay race.
+
+18
+00:01:15,389 --> 00:01:18,575
+The inputs hand their numbers to the hidden layer.
+
+19
+00:01:18,595 --> 00:01:21,075
+Each hidden neuron does two small jobs,
+
+20
+00:01:21,095 --> 00:01:24,409
+then passes its result forward to the output neuron,
+
+21
+00:01:24,429 --> 00:01:26,653
+which does the same two jobs again.
+
+22
+00:01:27,123 --> 00:01:32,856
+Job one: mix. Multiply each incoming number by the weight on its wire, add them up,
+
+23
+00:01:32,876 --> 00:01:35,421
+and add the bias. We call that sum z.
+
+24
+00:01:35,891 --> 00:01:39,743
+Job two: bend. Push z through the activation function.
+
+25
+00:01:39,763 --> 00:01:45,336
+Our hero uses sigmoid everywhere, so every output a sits between zero and one.
+
+26
+00:01:45,806 --> 00:01:49,549
+Mix, then bend. Mix, then bend. That is the whole forward pass.
+
+27
+00:01:49,569 --> 00:01:52,118
+There is nothing more mysterious than that.
+
+28
+00:01:52,588 --> 00:01:58,480
+And why the bias? The bias is the neuron's own opinion before it sees anything.
+
+29
+00:01:58,500 --> 00:02:02,372
+Feed in zero and zero, and every weight is silenced,
+
+30
+00:02:02,392 --> 00:02:07,985
+yet hidden neuron one still says 0.5250, and hidden neuron two says 0.4502.
+
+31
+00:02:08,005 --> 00:02:11,128
+The bias decides where each neuron starts.
+
+32
+00:02:11,598 --> 00:02:17,087
+Here are the weights our network starts with. Into hidden neuron one:
+
+33
+00:02:17,107 --> 00:02:23,474
+0.5 from x one, minus 0.4 from x two, and a bias of 0.1. Into hidden neuron two:
+
+34
+00:02:23,494 --> 00:02:29,701
+0.3 and 0.8, with a bias of minus 0.2. And into the output: 0.7 and minus 0.6,
+
+35
+00:02:29,721 --> 00:02:31,298
+with a bias of 0.05.
+
+36
+00:02:31,768 --> 00:02:35,906
+Thick cyan wires are positive weights, coral wires are negative.
+
+37
+00:02:35,926 --> 00:02:37,400
+Remember these numbers.
+
+38
+00:02:37,420 --> 00:02:42,598
+We will use them in every episode until the network learns to change them on its
+
+39
+00:02:42,618 --> 00:02:42,858
+own.
+
+40
+00:02:44,278 --> 00:02:49,625
+Let's feed in x one equals one and x two equals zero. From the XOR table,
+
+41
+00:02:49,645 --> 00:02:52,492
+the right answer for this input is one.
+
+42
+00:02:52,962 --> 00:03:02,332
+Hidden neuron one mixes first: 0.5 times one, plus minus 0.4 times zero, plus 0.1.
+
+43
+00:03:02,352 --> 00:03:05,080
+That gives z equals 0.6.
+
+44
+00:03:05,550 --> 00:03:13,409
+Now it bends. Sigmoid of 0.6 is one over one plus e to the minus 0.6,
+
+45
+00:03:13,429 --> 00:03:15,236
+which is 0.6457.
+
+46
+00:03:15,706 --> 00:03:19,076
+On the sigmoid curve, that is easy to see.
+
+47
+00:03:19,096 --> 00:03:24,322
+Start at z equals 0.6 on the horizontal axis, go up to the curve,
+
+48
+00:03:24,342 --> 00:03:29,811
+and read 0.6457 on the side. Positive z always lands above one half.
+
+49
+00:03:29,831 --> 00:03:32,474
+Negative z always lands below it.
+
+50
+00:03:32,944 --> 00:03:40,299
+Hidden neuron two does the same with its own weights: 0.3 times one,
+
+51
+00:03:40,319 --> 00:03:48,324
+plus 0.8 times zero, minus 0.2. That is 0.1, and sigmoid of 0.1 is 0.5250.
+
+52
+00:03:48,794 --> 00:03:53,878
+Notice something. Because x two is zero, its wires contributed nothing at all.
+
+53
+00:03:53,898 --> 00:03:57,150
+A zero input silences every weight that leaves it.
+
+54
+00:03:57,620 --> 00:04:05,979
+Now the hidden layer passes its answers forward. The output neuron mixes them:
+
+55
+00:04:05,999 --> 00:04:13,176
+0.7 times 0.6457 is 0.4520. minus 0.6 times 0.5250 is minus 0.3150.
+
+56
+00:04:13,196 --> 00:04:18,547
+Add the bias 0.05, and z for the output is 0.1870.
+
+57
+00:04:19,017 --> 00:04:27,801
+One last bend. Sigmoid of 0.1870 is 0.5466. That is the network's answer.
+
+58
+00:04:28,271 --> 00:04:31,963
+The right answer was one, and our network says 0.5466.
+
+59
+00:04:31,983 --> 00:04:37,669
+That is barely better than flipping a coin. But we now know every number inside it,
+
+60
+00:04:37,689 --> 00:04:40,763
+and that is exactly what we need to teach it.
+
+61
+00:04:42,183 --> 00:04:45,759
+Doing this neuron by neuron is fine for two neurons.
+
+62
+00:04:45,779 --> 00:04:49,769
+Real networks have thousands of neurons in a single layer.
+
+63
+00:04:49,789 --> 00:04:53,227
+So we pack the weights of a layer into one matrix.
+
+64
+00:04:53,697 --> 00:04:57,096
+Each row of W one belongs to one hidden neuron.
+
+65
+00:04:57,116 --> 00:05:01,535
+Multiply the matrix by the input vector, add the bias vector,
+
+66
+00:05:01,555 --> 00:05:04,663
+and you get both z values in a single move.
+
+67
+00:05:05,133 --> 00:05:07,971
+Then sigmoid is applied to every entry.
+
+68
+00:05:07,991 --> 00:05:13,907
+And the next layer repeats the very same pattern: z two equals W two times a one,
+
+69
+00:05:13,927 --> 00:05:14,713
+plus b two.
+
+70
+00:05:15,183 --> 00:05:18,453
+A quick check that never fails: count the shapes.
+
+71
+00:05:18,473 --> 00:05:23,288
+A two by two matrix times a two by one vector gives a two by one vector.
+
+72
+00:05:23,308 --> 00:05:28,525
+The number of rows in W is always the number of neurons in the layer it feeds.
+
+73
+00:05:28,995 --> 00:05:33,740
+So a whole layer fits in one line: a equals sigma of W x plus b.
+
+74
+00:05:33,760 --> 00:05:38,430
+A neural network is just this line, repeated layer after layer.
+
+75
+00:05:39,850 --> 00:05:43,271
+Here is the exact same network in Python with NumPy.
+
+76
+00:05:43,291 --> 00:05:47,904
+The weights are typed in at the top, exactly as they sit on our wires.
+
+77
+00:05:48,374 --> 00:05:52,470
+The forward function is four lines: mix, bend, mix, bend.
+
+78
+00:05:52,490 --> 00:05:55,864
+The at sign is matrix multiplication in Python.
+
+79
+00:05:56,334 --> 00:06:06,340
+Run it, and Python prints z one equals 0.6 and 0.1, a one equals 0.6457 and 0.5250,
+
+80
+00:06:06,360 --> 00:06:12,622
+and y equals 0.5466. Every digit matches our pencil.
+
+81
+00:06:14,042 --> 00:06:16,956
+Now the real power of the matrix form.
+
+82
+00:06:16,976 --> 00:06:22,901
+Put all four XOR inputs side by side as the columns of one matrix, capital X.
+
+83
+00:06:23,371 --> 00:06:28,510
+One matrix multiplication now pushes all four inputs through the network at the
+
+84
+00:06:28,530 --> 00:06:30,991
+same time. This is called vectorizing,
+
+85
+00:06:31,011 --> 00:06:35,889
+and it is the reason graphics cards are so good at running neural networks.
+
+86
+00:06:36,359 --> 00:06:45,690
+Here are the four answers. For zero zero: 0.5368. For zero one: 0.4901.
+
+87
+00:06:45,710 --> 00:06:51,749
+For one zero: 0.5466. And for one one: 0.5021.
+
+88
+00:06:53,169 --> 00:07:00,213
+Look closely at those four outputs. They all sit between 0.4901 and 0.5466.
+
+89
+00:07:00,233 --> 00:07:05,488
+The network gives almost the same answer to every input.
+
+90
+00:07:05,958 --> 00:07:10,277
+For zero zero it should say zero, and it says 0.5368.
+
+91
+00:07:10,297 --> 00:07:14,453
+For one one it should say zero, and it says 0.5021.
+
+92
+00:07:14,473 --> 00:07:20,594
+Right now our network knows nothing. Its weights are only a starting guess.
+
+93
+00:07:21,064 --> 00:07:26,036
+The gap between its highest and lowest answer is only 0.0565.
+
+94
+00:07:26,056 --> 00:07:30,947
+A network that has not learned cannot tell its inputs apart.
+
+95
+00:07:31,417 --> 00:07:35,389
+Why so similar? Because the starting weights are small,
+
+96
+00:07:35,409 --> 00:07:37,711
+every sum z stays close to zero,
+
+97
+00:07:37,731 --> 00:07:42,792
+and near zero the sigmoid is almost flat around 0.5. Small weights in,
+
+98
+00:07:42,812 --> 00:07:44,098
+timid answers out.
+
+99
+00:07:44,568 --> 00:07:50,084
+To fix that, we first need a single number that says how wrong the network is.
+
+100
+00:07:50,104 --> 00:07:55,124
+For the input one zero, that number is 0.1028. Where does it come from?
+
+101
+00:07:55,144 --> 00:07:56,898
+That is the next episode.
+
+102
+00:07:58,318 --> 00:08:01,269
+Every time your phone unlocks with your face,
+
+103
+00:08:01,289 --> 00:08:06,220
+or a translator turns a sentence into Arabic, it is running a forward pass.
+
+104
+00:08:06,240 --> 00:08:07,672
+Training happens once,
+
+105
+00:08:07,692 --> 00:08:12,293
+but the forward pass runs again every single time the network is used.
+
+106
+00:08:12,763 --> 00:08:16,971
+Our hero network needs only 6 multiplications for one input.
+
+107
+00:08:16,991 --> 00:08:21,904
+The digit reader we will build in episode ten, with sixty four inputs,
+
+108
+00:08:21,924 --> 00:08:25,710
+thirty two hidden neurons and ten outputs, needs 2368.
+
+109
+00:08:25,730 --> 00:08:30,079
+Large language models need billions for every word they write.
+
+110
+00:08:31,499 --> 00:08:35,558
+Let's recap. One: every neuron mixes, then bends. Two:
+
+111
+00:08:35,578 --> 00:08:41,827
+the input one zero travels through our hero network and comes out as 0.5466. Three:
+
+112
+00:08:41,847 --> 00:08:46,057
+a whole layer is one line, a equals sigma of W x plus b,
+
+113
+00:08:46,077 --> 00:08:49,531
+and matrices push every input through at once.
+
+114
+00:08:50,001 --> 00:08:54,468
+Your homework: compute the network's output for the input zero one, by hand.
+
+115
+00:08:54,488 --> 00:08:56,476
+Write your answer in the comments,
+
+116
+00:08:56,496 --> 00:09:00,432
+and I will give the full solution at the start of the next episode.
+
+117
+00:09:01,852 --> 00:09:05,578
+Next time, we measure how wrong our network is, with loss functions,
+
+118
+00:09:05,598 --> 00:09:09,270
+and you will see why that single number is the key to all learning.
+
+119
+00:09:09,290 --> 00:09:12,686
+If this helped you, subscribe to the channel and tap the bell,
+
+120
+00:09:12,706 --> 00:09:15,826
+so you don't miss the moment our network starts to learn.

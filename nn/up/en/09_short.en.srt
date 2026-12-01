@@ -1,0 +1,35 @@
+1
+00:00:00,570 --> 00:00:03,342
+Watch a neural network learn XOR, live.
+
+2
+00:00:03,362 --> 00:00:07,064
+This is the problem that one neuron can never solve.
+
+3
+00:00:07,534 --> 00:00:13,830
+For about 1576 epochs, almost nothing happens. The loss barely moves.
+
+4
+00:00:13,850 --> 00:00:15,295
+It looks broken.
+
+5
+00:00:15,765 --> 00:00:22,355
+Then suddenly, two lines appear and fold the plane. At epoch 1970,
+
+6
+00:00:22,375 --> 00:00:28,263
+all four answers are right. After 5000, the loss is 0.0005.
+
+7
+00:00:28,733 --> 00:00:32,632
+Nobody told it how. Each hidden neuron invented its own line,
+
+8
+00:00:32,652 --> 00:00:37,579
+and the output combined them into a band. That is what a hidden layer is for.
+
+9
+00:00:38,049 --> 00:00:42,941
+All of it in 43 lines of plain NumPy. Full episode on the channel.

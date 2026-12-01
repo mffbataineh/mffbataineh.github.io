@@ -1,0 +1,495 @@
+1
+00:00:00,870 --> 00:00:01,508
+In 2010,
+
+2
+00:00:01,528 --> 00:00:08,171
+the best computer in the world misjudged 28.2 percent of photos in a famous image
+
+3
+00:00:08,191 --> 00:00:08,829
+contest.
+
+4
+00:00:09,299 --> 00:00:15,278
+Five years later, a network 152 layers deep got it down to 3.57 percent.
+
+5
+00:00:15,298 --> 00:00:18,278
+That is better than a trained human.
+
+6
+00:00:18,748 --> 00:00:21,864
+Three networks made that happen. Today you meet them,
+
+7
+00:00:21,884 --> 00:00:26,833
+and you will understand the one idea that let networks grow hundreds of layers deep.
+
+8
+00:00:30,903 --> 00:00:35,546
+Welcome to Neural Networks from Zero, with Doctor Mohammad Al Bataineh.
+
+9
+00:00:36,016 --> 00:00:38,974
+Today is part history lesson and part experiment.
+
+10
+00:00:38,994 --> 00:00:43,898
+We will meet three famous networks, and then we will recreate, on our own digits,
+
+11
+00:00:43,918 --> 00:00:46,694
+the problem that almost stopped deep learning.
+
+12
+00:00:47,164 --> 00:00:52,421
+Last time we built our own CNN and I asked: a colour image has three channels.
+
+13
+00:00:52,441 --> 00:00:56,616
+How many weights in a layer of sixteen three by three kernels?
+
+14
+00:00:57,086 --> 00:01:02,147
+Each kernel now has three layers of nine weights, twenty seven, plus one bias:
+
+15
+00:01:02,167 --> 00:01:05,926
+twenty eight. Times sixteen: four hundred and forty eight.
+
+16
+00:01:07,346 --> 00:01:09,155
+Our story starts in 1998.
+
+17
+00:01:09,175 --> 00:01:13,692
+Yann LeCun and his colleagues at Bell Labs publish LeNet five,
+
+18
+00:01:13,712 --> 00:01:17,717
+a convolutional network for reading handwritten digits.
+
+19
+00:01:18,187 --> 00:01:21,282
+Look at its shape. You already know every part.
+
+20
+00:01:21,302 --> 00:01:24,000
+A thirty two by thirty two image goes in.
+
+21
+00:01:24,020 --> 00:01:28,706
+Six five by five kernels make six maps of twenty eight by twenty eight.
+
+22
+00:01:29,176 --> 00:01:33,846
+Pooling halves them to fourteen. Sixteen more kernels give ten by ten maps,
+
+23
+00:01:33,866 --> 00:01:38,662
+pooling again gives five by five, and three dense layers, one hundred twenty,
+
+24
+00:01:38,682 --> 00:01:41,038
+eighty four, and ten, give the answer.
+
+25
+00:01:41,508 --> 00:01:46,471
+Count its weights the way we learned, and you get about 61,706.
+
+26
+00:01:46,491 --> 00:01:51,454
+The paper says about sixty thousand. Tiny by today's standards.
+
+27
+00:01:51,924 --> 00:01:53,799
+Trained on 60,000 digits,
+
+28
+00:01:53,819 --> 00:01:59,333
+it made mistakes on fewer than one percent of the test set: 0.95 percent.
+
+29
+00:01:59,353 --> 00:02:04,942
+Banks used systems built on it to read the amounts on millions of cheques.
+
+30
+00:02:06,362 --> 00:02:10,748
+So why did it take fourteen more years for CNNs to conquer vision?
+
+31
+00:02:10,768 --> 00:02:13,418
+Two things were missing: data and speed.
+
+32
+00:02:13,888 --> 00:02:18,294
+Digits are easy: small, gray, centered. Real photos of cats,
+
+33
+00:02:18,314 --> 00:02:22,573
+cars and mushrooms need far more examples than anyone had.
+
+34
+00:02:23,043 --> 00:02:27,391
+Then, in 2009, Fei-Fei Li's team released ImageNet.
+
+35
+00:02:27,411 --> 00:02:33,730
+Its yearly challenge used 1.2 million training photos in 1,000 categories.
+
+36
+00:02:34,200 --> 00:02:38,279
+The score is the top five error: the network may give five guesses,
+
+37
+00:02:38,299 --> 00:02:41,767
+and it is wrong only if the true label is not among them.
+
+38
+00:02:43,187 --> 00:02:50,513
+In 2012, a team from Toronto, Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton,
+
+39
+00:02:50,533 --> 00:02:56,604
+entered a CNN. Its top five error: 15.3 percent. Second place: 26.2.
+
+40
+00:02:57,074 --> 00:03:02,887
+A gap of 10.9 points. In a contest where teams fought for fractions of a percent,
+
+41
+00:03:02,907 --> 00:03:07,927
+that was an earthquake. Within two years almost every entry was a CNN.
+
+42
+00:03:08,397 --> 00:03:14,489
+AlexNet was LeNet's idea, scaled up a thousand times: 5 convolution layers,
+
+43
+00:03:14,510 --> 00:03:19,461
+3 dense layers, 650,000 neurons and about 60 million weights.
+
+44
+00:03:19,931 --> 00:03:25,541
+And it used three tricks you already know from this series. ReLU instead of sigmoid,
+
+45
+00:03:25,561 --> 00:03:30,770
+so gradients did not fade. Dropout, so it did not memorize. Data augmentation,
+
+46
+00:03:30,790 --> 00:03:34,188
+flipped and cropped photos, so it saw more variety.
+
+47
+00:03:34,658 --> 00:03:37,414
+ReLU alone was a big deal. In the paper,
+
+48
+00:03:37,434 --> 00:03:43,173
+a small network with ReLU reached the same training error about 6 times faster than
+
+49
+00:03:43,193 --> 00:03:45,046
+the same network with tanh.
+
+50
+00:03:45,066 --> 00:03:49,279
+Faster training meant a bigger network was finally practical.
+
+51
+00:03:49,749 --> 00:03:51,815
+The secret weapon was hardware.
+
+52
+00:03:51,835 --> 00:03:56,526
+It trained on 2 gaming graphics cards for 5 to 6 days. Graphics chips,
+
+53
+00:03:56,546 --> 00:03:58,006
+built for video games,
+
+54
+00:03:58,026 --> 00:04:02,851
+turned out to be perfect for the matrix products inside neural networks.
+
+55
+00:04:04,271 --> 00:04:09,495
+After AlexNet, the race was on, and the winning idea seemed obvious: go deeper.
+
+56
+00:04:09,965 --> 00:04:16,223
+In 2014, the VGG network used 19 layers and reached 7.3 percent.
+
+57
+00:04:16,243 --> 00:04:21,226
+Google's GoogLeNet used 22 layers and won with 6.7.
+
+58
+00:04:21,696 --> 00:04:26,548
+VGG had a neat trick of its own. Instead of one big five by five kernel,
+
+59
+00:04:26,568 --> 00:04:30,811
+stack two three by three kernels. Remember the receptive field:
+
+60
+00:04:30,831 --> 00:04:35,480
+two of them together see five by five, with 18 weights instead of 25,
+
+61
+00:04:35,500 --> 00:04:39,202
+that is 28 percent fewer, and an extra ReLU in between.
+
+62
+00:04:39,672 --> 00:04:43,840
+Deeper meant better. So why not a hundred layers? Researchers tried,
+
+63
+00:04:43,860 --> 00:04:47,659
+and something strange happened. The deeper networks got worse.
+
+64
+00:04:47,679 --> 00:04:50,923
+Not just on test photos, even on the training photos.
+
+65
+00:04:52,343 --> 00:04:56,373
+Let us see it ourselves. Two plain networks on our digits:
+
+66
+00:04:56,393 --> 00:05:02,239
+one with five hidden layers, one with thirty. Same width, 32 neurons, same training,
+
+67
+00:05:02,259 --> 00:05:02,937
+20 epochs.
+
+68
+00:05:03,407 --> 00:05:10,440
+Five layers: 96.7 percent on the test digits. Thirty layers: only 70.0.
+
+69
+00:05:10,910 --> 00:05:14,315
+Is it overfitting? No. On the training digits,
+
+70
+00:05:14,335 --> 00:05:20,571
+the thirty layer network gets only 67.3 percent, while the five layer one gets 98.6.
+
+71
+00:05:20,591 --> 00:05:24,443
+The deep network cannot even learn its own homework.
+
+72
+00:05:24,913 --> 00:05:29,896
+The reason is the gradient. It must travel back through thirty layers,
+
+73
+00:05:29,916 --> 00:05:35,901
+multiplied again and again. By the time it reaches the first layer it is only 0.054.
+
+74
+00:05:35,921 --> 00:05:38,045
+The early layers barely learn.
+
+75
+00:05:39,465 --> 00:05:40,013
+In 2015,
+
+76
+00:05:40,033 --> 00:05:45,692
+Kaiming He and his team at Microsoft Research found a fix so simple it is almost
+
+77
+00:05:45,712 --> 00:05:49,951
+funny. Instead of asking each block to compute a new output,
+
+78
+00:05:49,971 --> 00:05:52,577
+let it add a correction to its input.
+
+79
+00:05:53,047 --> 00:05:55,269
+That plus x is the skip connection.
+
+80
+00:05:55,289 --> 00:05:58,984
+The input jumps over the block and is added to its output.
+
+81
+00:05:59,004 --> 00:06:03,659
+The block only has to learn the difference, the residual. Hence the name:
+
+82
+00:06:03,679 --> 00:06:04,748
+residual network.
+
+83
+00:06:05,218 --> 00:06:10,916
+By hand, with two numbers. Our input x is 0.5 and -0.2.
+
+84
+00:06:10,936 --> 00:06:19,025
+The block multiplies by its weights and applies tanh, giving 0.178 and -0.264.
+
+85
+00:06:19,495 --> 00:06:29,325
+Now add the input back: 0.178 plus 0.5 is 0.678, and -0.264 plus -0.2 is -0.464.
+
+86
+00:06:29,345 --> 00:06:36,958
+The input passes straight through, with a small change on top.
+
+87
+00:06:37,428 --> 00:06:40,607
+Here is why it works. When the gradient flows back,
+
+88
+00:06:40,627 --> 00:06:44,372
+the plus x gives it a highway with no multiplication at all.
+
+89
+00:06:44,392 --> 00:06:47,571
+It can reach the very first layer at full strength.
+
+90
+00:06:48,041 --> 00:06:54,613
+Back to our experiment. Add skip connections to the thirty layer network.
+
+91
+00:06:54,633 --> 00:07:01,385
+The gradient at layer one jumps from 0.054 to 7.33, about 136 times bigger.
+
+92
+00:07:01,855 --> 00:07:07,392
+And the accuracy? Thirty residual layers reach 98.6 percent on the test digits,
+
+93
+00:07:07,412 --> 00:07:11,191
+better than the five layer network. Depth helps again.
+
+94
+00:07:11,661 --> 00:07:18,027
+The real ResNet went to 152 layers and won the 2015 challenge with 3.57 percent,
+
+95
+00:07:18,047 --> 00:07:23,536
+below the 5.1 percent measured for a person who trained for the task.
+
+96
+00:07:23,556 --> 00:07:26,888
+And it needed fewer calculations than VGG:
+
+97
+00:07:26,908 --> 00:07:30,401
+11.3 billion against 19.6 billion per image.
+
+98
+00:07:30,871 --> 00:07:35,976
+Today skip connections are everywhere: in image networks, in speech systems,
+
+99
+00:07:35,996 --> 00:07:39,213
+and in every transformer behind modern chatbots.
+
+100
+00:07:39,233 --> 00:07:41,641
+One plus sign changed deep learning.
+
+101
+00:07:43,061 --> 00:07:43,732
+In our code,
+
+102
+00:07:43,752 --> 00:07:48,452
+the whole difference between the plain and the residual network is one line in the
+
+103
+00:07:48,472 --> 00:07:49,200
+forward pass.
+
+104
+00:07:49,670 --> 00:07:51,785
+And one line in the backward pass:
+
+105
+00:07:51,805 --> 00:07:56,558
+the gradient keeps its old value and adds the new part. That is the highway.
+
+106
+00:07:57,028 --> 00:08:00,205
+Run the script, and it prints the three results we just saw.
+
+107
+00:08:01,625 --> 00:08:04,386
+Step back and look at these seventeen years.
+
+108
+00:08:04,406 --> 00:08:07,609
+They teach three lessons that go far beyond images.
+
+109
+00:08:08,079 --> 00:08:14,557
+First, a good idea can wait years for its moment. LeNet's design was right in 1998.
+
+110
+00:08:14,577 --> 00:08:17,610
+It needed data and fast chips to shine.
+
+111
+00:08:18,080 --> 00:08:22,988
+Second, the tricks are small and reusable: ReLU, dropout, augmentation,
+
+112
+00:08:23,008 --> 00:08:26,459
+skip connections. Each one is a few lines of code.
+
+113
+00:08:26,929 --> 00:08:31,131
+Third, depth is power, but only if the gradient can travel.
+
+114
+00:08:31,151 --> 00:08:35,138
+Every deep network since 2015 is built around that rule.
+
+115
+00:08:36,558 --> 00:08:41,402
+Recap. One: LeNet, 1998, about sixty thousand weights,
+
+116
+00:08:41,422 --> 00:08:44,645
+read digits with 0.95 percent error.
+
+117
+00:08:45,115 --> 00:08:53,058
+Two: AlexNet, 2012, big data plus graphics cards, 15.3 percent against 26.2.
+
+118
+00:08:53,528 --> 00:08:59,636
+Three: plain deep networks get worse, our thirty layers fell to 70.0 percent.
+
+119
+00:08:59,656 --> 00:09:03,934
+Adding x back, the skip connection, lifted it to 98.6.
+
+120
+00:09:04,404 --> 00:09:09,647
+Homework. LeNet's first layer has six kernels of five by five on a grayscale image.
+
+121
+00:09:09,667 --> 00:09:14,720
+How many weights does that layer have, biases included? Tell me in the comments.
+
+122
+00:09:16,140 --> 00:09:20,190
+Next time we open the black box: what does a CNN actually see?
+
+123
+00:09:20,210 --> 00:09:24,194
+And how can one invisible change make it call a three a nine?
+
+124
+00:09:24,214 --> 00:09:27,411
+Subscribe and tap the bell so you do not miss it.
