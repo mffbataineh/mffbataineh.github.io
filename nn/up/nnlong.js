@@ -25,9 +25,9 @@ const plok=/Neural Networks from Zero/.test(pl.textContent); log.push('pl:'+plok
 d.querySelector('tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]').click();
 const tg=d.querySelector('#toggle-button'); if(tg && /Show more/i.test(tg.textContent)){tg.click(); await S(1200);}
 d.querySelector('tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]').click();
-const tc=d.querySelector('#tags-container'); const clr=tc.querySelector('#clear-button'); if(clr && clr.offsetParent) {clr.click(); await S(300);}
+const tc=d.querySelector('#tags-container'); const clr=tc.querySelector('#clear-button'); if(clr && clr.getClientRects().length) {clr.click(); await S(500);}
 const ti=tc.querySelector('input'); ti.focus(); document.execCommand('insertText',false,meta.tags+','); ti.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true})); await S(500);
-log.push('tags:'+tc.querySelectorAll('ytcp-chip').length);
+const chips=[...tc.querySelectorAll('ytcp-chip')].map(c=>c.textContent.trim()); const tagok=chips[0]===meta.tags.split(',')[0].trim() && chips.length<=meta.tags.split(',').length; log.push('tags:'+chips.length+':'+tagok);
 const lf=[...d.querySelectorAll('ytcp-form-select')].find(x=>/Video language/.test(x.textContent));
 if(!/English/.test(lf.textContent)){ lf.querySelector('ytcp-dropdown-trigger').click(); await S(1000);
  const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(x=>(x.getClientRects().length>0)).find(x=>x.textContent.trim()==='English'); it&&it.click(); await S(600);}
@@ -36,11 +36,11 @@ const nt=[...d.querySelectorAll('ytcp-checkbox-lit')].find(x=>/notify subscriber
 if(nt){const cb=nt.querySelector('[role=checkbox]')||nt; if(cb.getAttribute('aria-checked')==='true'){cb.click(); await S(300);} log.push('notify:'+cb.getAttribute('aria-checked'));}
 const thok=!!d.querySelector('ytcp-video-thumbnail-editor img[src^="data:"]'); log.push('thumb:'+thok);
 await S(1500); const titleok2=d.querySelector('#textbox').textContent.trim()===meta.title; log.push('title2:'+titleok2);
-if(pub && plok && langok && thok && titleok && titleok2){
+if(pub && plok && langok && thok && titleok && titleok2 && tagok){
  for(let i=0;i<3;i++){d.querySelector('#next-button').click(); await S(1500);}
  d.querySelector('tp-yt-paper-radio-button[name=PUBLIC]').click(); await S(800);
  d.querySelector('#done-button').click();
- for(let i=0;i<16;i++){await S(500); if([...document.querySelectorAll('ytcp-video-share-dialog')].some(x=>(x.getClientRects().length>0))) {log.push('PUBLISHED'); break;}}
+ for(let i=0;i<40;i++){await S(500); if([...document.querySelectorAll('ytcp-video-share-dialog')].some(x=>(x.getClientRects().length>0))) {log.push('PUBLISHED'); break;}}
 }
 return log.join(' | ');
 };
