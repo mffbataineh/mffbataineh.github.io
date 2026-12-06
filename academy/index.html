@@ -168,7 +168,7 @@ dialog::backdrop{background:rgba(10,16,27,.6)}
 
 <div class="bar">
   <a class="brand" href="https://mffbataineh.github.io/academy.html"><i>ب</i>أكاديمية البطاينة</a>
-  <nav><a href="#products">المذكرات</a><a href="#faq">أسئلة شائعة</a><a href="https://mffbataineh.github.io/tawjihi.html">فيديوهات الرياضيات</a><a href="https://mffbataineh.github.io/physics.html">فيديوهات الفيزياء</a><a href="https://mffbataineh.github.io/calculus.html">التفاضل والتكامل 1</a><a href="https://mffbataineh.github.io/calculus2.html">التفاضل والتكامل 2</a><a href="https://mffbataineh.github.io/calculus3-en.html">التفاضل والتكامل 3</a><a href="https://mffbataineh.github.io/opt.html">التحسين الأمثل</a><a href="https://mffbataineh.github.io/eai.html">التعليم والذكاء الاصطناعي</a></nav>
+  <nav><a href="#products">المذكرات</a><a href="#faq">أسئلة شائعة</a><a href="https://mffbataineh.github.io/tawjihi.html">فيديوهات الرياضيات</a><a href="https://mffbataineh.github.io/physics.html">فيديوهات الفيزياء</a><a href="https://mffbataineh.github.io/calculus.html">التفاضل والتكامل 1</a><a href="https://mffbataineh.github.io/calculus2.html">التفاضل والتكامل 2</a><a href="https://mffbataineh.github.io/calculus3-en.html">التفاضل والتكامل 3</a><a href="https://mffbataineh.github.io/opt.html">التحسين الأمثل</a><a href="https://mffbataineh.github.io/eai.html">التعليم والذكاء الاصطناعي</a><a href="https://mffbataineh.github.io/ai2035.html">الذكاء الاصطناعي 2035</a></nav>
 </div>
 
 <header class="hero">
@@ -346,7 +346,14 @@ const PRODUCTS = [
    pts:["الواجبات والغش وبرامج الكشف","كيف تذاكر مع الذكاء الاصطناعي، وأفضل طرق المذاكرة","المدارس والمعلمون والشهادة الجامعية والمهارات المطلوبة","دليل الأهل، وتعلّم الإنجليزية، والامتحانات","مكتبة أوامر جاهزة، واتفاق عائلي، ومخطط مذاكرة"]},
   {id:"eaien", cat:"g", tag:"للطلاب والأهل والمعلمين · بالإنجليزية · 12 فصلًا", name:"مذكرة التعليم في زمن الذكاء الاصطناعي (بالإنجليزية)", price:20,
    desc:"المذكرة نفسها بالإنجليزية: Education in the Age of AI، مع الأرقام ومصادرها والخطوات العملية وأسئلة النقاش ورمز QR لكل حلقة.",
-   pts:["Homework, cheating and AI detectors","Studying with AI and the methods that work","Schools, teachers, degrees and future skills","A parents' guide, language learning and exams","Prompt library, family agreement and study planner"]}
+   pts:["Homework, cheating and AI detectors","Studying with AI and the methods that work","Schools, teachers, degrees and future skills","A parents' guide, language learning and exams","Prompt library, family agreement and study planner"]},
+  /* AI 2035: free booklets; when the PDFs are uploaded, set free:"../ai2035/AI2035_Booklet_AR.pdf" and free:"../ai2035/AI2035_Booklet_EN.pdf" */
+  {id:"ai2035ar", cat:"g", free:"soon", tag:"للجميع · بالعربية · 12 فصلًا", name:"مذكرة الذكاء الاصطناعي 2035 (بالعربية)", price:0,
+   desc:"رفيقة سلسلة «الذكاء الاصطناعي 2035: مستقبل الذكاء الاصطناعي»: لكل حلقة فصل يبدأ بيوم عادي في 2035، ثم ما الموجود اليوم وما الواقعي وما يبقى خيالاً علمياً، مع المصادر وأسئلة للنقاش ورمز QR للحلقة.",
+   pts:["الطب والسيارات ذاتية القيادة والروبوت في البيت","الاكتشاف العلمي والكهرباء والترجمة","الوعي، ومن يتحكم في الذكاء الاصطناعي","الذكاء الاصطناعي في العالم العربي، والمخاطر بصراحة","واجهات الدماغ والحاسوب، وماذا نريد من الذكاء الاصطناعي"]},
+  {id:"ai2035en", cat:"g", free:"soon", tag:"للجميع · بالإنجليزية · 12 فصلًا", name:"مذكرة الذكاء الاصطناعي 2035 (بالإنجليزية)", price:0,
+   desc:"المذكرة نفسها بالإنجليزية: AI 2035: The Future of AI، مع المصادر وأسئلة النقاش ورمز QR لكل حلقة.",
+   pts:["Medicine, driverless cars and robots at home","Scientific discovery, electricity and translation","Consciousness, and who controls AI","AI in the Arab world, and the risks honestly explained","Brain-computer interfaces, and what we should want from AI"]}
 ];
 const BUNDLES = [
   {id:"bcalc", cat:"c", best:true, name:"التفاضل والتكامل 1: النسختان", sub:"العربية والإنجليزية معًا، لمن يدرس بالإنجليزية ويريد الشرح بالعربية أيضًا", items:["calc1ar","calc1en"], price:20},
@@ -364,7 +371,7 @@ const eff=p=>(p.early&&isEarly(p))?p.early:p.price;
 const AR_MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const earlyNote=p=>{const u=untilOf(p);return `سعر الإطلاق حتى ${+u.slice(8,10)} ${AR_MONTHS[+u.slice(5,7)-1]}`;};
 
-const CATS={m:"الرياضيات",p:"الفيزياء",c:"الجامعة: التفاضل والتكامل والتحسين الأمثل",g:"للجميع: التعليم في زمن الذكاء الاصطناعي"};
+const CATS={m:"الرياضيات",p:"الفيزياء",c:"الجامعة: التفاضل والتكامل والتحسين الأمثل",g:"للجميع: الذكاء الاصطناعي في التعليم وفي المستقبل"};
 const card=p=>`
   <article class="prod">
     <button class="thumb" type="button" data-prev="${p.id}" aria-label="معاينة ${p.name}">
@@ -394,7 +401,7 @@ if($("#bgrid"))$("#bgrid").innerHTML=BUNDLES.map(b=>{
   </article>`}).join("");
 
 /* subject switch: #math, #physics or all */
-const SUBJ={math:"m",physics:"p",calculus:"c",opt:"c",eai:"g"};
+const SUBJ={math:"m",physics:"p",calculus:"c",opt:"c",eai:"g",ai2035:"g"};
 function setSubj(k){
   if(!(k in SUBJ))k="all";
   document.querySelectorAll(".subj button").forEach(b=>b.setAttribute("aria-selected",b.dataset.subj===k?"true":"false"));
