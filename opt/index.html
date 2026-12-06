@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimization for Engineering | Dr. Mohammad Al Bataineh</title>
+<meta name="description" content="39 episodes on optimization for engineers: convexity, gradient methods, linear programming, KKT, integer and dynamic programming, metaheuristics and applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1a3b6d; --mid:#0b1630; --deep:#1e4fa3; --gold:#e0a640; --ink:#e9eef8; --muted:#9fb0cf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         background: radial-gradient(1200px 700px at 70% -10%, #23508f 0%, transparent 60%),
+                     linear-gradient(160deg, var(--mid) 0%, var(--navy) 55%, var(--deep) 100%);
+         background-attachment: fixed; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+         background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+         background-size: 40px 40px; }
+  .wrap { position: relative; max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  .brand { color: var(--gold); letter-spacing: .14em; font-weight: 800; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 56px); margin: 8px 0 4px; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 6px; }
+  .ar { font-family: Amiri, "Times New Roman", serif; direction: rtl; }
+  .rule { height: 2px; width: 90px; background: var(--gold); margin: 22px 0; border-radius: 2px; }
+  .card { background: rgba(11,22,48,.55); border: 1px solid rgba(224,166,64,.35); border-radius: 18px;
+          padding: 28px; margin: 18px 0; backdrop-filter: blur(4px); }
+  .ep { color: var(--gold); font-weight: 800; letter-spacing: .1em; font-size: 13px; }
+  .t-en { font-size: 28px; font-weight: 800; margin: 8px 0 2px; }
+  .t-ar { font-size: 30px; font-weight: 700; margin: 2px 0 10px; }
+  .soon { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 999px;
+          background: rgba(224,166,64,.15); color: var(--gold); font-weight: 600; }
+  .soon .ar { font-size: 19px; margin-inline-start: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px;
+         font-weight: 700; text-decoration: none; color: var(--mid); background: var(--gold); }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.35); }
+  .btn .ar { font-size: 18px; font-weight: 700; }
+  .unit { margin-top: 26px; }
+  .unit h2 { font-size: 15px; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .unit h2 .ar { text-transform: none; letter-spacing: 0; font-size: 19px; float: right; }
+  .row { display: grid; grid-template-columns: 46px 1fr 1fr auto; gap: 12px; align-items: center;
+         padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .row .n { color: var(--gold); font-weight: 800; }
+  .row .ar { text-align: right; font-size: 18px; }
+  .row .links a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 8px;
+                  padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); }
+  .row .links a.live { background: var(--gold); color: var(--mid); border-color: var(--gold); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 36px 1fr auto; } .row .ar { grid-column: 2 / 3; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// Video ids: fill "long" (and "short") with the YouTube id when an episode is published.
+// A lesson QR code in the booklets opens #enNN or #arNN; with a long id set the page redirects at once.
+/*VIDEOS-BEGIN*/
+const VIDEOS = {
+ "en00": {
+  "long": "",
+  "short": ""
+ },
+ "en01": {
+  "long": "",
+  "short": ""
+ },
+ "en02": {
+  "long": "",
+  "short": ""
+ },
+ "en03": {
+  "long": "",
+  "short": ""
+ },
+ "en04": {
+  "long": "",
+  "short": ""
+ },
+ "en05": {
+  "long": "",
+  "short": ""
+ },
+ "en06": {
+  "long": "",
+  "short": ""
+ },
+ "en07": {
+  "long": "",
+  "short": ""
+ },
+ "en08": {
+  "long": "",
+  "short": ""
+ },
+ "en09": {
+  "long": "",
+  "short": ""
+ },
+ "en10": {
+  "long": "",
+  "short": ""
+ },
+ "en11": {
+  "long": "",
+  "short": ""
+ },
+ "en12": {
+  "long": "",
+  "short": ""
+ },
+ "en13": {
+  "long": "",
+  "short": ""
+ },
+ "en14": {
+  "long": "",
+  "short": ""
+ },
+ "en15": {
+  "long": "",
+  "short": ""
+ },
+ "en16": {
+  "long": "",
+  "short": ""
+ },
+ "en17": {
+  "long": "",
+  "short": ""
+ },
+ "en18": {
+  "long": "",
+  "short": ""
+ },
+ "en19": {
+  "long": "",
+  "short": ""
+ },
+ "en20": {
+  "long": "",
+  "short": ""
+ },
+ "en21": {
+  "long": "",
+  "short": ""
+ },
+ "en22": {
+  "long": "",
+  "short": ""
+ },
+ "en23": {
+  "long": "",
+  "short": ""
+ },
+ "en24": {
+  "long": "",
+  "short": ""
+ },
+ "en25": {
+  "long": "",
+  "short": ""
+ },
+ "en26": {
+  "long": "",
+  "short": ""
+ },
+ "en27": {
+  "long": "",
+  "short": ""
+ },
+ "en28": {
+  "long": "",
+  "short": ""
+ },
+ "en29": {
+  "long": "",
+  "short": ""
+ },
+ "en30": {
+  "long": "",
+  "short": ""
+ },
+ "en31": {
+  "long": "",
+  "short": ""
+ },
+ "en32": {
+  "long": "",
+  "short": ""
+ },
+ "en33": {
+  "long": "",
+  "short": ""
+ },
+ "en34": {
+  "long": "",
+  "short": ""
+ },
+ "en35": {
+  "long": "",
+  "short": ""
+ },
+ "en36": {
+  "long": "",
+  "short": ""
+ },
+ "en37": {
+  "long": "",
+  "short": ""
+ },
+ "en38": {
+  "long": "",
+  "short": ""
+ },
+ "ar00": {
+  "long": "",
+  "short": ""
+ },
+ "ar01": {
+  "long": "",
+  "short": ""
+ },
+ "ar02": {
+  "long": "",
+  "short": ""
+ },
+ "ar03": {
+  "long": "",
+  "short": ""
+ },
+ "ar04": {
+  "long": "",
+  "short": ""
+ },
+ "ar05": {
+  "long": "",
+  "short": ""
+ },
+ "ar06": {
+  "long": "",
+  "short": ""
+ },
+ "ar07": {
+  "long": "",
+  "short": ""
+ },
+ "ar08": {
+  "long": "",
+  "short": ""
+ },
+ "ar09": {
+  "long": "",
+  "short": ""
+ },
+ "ar10": {
+  "long": "",
+  "short": ""
+ },
+ "ar11": {
+  "long": "",
+  "short": ""
+ },
+ "ar12": {
+  "long": "",
+  "short": ""
+ },
+ "ar13": {
+  "long": "",
+  "short": ""
+ },
+ "ar14": {
+  "long": "",
+  "short": ""
+ },
+ "ar15": {
+  "long": "",
+  "short": ""
+ },
+ "ar16": {
+  "long": "",
+  "short": ""
+ },
+ "ar17": {
+  "long": "",
+  "short": ""
+ },
+ "ar18": {
+  "long": "",
+  "short": ""
+ },
+ "ar19": {
+  "long": "",
+  "short": ""
+ },
+ "ar20": {
+  "long": "",
+  "short": ""
+ },
+ "ar21": {
+  "long": "",
+  "short": ""
+ },
+ "ar22": {
+  "long": "",
+  "short": ""
+ },
+ "ar23": {
+  "long": "",
+  "short": ""
+ },
+ "ar24": {
+  "long": "",
+  "short": ""
+ },
+ "ar25": {
+  "long": "",
+  "short": ""
+ },
+ "ar26": {
+  "long": "",
+  "short": ""
+ },
+ "ar27": {
+  "long": "",
+  "short": ""
+ },
+ "ar28": {
+  "long": "",
+  "short": ""
+ },
+ "ar29": {
+  "long": "",
+  "short": ""
+ },
+ "ar30": {
+  "long": "",
+  "short": ""
+ },
+ "ar31": {
+  "long": "",
+  "short": ""
+ },
+ "ar32": {
+  "long": "",
+  "short": ""
+ },
+ "ar33": {
+  "long": "",
+  "short": ""
+ },
+ "ar34": {
+  "long": "",
+  "short": ""
+ },
+ "ar35": {
+  "long": "",
+  "short": ""
+ },
+ "ar36": {
+  "long": "",
+  "short": ""
+ },
+ "ar37": {
+  "long": "",
+  "short": ""
+ },
+ "ar38": {
+  "long": "",
+  "short": ""
+ }
+};
+/*VIDEOS-END*/
+const EPISODES = {"0": {"en": "The Big Picture: Why Engineers Optimize", "ar": "الصورة الكاملة: لماذا يحسّن المهندسون"}, "1": {"en": "Formulating an Optimization Problem", "ar": "صياغة مسألة التحسين"}, "2": {"en": "Convex Sets and Convex Functions", "ar": "المجموعات والاقترانات المحدّبة"}, "3": {"en": "Optimality Conditions", "ar": "شروط الأمثلية"}, "4": {"en": "One-Dimensional Search", "ar": "البحث في بُعد واحد"}, "5": {"en": "Unit 1 Solved Problems", "ar": "مسائل محلولة: الوحدة الأولى"}, "6": {"en": "Gradient Descent", "ar": "الانحدار التدرجي"}, "7": {"en": "Newton's Method and BFGS", "ar": "طريقة نيوتن وBFGS"}, "8": {"en": "Conjugate Gradient", "ar": "التدرج المترافق"}, "9": {"en": "Least Squares", "ar": "المربعات الصغرى"}, "10": {"en": "Unit 2 Solved Problems", "ar": "مسائل محلولة: الوحدة الثانية"}, "11": {"en": "Linear Programming Modeling", "ar": "نمذجة البرمجة الخطية"}, "12": {"en": "The Graphical Method", "ar": "الطريقة البيانية"}, "13": {"en": "The Simplex Method", "ar": "طريقة السمبلكس"}, "14": {"en": "Duality", "ar": "الثنائية"}, "15": {"en": "Transportation and Assignment Problems", "ar": "مسائل النقل والتخصيص"}, "16": {"en": "Unit 3 Solved Problems", "ar": "مسائل محلولة: الوحدة الثالثة"}, "17": {"en": "Lagrange Multipliers", "ar": "مضاعفات لاغرانج"}, "18": {"en": "KKT Conditions", "ar": "شروط KKT"}, "19": {"en": "Penalty and Barrier Methods", "ar": "طرق الجزاء والحاجز"}, "20": {"en": "SQP and Interior-Point Methods", "ar": "طريقة SQP وطرق النقطة الداخلية"}, "21": {"en": "Unit 4 Solved Problems", "ar": "مسائل محلولة: الوحدة الرابعة"}, "22": {"en": "Integer Programming and Branch and Bound", "ar": "البرمجة الصحيحة والتفريع والتحديد"}, "23": {"en": "Dynamic Programming", "ar": "البرمجة الديناميكية"}, "24": {"en": "Network Optimization", "ar": "تحسين الشبكات"}, "25": {"en": "Unit 5 Solved Problems", "ar": "مسائل محلولة: الوحدة الخامسة"}, "26": {"en": "Genetic Algorithms", "ar": "الخوارزميات الجينية"}, "27": {"en": "Particle Swarm Optimization", "ar": "تحسين سرب الجسيمات"}, "28": {"en": "Simulated Annealing", "ar": "التلدين المحاكى"}, "29": {"en": "Multi-Objective Optimization and Pareto Fronts", "ar": "التحسين متعدد الأهداف وجبهة باريتو"}, "30": {"en": "Unit 6 Solved Problems", "ar": "مسائل محلولة: الوحدة السادسة"}, "31": {"en": "Truss Design Optimization", "ar": "تحسين تصميم الجملونات"}, "32": {"en": "Optimal Control: LQR and MPC", "ar": "التحكم الأمثل: LQR وMPC"}, "33": {"en": "Water-Filling Power Allocation", "ar": "توزيع القدرة بطريقة ملء الماء"}, "34": {"en": "Beamforming and RIS Optimization", "ar": "تحسين تشكيل الحزمة والأسطح الذكية RIS"}, "35": {"en": "Training Neural Networks as Optimization", "ar": "تدريب الشبكات العصبية كمسألة تحسين"}, "36": {"en": "The Python Optimization Toolbox", "ar": "أدوات التحسين في بايثون"}, "37": {"en": "Capstone: Designing a Tank", "ar": "المشروع الختامي: تصميم خزان"}, "38": {"en": "Final Review", "ar": "المراجعة النهائية"}};
+const UNITS = [{"en": "Welcome", "ar": "البداية", "eps": [0]}, {"en": "Unit 1: Foundations", "ar": "الوحدة الأولى: الأساسيات", "eps": [1, 2, 3, 4, 5]}, {"en": "Unit 2: Unconstrained Optimization", "ar": "الوحدة الثانية: التحسين دون قيود", "eps": [6, 7, 8, 9, 10]}, {"en": "Unit 3: Linear Programming", "ar": "الوحدة الثالثة: البرمجة الخطية", "eps": [11, 12, 13, 14, 15, 16]}, {"en": "Unit 4: Constrained Nonlinear Optimization", "ar": "الوحدة الرابعة: التحسين غير الخطي المقيّد", "eps": [17, 18, 19, 20, 21]}, {"en": "Unit 5: Discrete Optimization", "ar": "الوحدة الخامسة: التحسين المتقطع", "eps": [22, 23, 24, 25]}, {"en": "Unit 6: Metaheuristics", "ar": "الوحدة السادسة: الخوارزميات التقريبية الذكية", "eps": [26, 27, 28, 29, 30]}, {"en": "Unit 7: Engineering Applications", "ar": "الوحدة السابعة: تطبيقات هندسية", "eps": [31, 32, 33, 34, 35, 36, 37, 38]}];
+const SUB = "https://www.youtube.com/@mffbataineh?sub_confirmation=1";
+const WA = "https://whatsapp.com/channel/0029Vb9OfTmH5JLti8KH480T";
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function buttons() {
+  return `<div class="btns">
+    <a class="btn" href="${SUB}" target="_blank" rel="noopener">Subscribe on YouTube <span class="ar">اشترك في القناة</span></a>
+    <a class="btn alt" href="${WA}" target="_blank" rel="noopener">WhatsApp channel <span class="ar">قناة واتساب</span></a>
+  </div>`;
+}
+
+function episodePage(lang, n) {
+  const e = EPISODES[n];
+  const v = VIDEOS[lang + pad(n)] || {};
+  if (v.long) { location.replace("https://youtu.be/" + v.long); return; }
+  document.title = `Optimization for Engineering, Episode ${pad(n)} | ${e.en}`;
+  const short = v.short ? `<a class="btn alt" href="https://youtube.com/shorts/${v.short}" target="_blank" rel="noopener">Watch the Short <span class="ar">شاهد المقطع القصير</span></a>` : "";
+  const other = lang === "en" ? "ar" : "en";
+  const ov = VIDEOS[other + pad(n)] || {};
+  const otherLink = ov.long ? `<a class="btn alt" href="https://youtu.be/${ov.long}">${other === "ar" ? "<span class='ar'>النسخة العربية</span>" : "English version"}</a>` : "";
+  const titles = lang === "ar"
+    ? `<div class="t-ar ar">${esc(e.ar)}</div><div class="t-en">${esc(e.en)}</div>`
+    : `<div class="t-en">${esc(e.en)}</div><div class="t-ar ar">${esc(e.ar)}</div>`;
+  document.getElementById("app").innerHTML = `
+    <div class="brand">Optimization for Engineering · Dr. Mohammad Al Bataineh</div>
+    <div class="card">
+      <div class="ep">EPISODE ${pad(n)} · <span class="ar">الحلقة ${pad(n)}</span></div>
+      ${titles}
+      <div class="soon">Coming soon on YouTube <span class="ar">قريبًا على يوتيوب</span></div>
+      <p class="sub" style="margin-top:16px">Subscribe so you do not miss it. <span class="ar" style="font-size:18px">اشترك حتى لا تفوتك الحلقة.</span></p>
+      ${buttons().replace('<div class="btns">', '<div class="btns">' + short + otherLink)}
+    </div>
+    <p><a href="./" style="color:var(--gold)">All 39 episodes · جميع الحلقات</a></p>`;
+}
+
+function indexPage() {
+  let html = `<div class="brand">Dr. Mohammad Al Bataineh · <span class="ar">د. محمد البطاينة</span></div>
+    <h1>Optimization for Engineering</h1>
+    <p class="sub">39 episodes, in English and Arabic</p>
+    <p class="ar" style="font-size:26px;margin:4px 0">التحسين الأمثل للمهندسين: 39 حلقة بالعربية والإنجليزية</p>
+    <div class="rule"></div>${buttons()}`;
+  for (const u of UNITS) {
+    html += `<div class="unit"><h2>${esc(u.en)} <span class="ar">${esc(u.ar)}</span></h2>`;
+    for (const n of u.eps) {
+      const e = EPISODES[n];
+      const link = l => {
+        const v = VIDEOS[l + pad(n)] || {};
+        return v.long ? `<a class="live" href="https://youtu.be/${v.long}">${l.toUpperCase()}</a>` : `<a href="#${l}${pad(n)}">${l.toUpperCase()}</a>`;
+      };
+      html += `<div class="row"><span class="n">${pad(n)}</span><span>${esc(e.en)}</span><span class="ar">${esc(e.ar)}</span><span class="links">${link("en")}${link("ar")}</span></div>`;
+    }
+    html += `</div>`;
+  }
+  html += `<footer>© 2026 Dr. Mohammad Al Bataineh · <a style="color:var(--gold)" href="https://www.youtube.com/@mffbataineh">youtube.com/@mffbataineh</a></footer>`;
+  document.getElementById("app").innerHTML = html;
+  document.title = "Optimization for Engineering | Dr. Mohammad Al Bataineh";
+}
+
+function route() {
+  const m = /^#?(en|ar)(\d{2})$/.exec(location.hash);
+  if (m && EPISODES[+m[2]]) episodePage(m[1], +m[2]); else indexPage();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
