@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>تدريبات يوسف في اللغة العربية · الصف الثامن · الفصل الأول</title>
+<style>
+@font-face{font-family:'Cairo';src:url(../../kids-assets/fonts/cairo-arabic-800.woff2) format('woff2');font-weight:800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';src:url(../../kids-assets/fonts/cairo-latin-800.woff2) format('woff2');font-weight:800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Tajawal';src:url(../../kids-assets/fonts/tajawal-arabic-500.woff2) format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Tajawal';src:url(../../kids-assets/fonts/tajawal-latin-500.woff2) format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Tajawal';src:url(../../kids-assets/fonts/tajawal-arabic-800.woff2) format('woff2');font-weight:800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Tajawal';src:url(../../kids-assets/fonts/tajawal-latin-800.woff2) format('woff2');font-weight:800;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --ink:#13203f;--ink2:#46557a;--mut:#7d88a6;--bg:#f3f1fb;--card:#fff;--line:#e4e2f0;
+  --u1:#2563eb;--u2:#e1572a;--u3:#0f8f7e;--gold:#f5a524;--gold2:#ffe7b0;
+  --ok:#16a34a;--okbg:#e6f7ec;--bad:#dc2626;--badbg:#fdeceb;
+  --r:20px;--sh:0 2px 4px rgba(19,32,63,.05),0 12px 32px rgba(19,32,63,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-weight:500;font-size:18px;line-height:1.8;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:'Cairo','Tajawal',sans-serif;font-weight:800;line-height:1.35;margin:0}
+.m{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.katex{font-size:1.12em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.hidden{display:none!important}
+
+/* ===== top bar ===== */
+.top{position:sticky;top:0;z-index:40;background:rgba(19,32,63,.96);backdrop-filter:blur(8px);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow:hidden;text-decoration:none;color:#fff}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffd166,#f5a524);display:grid;place-items:center;font-size:22px;flex:none;box-shadow:0 4px 12px rgba(245,165,36,.4)}
+.brand b{font-family:'Cairo';font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:#b9c3e0;font-size:13px;display:block}
+.xp{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.xp .bar{width:70px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.xp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd166,#f5a524);transition:width .6s}
+.ib{border:0;background:rgba(255,255,255,.1);color:#fff;width:40px;height:40px;border-radius:12px;font-size:19px;display:grid;place-items:center;flex:none}
+.ib:hover{background:rgba(255,255,255,.2)}
+.tabs{max-width:1180px;margin:0 auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;color:#b9c3e0;padding:8px 14px 11px;font-weight:800;font-size:15.5px;border-radius:12px 12px 0 0;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 90px}
+.view{display:none;animation:fade .3s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== common ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.btn{border:0;border-radius:14px;padding:11px 20px;font-weight:800;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,#ffc94a,#f59e0b);color:#3b2600}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{padding:7px 13px;font-size:15px;border-radius:11px}
+.spk{border:0;background:var(--gold2);color:#6b4500;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.spk.playing{background:var(--gold);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(245,165,36,.25)}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.mut{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;background:#eef0fb;color:var(--ink2)}
+.note{border-radius:16px;padding:12px 16px;font-size:16.5px}
+.note.trap{background:#fff4e5;border:1.5px dashed #f0b056;color:#6a3d00}
+.note.tip{background:#eaf4ff;border:1.5px solid #c9e0ff;color:#103e7a}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:28px;color:#fff;background:radial-gradient(circle at 15% 20%,#3a4fb8 0,transparent 45%),radial-gradient(circle at 90% 90%,#0f8f7e 0,transparent 40%),linear-gradient(135deg,#13203f,#26326e);display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}
+.hero h1{font-size:clamp(28px,4.5vw,42px);margin-bottom:8px}
+.hero h1 span{color:#ffd166}
+.hero p{color:#d6dcf2;margin:0 0 16px;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px;text-align:center}
+.fact b{display:block;font-family:'Cairo';font-size:24px;color:#ffd166;line-height:1.2}
+.fact span{font-size:13px;color:#cfd6ee}
+.hero svg{width:100%;height:auto}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{display:flex;gap:12px;align-items:center}
+.stat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
+.stat b{font-family:'Cairo';font-size:26px;display:block;line-height:1.1}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#e8eaf3 0);display:grid;place-items:center;flex:none}
+.ring i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+
+/* ===== units & topic tiles ===== */
+.unit{margin-top:26px}
+.unit-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.unit-h .badge{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:#fff;flex:none}
+.unit-h h2{font-size:22px}
+.unit-h .prog{height:10px;border-radius:9px;background:#e6e4f2;overflow:hidden;width:140px}
+.unit-h .prog i{display:block;height:100%;background:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{position:relative;text-align:right;border:0;background:#fff;border-radius:20px;padding:16px 16px 14px;box-shadow:var(--sh);border-top:6px solid var(--c);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(19,32,63,.14)}
+.tile .q{font-family:'Cairo';font-weight:800;font-size:14px;color:var(--c);display:flex;align-items:center;gap:8px}
+.tile .q .n{width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px}
+.tile h3{font-size:17px;line-height:1.5}
+.tile .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+.stars .off{color:#dcdcec}
+.essay-tag{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;background:#f3e8ff;color:#7e22ce;border-radius:999px;padding:1px 9px}
+
+/* ===== topic page ===== */
+.thead{border-radius:24px;padding:22px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#13203f));display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.thead .bign{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-family:'Cairo';font-size:28px;flex:none}
+.thead h2{font-size:clamp(20px,3vw,26px)}
+.thead .ref{color:rgba(255,255,255,.85);font-size:15px}
+.steps{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15.5px;display:flex;gap:8px;align-items:center;color:var(--ink2)}
+.steps button .d{width:24px;height:24px;border-radius:50%;background:#eef0fb;display:grid;place-items:center;font-size:13px}
+.steps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps button[aria-pressed=true] .d{background:var(--gold);color:#3b2600}
+.pane{display:none}.pane.on{display:block;animation:fade .25s}
+.idea{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.idea li{display:flex;gap:12px;align-items:flex-start;background:#fafaff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.idea li .b{width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:15px}
+.excard{margin-top:16px;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);border-radius:20px;overflow:hidden}
+.excard .h{background:color-mix(in srgb,var(--c) 10%,#fff);padding:12px 16px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.excard ol{margin:0;padding:12px 16px 4px 16px;list-style:none;display:grid;gap:8px}
+.excard ol li{display:flex;gap:10px;align-items:center;opacity:0;transform:translateX(-10px);transition:all .35s}
+.excard ol li.show{opacity:1;transform:none}
+.excard ol li .k{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;flex:none}
+.excard .f{padding:8px 16px 14px}
+
+/* ===== practice ===== */
+.pbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pbar button{width:36px;height:36px;border-radius:11px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.pbar button.cur{border-color:var(--ink);background:var(--ink);color:#fff}
+.pbar button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.pbar button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.qcard{border-radius:24px;padding:22px;background:#fff;box-shadow:var(--sh);border:1px solid var(--line)}
+.qcard .qid{font-family:'Cairo';font-weight:800;color:var(--c);font-size:14px}
+.qcard .stem{font-size:20px;margin:6px 0 14px;line-height:1.9}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:right;min-height:64px;transition:all .15s;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px)}
+.opt .L{width:32px;height:32px;border-radius:10px;background:#eef0fb;display:grid;place-items:center;font-family:'Cairo';font-weight:800;flex:none;font-size:15px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .L{background:var(--bad);color:#fff}
+.opt.pick{border-color:var(--ink);background:#eef0fb}.opt.pick .L{background:var(--ink);color:#fff}
+.opt:disabled{cursor:default}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:1.5px solid #b6e6c6}
+.fb.no{background:var(--badbg);border:1.5px solid #f6c4c0}
+.fb .sol{margin-top:6px;font-size:18px}
+.qnav{display:flex;gap:10px;margin-top:16px;align-items:center}
+.result{border-radius:24px;padding:26px;text-align:center;color:#fff;background:linear-gradient(135deg,#13203f,#3346a3)}
+.result .big{font-family:'Cairo';font-size:52px;line-height:1.1}
+.fig{margin:4px 0 14px;display:flex;justify-content:center}
+.fig table{border-collapse:separate;border-spacing:0;direction:ltr;border-radius:12px;overflow:hidden;border:1.5px solid #c9cfe6;font-size:17px}
+.fig td{padding:6px 14px;border-left:1px solid #dfe3f2;text-align:center;background:#fff}
+.fig tr:first-child td{background:#f1f3fb}
+.fig td:first-child{background:#13203f!important;color:#fff;font-weight:800}
+.fig svg{max-width:300px;width:100%;height:auto;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.essay-note{background:#f6efff;border:1.5px solid #e2cffd;color:#5b2192;border-radius:14px;padding:10px 14px;font-size:16px;margin-bottom:12px}
+
+/* ===== tools ===== */
+.tool{background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:var(--sh);padding:20px}
+.tool h3{font-size:19px;margin-bottom:4px}
+.tool .sub{color:var(--mut);font-size:15.5px;margin-bottom:14px}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.ctrl label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14.5px;color:var(--ink2)}
+.ctrl input[type=number],.ctrl input[type=text],.ctrl select{font-family:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;width:110px;direction:ltr;text-align:center;background:#fff}
+.ctrl input[type=range]{width:170px;accent-color:var(--c)}
+.ctrl output{font-family:'Cairo';font-weight:800;color:var(--c);direction:ltr}
+.stage{background:#fbfbff;border:1.5px solid var(--line);border-radius:18px;padding:16px;min-height:120px}
+.big-out{font-size:26px;text-align:center;margin:8px 0}
+.div-steps{display:grid;gap:6px;font-size:16px}
+.div-steps div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 10px;opacity:0;animation:fade .3s forwards}
+.div-steps .rep{border-color:var(--gold);background:#fff8e6}
+.tiles-row{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;align-items:center;min-height:52px}
+.lt{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:'Times New Roman',serif;font-style:italic;font-size:24px;color:#fff;font-weight:700;transition:all .4s;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.lt.x{opacity:.25;transform:scale(.8) rotate(-12deg);text-decoration:line-through}
+.op{font-size:26px;font-weight:800;color:var(--mut);padding:0 4px}
+.frac-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.frac-box .ln{width:100%;height:3px;background:var(--ink);border-radius:2px}
+.seg{display:inline-flex;background:#eceaf6;border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 14px;font-weight:800;font-size:15px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.digits{display:flex;justify-content:center;direction:ltr;gap:2px;font-family:'Cairo';font-size:30px;align-items:flex-end;flex-wrap:wrap}
+.digits span{width:30px;text-align:center;border-bottom:3px solid #d8dcef}
+.digits .pt{width:14px;border:0;color:var(--bad);font-size:38px;line-height:.8}
+.digits .z{color:#b4bbd6}
+.svgbox{display:flex;justify-content:center}
+.svgbox svg,.fig svg{direction:ltr}
+.svgbox svg{width:100%;max-width:460px;height:auto;touch-action:none;user-select:none}
+.setchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.setchips button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 14px;font-size:18px;min-width:64px}
+.setchips button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.eqline{font-size:24px;text-align:center;margin:10px 0;min-height:44px}
+.log{display:grid;gap:6px;margin-top:10px}
+.log div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;animation:fade .3s}
+.log div .w{color:var(--mut);font-size:14.5px}
+.verdict{border-radius:14px;padding:10px 14px;font-weight:800;text-align:center;margin-top:10px}
+.verdict.ok{background:var(--okbg);color:#0d5b2a}.verdict.no{background:var(--badbg);color:#8a1c1c}
+.rtable{display:flex;justify-content:center;overflow-x:auto}
+.rtable table{border-collapse:collapse;direction:ltr}
+.rtable td{padding:4px}
+.rtable input{width:64px;font-size:17px;padding:6px;border:2px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+.rtable th{background:#13203f;color:#fff;border-radius:8px;padding:6px 10px}
+.dchips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px;direction:ltr}
+.dchips span{border-radius:10px;padding:4px 10px;font-weight:800;font-size:15px}
+
+/* ===== mock ===== */
+.mock-q{margin-bottom:14px}
+.timer{font-family:'Cairo';font-weight:800;direction:ltr}
+.topic-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.topic-res button{border:2px solid var(--line);border-radius:14px;background:#fff;padding:8px 12px;text-align:right;display:flex;gap:8px;align-items:center;font-size:15px}
+.topic-res button.ok{border-color:#b6e6c6;background:var(--okbg)}
+.topic-res button.no{border-color:#f6c4c0;background:var(--badbg)}
+
+/* ===== overlays ===== */
+.cele{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(19,32,63,.55);animation:fade .2s}
+.cele .box{background:#fff;border-radius:28px;padding:28px 32px;text-align:center;max-width:340px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.cele .box .e{font-size:66px;line-height:1}
+.xpf{position:fixed;z-index:95;font-family:'Cairo';font-weight:800;color:#e08a00;font-size:22px;pointer-events:none;animation:xpup 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes xpup{to{opacity:0;transform:translateY(-50px)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:96}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;z-index:97;display:none;max-width:92%;text-align:center}
+.crumb{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.foot{text-align:center;color:var(--mut);font-size:14px;margin-top:30px}
+
+/* ===== science additions ===== */
+.bub{animation:bub 2.4s ease-in infinite}.b2{animation-delay:-.8s}.b3{animation-delay:-1.6s}
+@keyframes bub{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.figs figure,.qfig{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;cursor:zoom-in;box-shadow:0 2px 8px rgba(19,32,63,.06)}
+.figs img,.qfig img{width:100%;height:auto;border-radius:10px;display:block}
+.qfig{max-width:420px;margin:2px auto 14px}
+.zoom{position:fixed;inset:0;z-index:99;background:rgba(10,15,30,.85);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:92vh;border-radius:12px;background:#fff}
+.f{direction:ltr;unicode-bidi:isolate;font-family:'Segoe UI',Tahoma,sans-serif}
+.goal{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 12px;font-size:15px;margin-top:6px;display:inline-block}
+.part{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:#fbfbff}
+.part .pq{font-weight:800;margin-bottom:8px}
+.part textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-family:inherit;font-size:17px;resize:vertical;background:#fff}
+.part .model{display:none;margin-top:10px;background:var(--okbg);border:1.5px solid #b6e6c6;border-radius:12px;padding:10px 12px}
+.part.open .model{display:block;animation:fade .25s}
+.part .self{display:none;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.part.open .self{display:flex}
+.part.got{border-color:#8fd6a6;background:#f6fcf8}.part.miss{border-color:#f2b1ab;background:#fff8f7}
+.etable{overflow-x:auto;margin-top:10px}
+.etable table{border-collapse:separate;border-spacing:4px;width:100%;min-width:460px}
+.etable th{background:#13203f;color:#fff;border-radius:10px;padding:8px;font-size:15px}
+.etable td{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-width:64px}
+.etable td.hid{background:#eef0fb;color:transparent;cursor:pointer;position:relative}
+.etable td.hid *{visibility:hidden}
+.etable td.hid::after{content:"اضغط";color:#9aa3c4;position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:13px}
+.etable td.rev{background:var(--okbg);color:var(--ink);animation:fade .25s}
+.lew{display:inline-block;vertical-align:middle}
+.ptab{display:grid;grid-template-columns:repeat(8,minmax(40px,1fr));gap:5px;direction:ltr;max-width:560px;margin:0 auto}
+.ptab button{border:0;border-radius:10px;padding:6px 2px;font-weight:800;font-size:16px;line-height:1.15;color:#13203f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.ptab button small{display:block;font-size:10px;font-weight:500;opacity:.75}
+.ptab button[aria-pressed=true]{outline:3px solid #13203f;transform:scale(1.06)}
+.ptab .gh{font-size:12px;color:var(--mut);text-align:center;font-weight:800}
+.ptab .metal{background:#cfe0ff}.ptab .nonmetal{background:#ffe2b8}.ptab .metalloid{background:#d8f3dc}.ptab .noble{background:#ead7ff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0;font-size:14px}
+.legend span{display:flex;gap:6px;align-items:center}.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.kv div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font-size:14px;color:var(--ink2)}
+.kv b{display:block;font-size:18px;color:var(--ink)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:140px 1fr 56px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:#eceaf6;border-radius:9px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:9px;transition:width .3s}
+canvas.sim{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#0f1733;border-radius:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.choices button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800}
+.choices button.right{background:var(--okbg);border-color:var(--ok)}.choices button.wrong{background:var(--badbg);border-color:var(--bad)}
+.card-sit{font-size:21px;text-align:center;margin:8px 0 4px;font-weight:800}
+.eqbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;direction:ltr;font-size:22px;margin:10px 0;font-family:'Segoe UI',Tahoma,sans-serif}
+.sp-step{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.sp-step button{border:0;background:#eef0fb;border-radius:8px;width:30px;height:24px;font-weight:800;line-height:1}
+.sp-step b{font-family:'Cairo';color:#e1572a;font-size:22px;min-width:24px;text-align:center}
+.cnt{border-collapse:separate;border-spacing:3px;direction:ltr;margin:6px auto}
+.cnt td,.cnt th{padding:5px 12px;text-align:center}
+.cnt th{background:#13203f;color:#fff;border-radius:8px}.cnt td{background:#fff;border:1.5px solid var(--line);border-radius:8px;font-weight:800}
+.cnt td.ok{background:var(--okbg);border-color:#8fd6a6}.cnt td.no{background:var(--badbg);border-color:#f2b1ab}
+
+
+/* ===== v2: bold green / red feedback ===== */
+.opt.right,.opt.right:hover{background:#16a34a!important;border-color:#15803d!important;color:#fff!important}
+.opt.right .L{background:#fff!important;color:#16a34a!important}
+.opt.wrong,.opt.wrong:hover{background:#dc2626!important;border-color:#b91c1c!important;color:#fff!important}
+.opt.wrong .L{background:#fff!important;color:#dc2626!important}
+.opt.right::after{content:"✓";margin-inline-start:auto;font-size:26px;font-weight:800}
+.opt.wrong::after{content:"✗";margin-inline-start:auto;font-size:26px;font-weight:800}
+.opt.right .f,.opt.wrong .f{color:#fff}
+.choices button.right{background:#16a34a!important;border-color:#15803d!important;color:#fff!important}
+.choices button.wrong{background:#dc2626!important;border-color:#b91c1c!important;color:#fff!important}
+.choices button.right::before{content:"✓ "}.choices button.wrong::before{content:"✗ "}
+.choices button.sel{background:#13203f;border-color:#13203f;color:#fff}
+.fb.ok{background:#dcfce7!important;border:2px solid #16a34a!important}.fb.no{background:#fee2e2!important;border:2px solid #dc2626!important}
+.verdict.ok{background:#dcfce7;border:2px solid #16a34a}.verdict.no{background:#fee2e2;border:2px solid #dc2626}
+.qcard.card-ok{box-shadow:0 0 0 4px #16a34a;animation:flashOk .6s}.qcard.card-no{box-shadow:0 0 0 4px #dc2626;animation:flashNo .6s}
+@keyframes flashOk{0%{background:#bbf7d0}100%{background:#fff}}@keyframes flashNo{0%{background:#fecaca}100%{background:#fff}}
+.part.got{border:2.5px solid #16a34a;background:#dcfce7}.part.miss{border:2.5px solid #dc2626;background:#fee2e2}
+.part .self .btn[data-m="1"]{background:#16a34a;color:#fff;border-color:#16a34a}.part .self .btn[data-m="0"]{background:#dc2626;color:#fff;border-color:#dc2626}
+.cnt td.ok{background:#16a34a;color:#fff;border-color:#15803d}.cnt td.no{background:#dc2626;color:#fff;border-color:#b91c1c}
+.pbar button.ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.pbar button.no{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+.topic-res button.ok{background:#16a34a;color:#fff}.topic-res button.no{background:#dc2626;color:#fff}
+@media (max-width:600px){.v2tag{display:none!important}}
+.v2tag{display:inline-block;background:#16a34a;color:#fff;border-radius:8px;padding:0 8px;font-size:12px;margin-inline-start:6px;vertical-align:middle}
+
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .art{display:none}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:1/-1}}
+@media (max-width:620px){
+  body{font-size:17px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .opts{grid-template-columns:1fr}
+  .xp .bar,.brand small{display:none}
+  .xp{padding:4px 9px;font-size:13px;gap:5px}
+  .brand b{font-size:15px}
+  .logo{width:36px;height:36px;font-size:19px}
+  .big-out{font-size:19px}
+  .big-out .m,.verdict .m,.note .m{white-space:normal}
+  .tool{padding:14px}
+  .hero{padding:20px;border-radius:22px}
+  .qcard{padding:16px}.qcard .stem{font-size:18.5px}
+  .opt{font-size:18px}
+  .ctrl input[type=range]{width:130px}
+  .stats{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:'Amiri';src:url(../../kids-assets/fonts/amiri-arabic-700.woff2) format('woff2');font-weight:700;font-display:swap}
+.hero{background:radial-gradient(circle at 15% 20%,rgba(255,209,102,.25),transparent 40%),linear-gradient(135deg,#7c2d12,#b45309 55%,#0f766e)}
+.exam{background:#fff;border-radius:24px;padding:18px;margin-top:22px;box-shadow:0 6px 24px rgba(19,32,63,.08);border-top:6px solid var(--c)}
+.exam-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.exam-h .badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 24px Cairo}
+.secs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sec{border:2px solid var(--line);border-radius:18px;background:#fbfbff;padding:14px;text-align:right;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px;font:inherit;color:inherit}
+.sec:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 8px 18px rgba(19,32,63,.1)}
+.sec .ic{font-size:30px}.sec b{font:800 18px Cairo}.sec small{color:var(--mut);font-size:14px;line-height:1.5}
+.sec .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:14px;color:var(--mut)}
+.sec.done{background:#f0fdf4;border-color:#86efac}
+.passage{background:#fffdf7;border:2px solid #f3e3c3;border-radius:22px;padding:18px 20px;margin:14px 0;position:relative}
+.passage h3{font:800 22px Cairo;margin:0 0 10px;color:#7c2d12}
+.passage p{font-size:20px;line-height:2.05;margin:0 0 12px;text-align:justify}
+.passage p .pn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#7c2d12;color:#fff;font:800 14px Cairo;margin-inline-end:8px;vertical-align:middle}
+.poem{font-family:'Amiri','Tajawal',serif;font-weight:700;font-size:23px;line-height:2.1}
+.poem .v{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed #ecd9b5}
+.poem .v span:first-child{text-align:right}.poem .v span:last-child{text-align:left}
+.poem .v i{color:#b45309;font-style:normal;font-size:16px}
+details.pwrap>summary{cursor:pointer;list-style:none;font:800 17px Cairo;color:#7c2d12;padding:6px 0}
+details.pwrap>summary::-webkit-details-marker{display:none}
+.lang-note{font-size:14px;color:var(--mut);margin-top:6px}
+.reread{position:fixed;bottom:18px;left:18px;z-index:40;border:0;border-radius:999px;background:#7c2d12;color:#fff;font:800 16px Cairo;padding:10px 16px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@media (max-width:900px){.secs{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.poem{font-size:19px}.poem .v{grid-template-columns:1fr;gap:0}.poem .v i{display:none}.poem .v span:last-child{text-align:left;padding-inline-start:24px}.passage p{font-size:18.5px}.passage{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../" title="كل دروس يوسف"><div class="logo">📖</div><div><b>تدريبات يوسف في العربية</b><small>الصف الثامن · محاكاة الاختبار الوزاري · الفصل الأول 2026–2027</small></div></a>
+    <span class="sp"></span>
+    <div class="xp" title="نقاطك"><span id="lvl">⭐ 1</span><span class="bar"><i id="xpbar"></i></span><span id="xpn" dir="ltr">0 XP</span></div>
+    <button class="ib" id="stopBtn" title="إيقاف الصوت" aria-label="إيقاف الصوت">⏹</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="home" aria-selected="true">🏠 الاختبارات</button>
+    <button role="tab" data-v="sec" aria-selected="false" id="tabSec" class="hidden">📘 القسم</button>
+    <button role="tab" data-v="mock" aria-selected="false">🏆 تحدٍّ سريع</button>
+    <button role="tab" data-v="review" aria-selected="false">🔁 أخطائي</button>
+  </nav>
+</header>
+<main>
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div>
+      <div class="chip" style="background:rgba(255,255,255,.14);color:#fff">مذكرة «وياكم» التدريبية · أ. حسام الدين أحمد حسن</div>
+      <h1>أهلاً يا <span>يوسف</span>! 📖</h1>
+      <p id="coach-home">هنا أربعة اختبارات تدريبية بنفس شكل اختبار اللغة العربية. في كل اختبار: نص شعري، ومهارات لغوية، ونص سردي، ونص معلوماتي. اقرأ النص أو استمع إليه، ثم اختر الإجابة. ستعرف فوراً: الأخضر يعني صحيحة، والأحمر يعني خاطئة. كل إجابة صحيحة تعطيك نقاطاً ونجوماً.</p>
+      <div class="row"><button class="spk" data-narr="coach-home">🔊 اسمع</button><button class="btn gold" id="goNext">ابدأ من حيث توقفت ←</button></div>
+      <div class="facts"><div class="fact"><b>4</b><span>اختبارات تدريبية</span></div><div class="fact"><b>16</b><span>نصاً للقراءة والاستماع</span></div><div class="fact"><b>137</b><span>سؤال اختيار من متعدد</span></div><div class="fact"><b>✅❌</b><span>تصحيح فوري بالألوان</span></div></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 360 260">
+        <g class="float"><path d="M60 70 Q180 40 180 70 V220 Q180 195 60 220Z" fill="#fff7e6"/><path d="M300 70 Q180 40 180 70 V220 Q180 195 300 220Z" fill="#ffe8c2"/><path d="M180 70 V220" stroke="#b45309" stroke-width="3"/>
+        <g fill="#b45309" opacity=".55"><rect x="80" y="95" width="80" height="6" rx="3"/><rect x="80" y="115" width="70" height="6" rx="3"/><rect x="80" y="135" width="80" height="6" rx="3"/><rect x="80" y="155" width="60" height="6" rx="3"/><rect x="200" y="95" width="80" height="6" rx="3"/><rect x="210" y="115" width="70" height="6" rx="3"/><rect x="200" y="135" width="80" height="6" rx="3"/><rect x="220" y="155" width="60" height="6" rx="3"/></g></g>
+        <text x="180" y="40" fill="#ffd166" font-size="34" font-family="Amiri,serif" font-weight="700" text-anchor="middle" class="float" style="animation-delay:-2s">لغتي هويتي</text>
+        <g class="float" style="animation-delay:-1s"><circle cx="70" cy="235" r="18" fill="#16a34a"/><text x="70" y="243" fill="#fff" font-size="20" text-anchor="middle">✓</text><circle cx="290" cy="235" r="18" fill="#dc2626"/><text x="290" y="243" fill="#fff" font-size="20" text-anchor="middle">✗</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><div class="ring" id="ringAll"><i id="ringTxt">0%</i></div><div><span class="mut">الأقسام المنجزة</span><b id="doneTxt">0 / 16</b></div></div>
+    <div class="card stat"><div class="ic" style="background:#fff4d6">⭐</div><div><span class="mut">النجوم</span><b id="starTxt">0 / 48</b></div></div>
+    <div class="card stat"><div class="ic" style="background:#e7f6ec">🏆</div><div><span class="mut">أفضل نتيجة في التحدي السريع</span><b id="mockTxt">—</b></div></div>
+  </div>
+  <div id="exams"></div>
+  <div class="card" style="margin-top:24px">
+    <h3>💡 كيف تتدرّب؟</h3>
+    <ol style="margin:8px 0 0;padding-inline-start:22px">
+      <li>اختر قسماً من أي اختبار، واقرأ النص بهدوء (أو اضغط 🔊 لتسمعه).</li>
+      <li>أجب عن الأسئلة: الإجابة الصحيحة تصبح <b style="color:#16a34a">خضراء ✓</b> والخاطئة <b style="color:#dc2626">حمراء ✗</b> مع الشرح.</li>
+      <li>إذا نسيت شيئاً من النص اضغط زر «📖 النص» لترجع إليه.</li>
+      <li>الأسئلة التي تخطئ فيها تُحفظ في «أخطائي» لتعيد حلّها.</li>
+      <li>في النهاية جرّب «التحدي السريع»: 20 سؤالاً مختلطاً من كل الاختبارات.</li>
+    </ol>
+  </div>
+  <p class="foot">النصوص والأسئلة من مذكرة «اختبار تدريبي في اللغة العربية، الصف الثامن» للأستاذ حسام الدين أحمد حسن. أسئلة الشعر والمهارات اللغوية حُوّلت إلى اختيار من متعدد اعتماداً على نماذج الإجابة في المذكرة.</p>
+</section>
+<section class="view" id="v-sec"><div id="secBody"></div></section>
+<section class="view" id="v-mock">
+  <div class="card" id="mockIntro" style="text-align:center">
+    <div style="font-size:60px">🏆</div>
+    <h2>التحدي السريع</h2>
+    <p class="mut" id="coach-mock">عشرون سؤالاً مختلطاً من الاختبارات الأربعة: شعر وقواعد وقصص ونصوص معلوماتية. بعد كل إجابة يظهر اللون فوراً: أخضر إذا كانت صحيحة، وأحمر إذا كانت خاطئة. حاول أن تحصل على عشرين من عشرين!</p>
+    <div class="row" style="justify-content:center"><button class="spk" data-narr="coach-mock">🔊 اسمع</button><button class="btn gold" id="mockStart">ابدأ التحدي ▶</button></div>
+  </div>
+  <div id="mockBody"></div>
+</section>
+<section class="view" id="v-review"><div id="reviewBody"></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+const DATA = {"exams": [{"n": 1, "color": "#2563eb", "poem": {"title": "العلم والإحسان", "lines": [["إِذَا الْعِلْمُ أَضْحَى فِي الْقُلُوبِ مَنَارَةً", "أَضَاءَ دُرُوبَ الْحَائِرِينَ وَأَرْشَدَا"], ["وَمَنْ يَزْرَعِ الْإِحْسَانَ يَحْصُدْ مَوَدَّةً", "وَيَلْقَ مِنَ الْأَيَّامِ وَجْهًا مُوَرَّدَا"], ["وَلَا تَحْسَبَنَّ الْمَجْدَ يُهْدَى لِرَاغِبٍ", "فَمَنْ جَدَّ فِي طَلَبِ الْمَعَالِي تَسَيَّدَا"], ["وَكُنْ كَالْغَيْثِ يَأْتِي بِالْحَيَاةِ لِأَرْضِهِ", "فَيُحْيِي رُبُوعًا أَجْدَبَتْ وَتَبَدَّدَا"], ["وَإِنْ عَثَرَتْ خُطَاكَ يَوْمًا فَنَهْضَةٌ", "تُجَدِّدُ عَزْمًا، وَتَصْنَعُ الْمُسْتَقْبَلَا"]], "qs": [{"q": "ما الفكرة الرئيسة للأبيات؟", "o": ["جمال الطبيعة في فصل الربيع", "أثر العلم والإحسان والاجتهاد في بناء الإنسان والمجتمع", "الحنين إلى الوطن والأهل", "وصف المطر والسحاب"], "a": 1, "e": "الأبيات تتحدث عن العلم (منارة)، والإحسان (يحصد مودة)، والجد في طلب المعالي."}, {"q": "ما الشعور السائد في الأبيات؟", "o": ["الحزن واليأس", "الخوف والقلق", "التفاؤل والأمل والعزيمة", "الغضب"], "a": 2, "e": "الشاهد: «فنهضةٌ تجدّد عزمًا، وتصنع المستقبلا»."}, {"q": "في قول الشاعر «وكن كالغيث يأتي بالحياة لأرضه»: ما المشبَّه به؟", "o": ["الأرض", "الغيث", "الحياة", "الكاف"], "a": 1, "e": "المشبَّه: المخاطَب (الإنسان)، المشبَّه به: الغيث، الأداة: الكاف."}, {"q": "ما أداة التشبيه في «وكن كالغيث»؟", "o": ["الكاف", "كأنّ", "مثل", "لا توجد أداة"], "a": 0, "e": "الكاف في «كالغيث» هي أداة التشبيه."}, {"q": "ما نوع التشبيه في «وكن كالغيث يأتي بالحياة لأرضه»؟", "o": ["تشبيه مؤكد", "تشبيه بليغ", "تشبيه مرسل مجمل", "ليس فيه تشبيه"], "a": 2, "e": "مرسل لذكر الأداة (الكاف)، ومجمل لحذف وجه الشبه."}, {"q": "أيّ قول يتفق مع فكرة البيت الثالث «فمن جدّ في طلب المعالي تسيّدا»؟", "o": ["«من جدّ وجد»", "«الصبر مفتاح الفرج» فقط", "«الوقت كالسيف»", "«الجار قبل الدار»"], "a": 0, "e": "كلاهما يؤكد أن بلوغ النجاح يحتاج إلى الجد والعمل والمثابرة."}]}, "lang": {"text": "عاد الطالبُ سالمٌ من المدرسةِ مبتهجًا، وقد ازدادت مكتبةُ الصفِّ كتبًا. قال لزملائه: لن أُهمِلَ القراءةَ، وأسعى كي أُطوِّرَ معارفي، وأقرأُ لأفهمَ العالمَ من حولي. وقف أمامَ زملائه وهو متحمِّسٌ، ثم بدأ يعرضُ كتبَه.", "qs": [{"q": "استخرج التمييز من الفقرة:", "o": ["مبتهجًا", "كتبًا", "القراءةَ", "معارفي"], "a": 1, "e": "«ازدادت مكتبة الصف كتبًا»: كتبًا تمييز يوضّح ما الذي ازداد."}, {"q": "ما إعراب «كتبًا»؟", "o": ["مفعول به منصوب", "حال منصوب", "تمييز منصوب وعلامة نصبه الفتحة الظاهرة", "خبر كان منصوب"], "a": 2, "e": "تمييز منصوب وعلامة نصبه الفتحة الظاهرة."}, {"q": "استخرج الحال المفردة من الفقرة:", "o": ["مبتهجًا", "الطالبُ", "المدرسةِ", "كتبًا"], "a": 0, "e": "«عاد الطالب سالم ... مبتهجًا»: مبتهجًا تبيّن هيئته عند العودة."}, {"q": "من صاحب الحال «مبتهجًا»؟", "o": ["المدرسة", "سالم", "المكتبة", "الزملاء"], "a": 1, "e": "صاحب الحال: سالم (الطالب)."}, {"q": "أيّ فعل مضارع منصوب بـ«كي»؟", "o": ["أسعى", "أقرأُ", "أُطوِّرَ", "يعرضُ"], "a": 2, "e": "«أسعى كي أطوّرَ معارفي»: أطوّرَ منصوب بكي."}, {"q": "ما علامة نصب الفعل في جملة «لن أهملَ القراءةَ»؟", "o": ["الضمة الظاهرة", "الفتحة الظاهرة على آخره", "حذف النون", "السكون"], "a": 1, "e": "أهملَ فعل مضارع منصوب بلن وعلامة نصبه الفتحة الظاهرة."}, {"q": "ما أداة نصب الفعل «أهملَ»؟", "o": ["كي", "أنْ", "لن", "لام التعليل"], "a": 2, "e": "«لن أهملَ»: لن حرف نفي ونصب واستقبال."}, {"q": "أيّ جملة فيها تشبيه مرسل؟", "o": ["العلمُ نورٌ", "العلمُ كالنورِ في الهداية", "الجنديُّ أسدٌ", "الكتابُ صديقٌ"], "a": 1, "e": "التشبيه المرسل تُذكر فيه الأداة (الكاف)."}, {"q": "«الجنديُّ أسدٌ في الشجاعة»: لماذا يسمى هذا تشبيهًا مؤكدًا؟", "o": ["لذكر أداة التشبيه", "لحذف أداة التشبيه", "لحذف المشبه", "لحذف المشبه به"], "a": 1, "e": "يسمى مؤكدًا لأن أداة التشبيه حُذفت."}]}, "story": {"title": "الساقية", "text": ["في قريةٍ صغيرةٍ تحيطُ بها الحقولُ، عاش فتًى يُدعى مازنًا، كان يحبُّ المساعدةَ ويتأمّلُ الطبيعةَ. وفي صباحِ يومٍ ربيعيٍّ، أخبرَه جدُّه أنّ الساقيةَ التي تروي الحقلَ قد توقّفَ ماؤها. خاف الفلّاحون على زرعِهم، وقال بعضُهم: «لن نستطيعَ إصلاحَها وحدَنا». أمّا مازنٌ فقال بثقةٍ: «لنبحثْ عن سببِ المشكلةِ أوّلًا».", "سار مازنٌ مع جدِّه على طولِ الساقيةِ، فوجدا أغصانًا وأحجارًا تسدُّ مجراها. اقترح الجدُّ أن يستدعيا العمّالَ، ولكنّ مازنًا أشار إلى أنّ أهلَ القريةِ يستطيعون التعاونَ. جمع الفلّاحين، ووزّع المهامَّ بينهم؛ فأزال بعضُهم الأغصانَ، ونقل آخرون الأحجارَ. وبعد ساعاتٍ، عاد الماءُ يجري في الساقيةِ.", "ابتسم الجدُّ وقال: «لقد علّمتَنا أنّ العملَ المنظّمَ أقوى من اليأسِ». ونظر مازنٌ إلى الحقلِ وهو يتنفّسُ الصُّعَداءَ، وأدرك أنّ القيادةَ ليست أن نأمرَ الآخرين، بل أن نبدأَ بالعملِ ونجمعَ الجهودَ."], "qs": [{"q": "ما الحدث الرئيس الذي تدور حوله القصة؟", "o": ["توقّف ماء الساقية والعمل على إصلاحها", "انتقال مازن إلى مدرسة جديدة", "زراعة حقل جديد في القرية", "رحلة الجد إلى المدينة"], "a": 0, "e": "القصة كلها عن توقف ماء الساقية وكيف أصلحها أهل القرية."}, {"q": "أيّ الأحداث وقع أولًا؟", "o": ["عاد الماء إلى الساقية", "أخبر الجدُّ مازنًا بتوقّف الماء", "وزّع مازن المهام", "شكر الجدّ أهل القرية"], "a": 1, "e": "بدأت الأحداث عندما أخبر الجد مازنًا بتوقف الماء."}, {"q": "أيّ صفة تنطبق على شخصية مازن؟", "o": ["الأنانية والتردد", "الغضب والعزلة", "المبادرة وحسن التنظيم", "الإهمال واللامبالاة"], "a": 2, "e": "بادر بالبحث عن السبب، ثم نظّم العمل ووزّع المهام."}, {"q": "ما دلالة قول مازن: «لنبحث عن سبب المشكلة أولًا»؟", "o": ["رغبته في تأجيل الحل", "اعتماده على التفكير قبل اتخاذ القرار", "رفضه مساعدة الآخرين", "عدم اهتمامه بالحقل"], "a": 1, "e": "يريد أن يفهم المشكلة قبل أن يقرر الحل."}, {"q": "ما المقصود بقول الجد: «العمل المنظّم أقوى من اليأس»؟", "o": ["التعاون والتخطيط يساعدان على تجاوز الصعوبات", "اليأس يساعد على حل المشكلات", "العمل الفردي أفضل دائمًا", "تجنّب المشكلات أسهل من مواجهتها"], "a": 0, "e": "التنظيم والتعاون هزما اليأس وأعادا الماء."}, {"q": "أين دارت أحداث القصة؟", "o": ["في مدينة ساحلية", "في مدرسة كبيرة", "في قرية تحيط بها الحقول", "في غابة بعيدة"], "a": 2, "e": "«في قرية صغيرة تحيط بها الحقول»."}, {"q": "لماذا جمع مازن الفلاحين ووزّع المهام؟", "o": ["ليثبت أنه أفضل منهم", "ليسرعوا في إزالة ما يسدّ الساقية بالتعاون", "ليترك العمل للآخرين", "ليغيّر مكان الساقية"], "a": 1, "e": "وزّع المهام ليتعاونوا فينتهي العمل أسرع."}, {"q": "ما مآل الصراع بين اليأس والإصرار في القصة؟", "o": ["انتصر اليأس وترك الفلاحون الحقل", "استمرت المشكلة دون حل", "انتصر التعاون وعاد الماء إلى الساقية", "انتقل أهل القرية إلى مكان آخر"], "a": 2, "e": "«وبعد ساعات، عاد الماء يجري في الساقية»."}, {"q": "ما مرادف كلمة «أزال» في سياق القصة؟", "o": ["أبقى", "رفع وأبعد", "أخفى", "زاد"], "a": 1, "e": "أزال الأغصان = رفعها وأبعدها."}, {"q": "ما الدلالة الإيحائية لعبارة «وهو يتنفّس الصعداء»؟", "o": ["أن الحقل يتحرك بسرعة", "أن الحقل يشعر بالخوف", "أن الأزمة انفرجت وعادت الحياة إلى المكان", "أن الماء توقف من جديد"], "a": 2, "e": "تنفّس الصعداء = ارتاح بعد زوال الهم."}]}, "info": {"title": "المساحات الخضراء في المدن", "text": ["تُعدّ المساحاتُ الخضراءُ في المدنِ أكثرَ من مجرّدِ مناظرَ جميلةٍ؛ فهي تُسهمُ في تحسينِ جودةِ الحياةِ وتدعمُ صحّةَ الإنسانِ والبيئةِ. فالأشجارُ توفّرُ الظلَّ، وتساعدُ على تلطيفِ الهواءِ، وتقلّلُ من بعضِ الملوّثاتِ والغبارِ. كما تهيّئُ الحدائقُ مكانًا للمشي واللعبِ وممارسةِ الأنشطةِ البدنيّةِ.", "وتشيرُ تقاريرُ بيئيّةٌ توعويّةٌ إلى أنّ زيادةَ الغطاءِ النباتيِّ تساعدُ في خفضِ درجةِ الحرارةِ المحليّةِ، وتحسّنُ تسرّبَ مياهِ الأمطارِ إلى التربةِ. وتجذبُ الحدائقُ أيضًا الطيورَ والحشراتِ النافعةَ، فتُساهمُ في حفظِ التوازنِ البيئيِّ.", "ولتحقيقِ هذه الفوائدِ، يحتاجُ المجتمعُ إلى زراعةِ الأشجارِ ورعايتِها، وترشيدِ استهلاكِ الماءِ، وعدمِ إتلافِ المرافقِ العامّةِ. وتتحمّلُ المدرسةُ والأسرةُ والمؤسّساتُ المحليّةُ مسؤوليّةَ نشرِ الوعيِ؛ لأنّ المحافظةَ على المساحاتِ الخضراءِ عملٌ مشتركٌ."], "qs": [{"q": "ما الفكرة الرئيسة للنص؟", "o": ["أهمية المساحات الخضراء ودور المجتمع في حمايتها", "طرق بناء المرافق الرياضية", "أسباب تزايد المباني في المدن", "أنواع الحشرات في الحدائق"], "a": 0, "e": ""}, {"q": "ما المقصود بـ«الغطاء النباتي» في النص؟", "o": ["المباني المحيطة بالحدائق", "النباتات والأشجار التي تغطي سطح الأرض", "الطرق المعبّدة في المدن", "المرافق المائية في المتنزهات"], "a": 1, "e": ""}, {"q": "أيّ العبارات تتضمن معلومة رقمية صحيحة وردت في النص؟", "o": ["تزيد الحدائق درجة الحرارة بمقدار 5 درجات", "تحتوي المدن على 100 حديقة", "لم يذكر النص أرقامًا أو نسبًا محددة", "تقلّل الأشجار الحرارة بنسبة 50%"], "a": 2, "e": "النص لا يذكر أي رقم أو نسبة."}, {"q": "أيّ المعلومات الآتية وردت صراحة في النص؟", "o": ["الحدائق تهيّئ مكانًا للمشي واللعب", "زراعة الأشجار تمنع جميع الأمراض", "المساحات الخضراء لا تحتاج إلى ماء", "الطيور تضرّ بالتوازن البيئي"], "a": 0, "e": ""}, {"q": "وفقًا للنص، ما السبب الذي يساعد على خفض درجة الحرارة المحلية؟", "o": ["زيادة الغطاء النباتي", "إزالة الأشجار", "إتلاف الحدائق", "تقليل المساحات الخضراء"], "a": 0, "e": ""}, {"q": "أيّ الأعمال يدعم المحافظة على المساحات الخضراء؟", "o": ["قطع الأشجار", "إهمال ريّ النباتات", "زراعة الأشجار ورعايتها", "إلقاء المخلّفات في الحديقة"], "a": 2, "e": ""}, {"q": "ماذا تساعد الأشجار على تقليله وفق النص؟", "o": ["الغبار وبعض الملوّثات", "عدد الطيور", "مياه الأمطار", "مساحة التربة"], "a": 0, "e": ""}, {"q": "من جهات المجتمع التي تتحمّل مسؤولية نشر الوعي؟", "o": ["المدرسة والأسرة والمؤسسات المحلية", "المتاجر وحدها", "المسافرون فقط", "العمّال في الحدائق فقط"], "a": 0, "e": ""}, {"q": "ما الغرض من ذكر تأثير الغطاء النباتي في الحرارة ومياه الأمطار؟", "o": ["إضفاء طابع خيالي على النص", "تقديم أدلة توضّح الفوائد البيئية للمساحات الخضراء", "وصف مظهر الحدائق فقط", "إثبات أن الحدائق للزينة فقط"], "a": 1, "e": ""}, {"q": "في أيّ فقرة وردت فكرة المسؤولية المشتركة عن حماية المساحات الخضراء؟", "o": ["الفقرة الأولى", "الفقرة الثانية", "الفقرة الثالثة", "لم ترد في النص"], "a": 2, "e": "«وتتحمّل المدرسة والأسرة والمؤسسات المحلية...» في الفقرة الثالثة."}]}}, {"n": 2, "color": "#0f8f7e", "poem": {"title": "طريق النجاح", "lines": [["يَا طَالِبَ الْعِلْمِ سِرْ فِي الدَّرْبِ مُجْتَهِدًا", "فَالنُّورُ يَسْكُنُ فِي الْآفَاقِ لِلْهِمَمِ"], ["وَازْرَعْ لِغَدِكَ فِكْرًا طَيِّبًا وَعُلًا", "فَالْعِلْمُ يَرْفَعُ أَقْوَامًا مِنَ الْقِمَمِ"], ["لَا تَحْسَبَنَّ طَرِيقَ الْمَجْدِ مُنْفَرِجًا", "فَالصَّبْرُ مِفْتَاحُ أَبْوَابٍ مِنَ النِّعَمِ"], ["وَالْكِتَابُ صَدِيقٌ لَا يَخُونُ فَتًى", "يَهْدِي الْعُقُولَ كَنَجْمٍ سَاطِعِ الظُّلَمِ"], ["وَاجْعَلْ لِوَطَنِكَ الْإِخْلَاصَ مُتَّقِدًا", "فَالْمَرْءُ يَكْبُرُ بِالْإِحْسَانِ وَالْقِيَمِ"]], "qs": [{"q": "ما الفكرة الرئيسة للأبيات؟", "o": ["العلم والاجتهاد والصبر والإخلاص للوطن طريق النجاح", "وصف جمال الليل والنجوم", "الشكوى من صعوبة الدراسة", "مدح صديق قديم"], "a": 0, "e": ""}, {"q": "ما الشعور السائد في الأبيات؟", "o": ["اليأس والملل", "التفاؤل والحماسة والأمل", "الخوف من المستقبل", "الحزن على الماضي"], "a": 1, "e": "الشاهد: «فالنور يسكن في الآفاق للهمم»."}, {"q": "في البيت الرابع «يهدي العقول كنجمٍ ساطعِ الظُّلَم»: ما المشبَّه به؟", "o": ["العقول", "الكتاب", "النجم", "الظُّلَم"], "a": 2, "e": "شبّه الكتاب في هدايته للعقول بالنجم الساطع، والأداة الكاف."}, {"q": "ما وجه الشبه في «يهدي العقول كنجمٍ ساطعِ الظُّلَم»؟", "o": ["الهداية والإنارة", "البعد والارتفاع", "الصغر", "الحرارة"], "a": 0, "e": ""}, {"q": "البيت الثالث «فالصبر مفتاح أبواب من النعم» يدعو إلى:", "o": ["الكسل والراحة", "الصبر والمثابرة وعدم الاستسلام", "السفر والترحال", "كثرة الكلام"], "a": 1, "e": ""}]}, "lang": {"text": "عاد الطلّابُ إلى مكتبةِ المدرسةِ مبتهجين، فازدادت المكتبةُ نشاطًا، وأقبلَ القرّاءُ على الكتبِ رغبةً في المعرفةِ. قال أمينُ المكتبةِ: لن يتحقّقَ التقدّمُ إلّا بالقراءةِ، ويسعى الطالبُ كي يفهمَ العالمَ من حولِه. وقد كانت المكتبةُ أكثرَ المرافقِ جذبًا للطلّاب.", "qs": [{"q": "استخرج التمييز في جملة «فازدادت المكتبةُ نشاطًا»:", "o": ["المكتبةُ", "نشاطًا", "ازدادت", "الطلّاب"], "a": 1, "e": "نشاطًا: تمييز نسبة منصوب."}, {"q": "ما علامة نصب التمييز «نشاطًا»؟", "o": ["الياء", "الفتحة الظاهرة على آخره", "الكسرة", "حذف النون"], "a": 1, "e": ""}, {"q": "ما الحال في «عاد الطلّابُ إلى مكتبة المدرسة مبتهجين»؟", "o": ["الطلّاب", "مكتبة", "مبتهجين", "المدرسة"], "a": 2, "e": ""}, {"q": "ما علامة نصب الحال «مبتهجين»؟", "o": ["الفتحة", "الياء لأنه جمع مذكر سالم", "الألف", "الكسرة نيابة عن الفتحة"], "a": 1, "e": "مبتهجين جمع مذكر سالم، يُنصب بالياء."}, {"q": "ما الفعل المضارع المنصوب بـ«لن» في الفقرة؟", "o": ["يسعى", "يتحقّقَ", "عاد", "أقبل"], "a": 1, "e": ""}, {"q": "ما علامة إعراب الفعل في «لن يتحقّقَ التقدّمُ إلا بالقراءة»؟", "o": ["الضمة الظاهرة", "الفتحة الظاهرة", "حذف النون", "السكون"], "a": 1, "e": "هذا هو السؤال التاسع في الاختبار، والإجابة (ب)."}, {"q": "أعرب «يفهمَ» في «يسعى الطالب كي يفهمَ العالم»:", "o": ["فعل مضارع مرفوع بالضمة", "فعل مضارع منصوب بكي وعلامة نصبه الفتحة الظاهرة", "فعل ماضٍ مبني على الفتح", "فعل مضارع مجزوم بالسكون"], "a": 1, "e": ""}, {"q": "«العلمُ نورٌ»: ما نوع التشبيه؟", "o": ["مرسل", "مؤكد لأن أداة التشبيه محذوفة", "ليس تشبيهًا", "مرسل مفصّل"], "a": 1, "e": ""}, {"q": "«الجنديُّ كالأسد في الشجاعة»: ما أداة التشبيه؟", "o": ["الجندي", "الأسد", "الكاف", "الشجاعة"], "a": 2, "e": "وهو تشبيه مرسل لأن الأداة مذكورة."}]}, "story": {"title": "المقعد الأخير", "text": ["في صباحِ يومٍ شتويٍّ، وصل سالمٌ إلى المدرسةِ قبل قرعِ الجرسِ بدقائق. كان يحملُ حقيبةً أثقلَ من المعتاد؛ فقد وضع فيها جهازًا صغيرًا أصلحه بنفسِه ليعرضَه في معرضِ الابتكارِ المدرسيّ. لكنّه، حين اقترب من قاعةِ العرضِ، سمع زميلَه ماجدًا يقولُ ساخرًا: «لن يعملَ هذا الجهازُ؛ لقد حاول كثيرون قبلك».", "توقّف سالمٌ لحظةً، وشعر بأنّ الحماسَ الذي رافقه طوالَ الأسبوعِ بدأ يتراجع. نظر إلى الجهازِ، ثم تذكّر نصيحةَ جدّتِه: «لا تجعلْ كلمةً عابرةً تُطفئُ فكرةً آمنتَ بها». دخل القاعةَ ووضع جهازَه على المقعدِ الأخيرِ، بعيدًا عن الأنظارِ، وبدأ يراجعُ الأسلاكَ بهدوء.", "بعد قليلٍ، انقطع التيّارُ عن جزءٍ من القاعةِ، وتعطّلت شاشةُ العرضِ التي كان الطلابُ يعتمدون عليها. ارتبك المنظّمون، وراح بعضُ الحاضرين يبحثون عن حلّ. تقدّم سالمٌ، ووصل جهازَه بمصدرِ الطاقةِ الاحتياطيّ، فعملت الشاشةُ من جديد.", "قال ماجدٌ بدهشة: «أأنت الذي أصلحتَ المشكلة؟» فأجابه سالمٌ مبتسمًا: «كنتُ أختبرُ فكرتي، فوجدتُ فرصةً لأفيدَ بها الآخرين». صفّق الحاضرون، وطلبت لجنةُ التحكيمِ من سالمٍ شرحَ فكرتِه. لم يفزْ سالمٌ بالجائزةِ الأولى، لكنّه حصل على تقديرٍ خاصٍّ عن المبادرةِ وحسنِ التصرّف.", "وفي طريقِ العودةِ، سار ماجدٌ إلى جوارِه وقال: «أعتذر؛ لقد حكمتُ على فكرتِك قبل أن أفهمَها». أجابه سالمٌ: «كلُّنا نتعلّم، والمهمُّ أن نمنحَ الأفكارَ فرصة». ومنذ ذلك اليوم، لم يعدِ المقعدُ الأخيرُ مكانًا يختبئُ فيه سالمٌ، بل صار المكانَ الذي يتذكّرُ عنده أنّ الثقةَ بالنفسِ لا تعني غيابَ الخوفِ، وإنّما تعني العملَ رغمَ وجودِه."], "qs": [{"q": "ما الحدث الرئيس الذي تدور حوله القصة؟", "o": ["إصلاح سالم شاشة العرض", "فوز سالم بالجائزة الأولى", "سفر سالم إلى المدرسة", "اعتذار ماجد في بداية القصة"], "a": 0, "e": ""}, {"q": "ما الحدث الذي بدأت به القصة؟", "o": ["وصول سالم إلى المدرسة حاملًا جهازه", "تعطّل شاشة العرض", "اعتذار ماجد", "تصفيق الحاضرين"], "a": 0, "e": ""}, {"q": "أيّ صفة تميّز بها سالم من خلال أحداث القصة؟", "o": ["التردد", "المثابرة وروح المبادرة", "الغرور", "اللامبالاة"], "a": 1, "e": ""}, {"q": "ما دلالة تقدّم سالم لمساعدة المنظّمين عند تعطّل الشاشة؟", "o": ["الخوف من لجنة التحكيم", "الرغبة في الفوز فقط", "المبادرة ومساعدة الآخرين", "تجنّب المسؤولية"], "a": 2, "e": ""}, {"q": "ما المقصود بعبارة «لا تجعل كلمةً عابرةً تطفئ فكرةً آمنتَ بها»؟", "o": ["تجاهل جميع النصائح", "عدم السماح للسخرية بإحباطه", "إخفاء الجهاز دائمًا", "التوقف عن الابتكار"], "a": 1, "e": ""}, {"q": "أين تدور معظم أحداث القصة؟", "o": ["منزل سالم", "المكتبة العامة", "قاعة العرض في المدرسة", "الحديقة"], "a": 2, "e": ""}, {"q": "لماذا تصرّف سالم بهدوء عندما سخر ماجد من جهازه؟", "o": ["لأنه لم يسمع ماجدًا", "لأنه تذكّر نصيحة جدّته وآمن بفكرته", "لأنه أراد مغادرة القاعة", "لأنه لم يهتم بالجهاز"], "a": 1, "e": ""}, {"q": "ما مآل الصراع بين سالم وماجد في نهاية القصة؟", "o": ["ازداد الخلاف بينهما", "ترك ماجد المدرسة", "اعتذر ماجد وقبل سالم اعتذاره", "رفض سالم الحديث معه"], "a": 2, "e": ""}, {"q": "ما مرادف كلمة «ارتبك» في سياق القصة؟", "o": ["اطمأنّ", "اضطرب", "ابتسم", "استراح"], "a": 1, "e": ""}, {"q": "ما الدلالة الإيحائية لعبارة «لم يعد المقعد الأخير مكانًا يختبئ فيه سالم»؟", "o": ["فقد سالم رغبته في التعلم", "أصبح أكثر ثقة وجرأة", "قرّر الجلوس وحده دائمًا", "لم يعد يشارك في الأنشطة"], "a": 1, "e": ""}]}, "info": {"title": "المكتبة المدرسية في عصر المعرفة", "text": ["لم تعد المكتبةُ المدرسيّةُ مكانًا لحفظِ الكتبِ وإعارتِها فحسب، بل أصبحت بيئةَ تعلّمٍ متكاملةً تجمعُ بين مصادرِ المعرفةِ الورقيّةِ والرقميّةِ، وتساعدُ الطلبةَ على البحثِ والتحليلِ والتفكيرِ الناقد. ففيها يتعلّمُ الطالبُ كيف يختارُ مصدرًا موثوقًا، ويميّزُ الحقيقةَ من الرأي، ويعيدُ تنظيمَ المعلوماتِ بأسلوبِه.", "وتؤدّي المكتبةُ أدوارًا متنوّعةً؛ فهي تقدّمُ دعمًا أكاديميًّا للطلبةِ الذين يحتاجون إلى تقويةِ مهاراتِ القراءةِ والفهمِ، وتوفّرُ للطلبةِ المتفوّقين كتبًا ومصادرَ إثرائيّةً توسّعُ معارفَهم. كما تتيحُ أنشطةَ القراءةِ الحرّةِ، ومناقشةَ الكتبِ، والمسابقاتِ الثقافيّةَ، وهي أنشطةٌ تنمّي الثقةَ بالنفسِ ومهاراتِ الحوارِ والعملِ الجماعيّ.", "وأشارت نتائجُ استطلاعٍ مدرسيٍّ افتراضيٍّ شمل 200 طالبٍ إلى أنّ 120 طالبًا يفضّلون الجمعَ بين الكتابِ الورقيِّ والمصدرِ الرقميِّ، بينما يفضّلُ 50 طالبًا الكتبَ الورقيّةَ وحدَها، ويفضّلُ 30 طالبًا المصادرَ الرقميّةَ وحدَها. وتوضّحُ هذه الأرقامُ أنّ تنوّعَ مصادرِ التعلّمِ يلبّي اختلافَ ميولِ المتعلّمين، ولا يعني أنّ وسيلةً واحدةً تناسبُ الجميع.", "ولكي تحقّقَ المكتبةُ أهدافَها، ينبغي تنظيمُ مصادرِها، وتحديثُ محتواها، وتدريبُ الطلبةِ على البحثِ الآمنِ، وتخصيصُ أوقاتٍ للقراءةِ الهادئة. كما يجبُ أن يتعاونَ المعلّمُ وأمينُ المكتبةِ والأسرةُ على تشجيعِ القراءةِ، وأن يختارَ الطالبُ ما يناسبُ عمرَه واهتمامَه، مع التحقّقِ من موثوقيّةِ المعلوماتِ قبل استخدامِها.", "إنّ المكتبةَ الناجحةَ ليست مبنًى مليئًا بالكتبِ فقط، بل مجتمعٌ صغيرٌ للتعلّم؛ يلتقي فيه الفضولُ بالمعرفةِ، وتتحوّلُ القراءةُ من واجبٍ مدرسيٍّ إلى عادةٍ ممتعةٍ ومستمرّة."], "qs": [{"q": "ما الفكرة الرئيسة للنص المعلوماتي؟", "o": ["تاريخ إنشاء المكتبات", "أهمية المكتبة المدرسية وأدوارها التعليمية", "أنواع المباني المدرسية", "وسائل النقل إلى المدرسة"], "a": 1, "e": ""}, {"q": "ما المقصود بعبارة «مصدر موثوق» في سياق النص؟", "o": ["مصدر مجهول", "مصدر يمكن التحقق من دقته وصحته", "مصدر ترفيهي فقط", "مصدر لا يحتوي معلومات"], "a": 1, "e": ""}, {"q": "كم عدد الطلبة الذين يفضّلون الجمع بين الكتاب الورقي والمصدر الرقمي؟", "o": ["30 طالبًا", "50 طالبًا", "120 طالبًا", "200 طالب"], "a": 2, "e": ""}, {"q": "أيّ الأدوار الآتية تؤديها المكتبة المدرسية وفق النص؟", "o": ["تنظيم الرحلات فقط", "دعم المتعثرين وإثراء المتفوقين", "تقديم الوجبات", "تنظيم المباريات الرياضية"], "a": 1, "e": ""}, {"q": "لماذا تدرّب المدرسة الطلبة على البحث الآمن؟", "o": ["لزيادة عدد الكتب", "لتجنّب المعلومات المضلّلة والتحقق من صحتها", "لتقليل وقت القراءة", "للاستغناء عن المعلم"], "a": 1, "e": ""}, {"q": "ما النسبة المئوية للطلبة الذين يفضّلون الكتب الورقية وحدها؟", "o": ["15%", "20%", "25%", "30%"], "a": 2, "e": "50 من 200 = ربع الطلبة = 25%."}, {"q": "أيّ الأنشطة الآتية ورد في النص لتنمية مهارات الطلبة؟", "o": ["القراءة الحرة", "التدريب الرياضي", "الرحلات الخارجية", "التجارب الكيميائية"], "a": 0, "e": ""}, {"q": "ما المعلومة التي يوضّحها النص بشأن اختلاف ميول المتعلمين؟", "o": ["جميع الطلبة يفضّلون المصادر الرقمية", "جميع الطلبة يفضّلون الكتب الورقية", "تختلف تفضيلات الطلبة بين الورقي والرقمي", "لا يستخدم الطلبة المكتبة"], "a": 2, "e": ""}, {"q": "ما الغرض من توظيف الإحصاءات في الفقرة الثالثة؟", "o": ["تزيين النص", "تقديم دليل كمّي يدعم الفكرة", "زيادة عدد الفقرات", "إخفاء النتائج"], "a": 1, "e": ""}, {"q": "في أيّ فقرة وردت فكرة تعاون المعلم وأمين المكتبة والأسرة؟", "o": ["الفقرة الأولى", "الفقرة الثانية", "الفقرة الثالثة", "الفقرة الرابعة"], "a": 3, "e": ""}]}}, {"n": 3, "color": "#e1572a", "poem": {"title": "العلم والعمل والأمل", "lines": [["يَا صَاحِبِي، إِنَّ الْعِلْمَ نُورٌ سَاطِعٌ", "يَهْدِي الْعُقُولَ إِلَى الطَّرِيقِ الْأَقْوَمِ"], ["وَازْرَعْ جَمِيلَ الْفِعْلِ تَحْصُدْ خَيْرَهُ", "فَالْغَرْسُ يُثْمِرُ فِي غَدٍ كَالْمَوْسِمِ"], ["وَالْوَقْتُ كَنْزٌ لَا يَعُودُ إِذَا مَضَى", "فَاحْفَظْ دَقَائِقَهُ بِعَزْمٍ مُحْكَمِ"], ["وَاجْعَلْ رَجَاءَكَ فِي الْحَيَاةِ مُجَدِّدًا", "وَاصْبِرْ، فَبَعْدَ الْعُسْرِ يُسْرٌ مُنْعِمِ"]], "qs": [{"q": "ما الفكرة الرئيسة للأبيات؟", "o": ["الدعوة إلى طلب العلم وإتقان العمل والمحافظة على الوقت والتحلّي بالأمل والصبر", "وصف رحلة صيد", "الحزن على فراق صديق", "مدح الكرم فقط"], "a": 0, "e": ""}, {"q": "ما الشعور السائد في الأبيات؟", "o": ["التشاؤم", "التفاؤل والأمل والحث على الاجتهاد", "الغضب", "الخوف"], "a": 1, "e": "الدليل: «واجعل رجاءك في الحياة مجدّدا»."}, {"q": "«والوقتُ كنزٌ»: ما المشبَّه به؟", "o": ["الوقت", "الكنز", "الدقائق", "العزم"], "a": 1, "e": ""}, {"q": "«والوقتُ كنزٌ»: ما نوع التشبيه؟", "o": ["تشبيه مرسل لأن الأداة مذكورة", "تشبيه بليغ (الأداة ووجه الشبه محذوفان)", "لا يوجد تشبيه", "تشبيه مرسل مفصّل"], "a": 1, "e": "حُذفت الأداة ووجه الشبه (القيمة والنفاسة) فهو تشبيه بليغ."}, {"q": "أيّ قول يتفق مع فكرة البيت الثاني «وازرع جميل الفعل تحصد خيره»؟", "o": ["«من يزرع خيرًا يحصد خيرًا»", "«الصمت حكمة»", "«العقل السليم في الجسم السليم»", "«لكل جواد كبوة»"], "a": 0, "e": "كلاهما يؤكد أن الإنسان يجني نتيجة أفعاله."}]}, "lang": {"text": "عاد الطلّابُ إلى مكتبةِ المدرسةِ مبكّرين، وراحوا يقرؤون في هدوءٍ. وكان أمينُ المكتبةِ سعيدًا بنشاطِهم؛ لأنّ القراءةَ توسّعُ المداركَ، وتنمّي الخيالَ. وقد حضر بعضُهم كي يستعيرَ كتابًا، ولن يُهمِلوا وقتَهم بعد اليوم. وقد ازداد الطلّابُ نشاطًا بعد قراءةِ الكتب.", "note": "أضاف نموذج الإجابة جملة «وقد ازداد الطلّاب نشاطًا بعد قراءة الكتب» لأن الفقرة الأصلية بلا تمييز، فأضفناها هنا.", "qs": [{"q": "استخرج التمييز من الفقرة:", "o": ["مبكّرين", "نشاطًا", "كتابًا", "سعيدًا"], "a": 1, "e": "«ازداد الطلاب نشاطًا»: نشاطًا تمييز."}, {"q": "ما نوع التمييز «نشاطًا» في «ازداد الطلّاب نشاطًا»؟", "o": ["تمييز ذات (ملفوظ)", "تمييز نسبة (ملحوظ)", "تمييز عدد", "ليس تمييزًا"], "a": 1, "e": ""}, {"q": "استخرج الحال المفردة من الفقرة:", "o": ["مبكّرين", "هدوء", "المكتبة", "الخيال"], "a": 0, "e": ""}, {"q": "من صاحب الحال «مبكّرين»؟", "o": ["المكتبة", "الطلّاب", "أمين المكتبة", "الكتاب"], "a": 1, "e": ""}, {"q": "ما علامة نصب الحال «مبكّرين»؟", "o": ["الفتحة", "الياء لأنه جمع مذكر سالم", "حذف النون", "الألف"], "a": 1, "e": ""}, {"q": "ما الفعل المضارع المنصوب بـ«كي»؟", "o": ["يقرؤون", "توسّع", "يستعيرَ", "تنمّي"], "a": 2, "e": ""}, {"q": "أعرب «يستعيرَ» إعرابًا تامًّا:", "o": ["فعل مضارع مرفوع وعلامة رفعه الضمة", "فعل مضارع منصوب بكي وعلامة نصبه الفتحة الظاهرة على آخره", "فعل مضارع منصوب بلن وعلامة نصبه حذف النون", "فعل ماضٍ مبني على الفتح"], "a": 1, "e": ""}, {"q": "ما علامة نصب الفعل في «لن يُهمِلوا وقتهم»؟", "o": ["الفتحة الظاهرة", "حذف النون لأنه من الأفعال الخمسة", "الضمة", "السكون"], "a": 1, "e": "أصله «يهملون»، ولما دخلت «لن» حُذفت النون."}, {"q": "«الطالبُ كالنحلةِ في نشاطه»: ما نوع التشبيه؟", "o": ["تشبيه مرسل لوجود الأداة", "تشبيه مؤكد", "تشبيه بليغ", "ليس تشبيهًا"], "a": 0, "e": ""}]}, "story": {"title": "الدفتر المفقود", "text": ["في صباحِ يومٍ مدرسيٍّ، لاحظ سالمٌ أنّ زميلَه ماجدًا يجلسُ وحيدًا في ساحةِ المدرسةِ، وقد بدا عليه القلق. اقترب سالمٌ وسأله عن سببِ انزعاجِه، فعرف أنّ ماجدًا فقد دفترَ مشروعِ العلومِ، وأنّ موعدَ تسليمِه يقترب.", "اقترح سالمٌ أن يبحثا في الأماكنِ التي زارها ماجدٌ، فبدآ بالمختبرِ ثم المكتبة. وفي أثناءِ البحثِ، تذكّر ماجدٌ أنّه ترك الدفترَ قربَ جهازِ العرضِ في قاعةِ الأنشطة. أسرعا إلى القاعةِ، فوجدا الدفترَ عند المشرفِ الذي احتفظ به حتى يعودَ صاحبُه.", "شكر ماجدٌ المشرفَ وسالمًا، ثم عاد إلى فريقِه وأكمل المشروع. وفي نهايةِ اليومِ قال ماجدٌ: «لم تكن المشكلةُ في ضياعِ الدفترِ وحدَه، بل في خوفي من طلبِ المساعدة». فأجابه سالمٌ: «التعاونُ يجعلُ الصعبَ أيسر»."], "qs": [{"q": "ما الحدث الرئيس الذي تدور حوله القصة؟", "o": ["استعداد سالم لمسابقة رياضية", "مساعدة سالم لماجد في العثور على دفتر المشروع", "زيارة الطلاب للمختبر", "إعداد المشرف لقاعة الأنشطة"], "a": 1, "e": ""}, {"q": "أيّ الأحداث الآتية وقع أولًا؟", "o": ["عثر ماجد على الدفتر", "شكر ماجد المشرف", "لاحظ سالم جلوس ماجد وحيدًا", "عاد ماجد إلى فريقه"], "a": 2, "e": ""}, {"q": "ما الصفة التي اتصف بها سالم في القصة؟", "o": ["التعاون والمبادرة", "التسرّع والإهمال", "الغرور", "التردد"], "a": 0, "e": ""}, {"q": "ما دلالة اقتراح سالم البحث في الأماكن التي زارها ماجد؟", "o": ["أراد إنهاء الحديث", "فكّر بطريقة منظمة لمساعدة زميله", "لم يصدّق ماجدًا", "أراد مغادرة المدرسة"], "a": 1, "e": ""}, {"q": "ما المقصود بعبارة «التعاون يجعل الصعب أيسر»؟", "o": ["التعاون يزيد المشكلات", "العمل المشترك يسهّل مواجهة الصعوبات", "لا يحتاج الإنسان إلى الآخرين", "كل مشكلة تُحلّ بسرعة دائمًا"], "a": 1, "e": ""}, {"q": "أين عُثر على الدفتر؟", "o": ["في المختبر", "في المكتبة", "في ساحة المدرسة", "في قاعة الأنشطة"], "a": 3, "e": ""}, {"q": "لماذا أسرع سالم وماجد إلى قاعة الأنشطة؟", "o": ["لأنهما تذكّرا احتمال وجود الدفتر هناك", "لأن الحصة بدأت", "لأن المشرف طلب حضورهما", "لأنهما أرادا مشاهدة عرض"], "a": 0, "e": ""}, {"q": "ما مآل الصراع في القصة؟", "o": ["فشل ماجد في المشروع", "استعاد ماجد دفتره وتمكّن من إكمال المشروع", "غادر سالم المدرسة", "فقد المشرف الدفتر"], "a": 1, "e": ""}, {"q": "ما مرادف كلمة «انزعاجه» في سياق القصة؟", "o": ["سروره", "قلقه", "هدوئه", "نشاطه"], "a": 1, "e": ""}, {"q": "ما الدلالة الإيحائية لعبارة «يجلس وحيدًا»؟", "o": ["الراحة والاطمئنان", "الفرح والاحتفال", "الشعور بالعزلة أو الضيق", "الرغبة في النوم"], "a": 2, "e": ""}]}, "info": {"title": "القراءة الواعية وأثرها في حياة الإنسان", "text": ["تُعدّ القراءةُ المنتظمةُ عادةً نافعةً تساعدُ الإنسانَ على اكتسابِ المعرفةِ وتطويرِ مهاراتِ التفكير. وهي لا تقتصرُ على الكتبِ المدرسيّةِ؛ إذ يمكنُ للقارئِ أن يختارَ القصصَ والمقالاتِ والسِّيَرَ والكتبَ العلميّةَ المناسبةَ لعمرِه واهتماماتِه.", "وتشيرُ تقاريرُ تربويّةٌ إلى أنّ تخصيصَ وقتٍ يوميٍّ للقراءةِ يساعدُ المتعلّمَ على تنميةِ حصيلتِه اللغويّةِ وتحسينِ قدرتِه على الفهمِ والتعبير.", "ومن الوسائلِ العمليّةِ لبناءِ هذه العادةِ تحديدُ وقتٍ ثابتٍ، واختيارُ مكانٍ هادئٍ، وتدوينُ فكرةٍ أو معلومةٍ بعد كلِّ قراءة.", "كما يمكنُ للأسرةِ والمدرسةِ دعمُ المتعلّمِ بتوفيرِ مصادرَ متنوّعةٍ، ومناقشةِ ما يقرؤه، وتشجيعِه على طرحِ الأسئلة.", "ولا تُقاسُ فائدةُ القراءةِ بعددِ الصفحاتِ وحدَه، بل بمدى فهمِ القارئِ لما قرأه وقدرتِه على توظيفِه في حياتِه. لذلك فإنّ القراءةَ الواعيةَ استثمارٌ طويلُ الأمدِ في العقلِ والشخصيّة."], "qs": [{"q": "ما الفكرة الرئيسة للنص؟", "o": ["أهمية القراءة المنتظمة وسبل بناء عادتها", "تاريخ الطباعة", "قواعد استعارة الكتب", "أنواع الاختبارات المدرسية"], "a": 0, "e": ""}, {"q": "ما المقصود بالقراءة الواعية وفق النص؟", "o": ["قراءة أكبر عدد من الصفحات بسرعة", "فهم المقروء والقدرة على توظيفه", "قراءة الكتب المدرسية فقط", "حفظ عناوين الكتب"], "a": 1, "e": ""}, {"q": "أيّ مما يأتي ورد وسيلةً عمليةً لبناء عادة القراءة؟", "o": ["تغيير وقت القراءة كل يوم", "اختيار مكان هادئ", "تجنّب تدوين الأفكار", "الاقتصار على مصدر واحد"], "a": 1, "e": ""}, {"q": "أيّ فئة من المصادر ذكرها النص؟", "o": ["القصص والمقالات والسِّيَر والكتب العلمية", "الإعلانات التجارية فقط", "الرسائل الشخصية فقط", "الخرائط الجغرافية فقط"], "a": 0, "e": ""}, {"q": "وفق النص، ما أثر تخصيص وقت يومي للقراءة؟", "o": ["إضعاف الحصيلة اللغوية", "تنمية الحصيلة اللغوية وتحسين الفهم والتعبير", "تقليل القدرة على التفكير", "إلغاء الحاجة إلى الحوار"], "a": 1, "e": ""}, {"q": "ما دور الأسرة والمدرسة في دعم عادة القراءة؟", "o": ["منع المتعلم من اختيار ما يقرأ", "توفير مصادر متنوعة ومناقشة المقروء", "فرض كتاب واحد على الجميع", "الاكتفاء بقياس عدد الصفحات"], "a": 1, "e": ""}, {"q": "أيّ عبارة تمثّل معلومة صريحة وردت في النص؟", "o": ["القراءة لا تفيد إلا الكبار", "يمكن تدوين فكرة بعد كل قراءة", "القراءة أفضل من جميع الهوايات", "كل القرّاء يفضّلون النوع نفسه"], "a": 1, "e": ""}, {"q": "ما الذي لا يُعدّ مقياسًا وحيدًا لفائدة القراءة؟", "o": ["فهم المقروء", "توظيف المعرفة", "عدد الصفحات وحده", "تنمية التفكير"], "a": 2, "e": ""}, {"q": "ما الغرض من الإشارة إلى التقارير التربوية في النص؟", "o": ["دعم الفكرة بمصدر معلوماتي", "إضحاك القارئ", "عرض حوار خيالي", "وصف مكان"], "a": 0, "e": ""}, {"q": "أيّ جزء من النص تضمّن وسائل بناء عادة القراءة؟", "o": ["الجزء الذي يذكر القصص والمقالات", "الجزء الذي يبدأ بعبارة «ومن الوسائل العملية لبناء هذه العادة»", "الجزء الأخير فقط", "الجزء الذي يتحدث عن الشخصية"], "a": 1, "e": ""}]}}, {"n": 4, "color": "#9b5de5", "poem": {"title": "وطني والعلم والعزيمة", "lines": [["وَطَنِي أُحِبُّكَ وَالْفُؤَادُ مُتَيَّمٌ", "وَبِحُبِّكَ الْغَالِي تَسْمُو هِمَّتِي"], ["فِي أَرْضِكَ الْخَيْرَاتُ تَزْهُو دَائِمًا", "وَبِعِلْمِ أَبْنَائِكَ تَزْدَادُ الْقُوَّةُ"], ["وَالْعِلْمُ مِصْبَاحٌ يُضِيءُ طَرِيقَنَا", "وَيُزِيلُ عَنَّا ظُلْمَةَ الْجَهْلِ الْعَمِيقَةَ"], ["فَاعْمَلْ بِجِدٍّ وَاجْتَهِدْ فِي دَرْبِكَ", "فَالْمَجْدُ يَأْتِي لِلَّذِي لَمْ يَكْسَلِ"], ["وَازْرَعْ بِقَلْبِكَ فِكْرَةً وَطَنِيَّةً", "تَجْنِي ثِمَارَ الْخَيْرِ عِنْدَ نَجَاحِكَ"]], "qs": [{"q": "ما الفكرة العامة للأبيات؟", "o": ["أهمية العلم والعمل والعزيمة في بناء الوطن وتحقيق التقدم", "وصف البحر والسفن", "الشكوى من الغربة", "الحديث عن الرياضة"], "a": 0, "e": ""}, {"q": "ما الشعور العاطفي السائد في الأبيات؟", "o": ["حب الوطن والاعتزاز به والأمل في مستقبل مشرق", "الحزن والندم", "الخوف من الفشل", "الملل"], "a": 0, "e": "الشاهد: «وطني أحبك والفؤاد متيّم»."}, {"q": "«والعلمُ مصباحٌ يضيء طريقنا»: بماذا شبّه الشاعر العلم؟", "o": ["بالطريق", "بالمصباح", "بالظلمة", "بالوطن"], "a": 1, "e": "شبّه العلم بالمصباح الذي ينير الطريق."}, {"q": "«والعلمُ مصباحٌ»: هل ذُكرت أداة التشبيه؟", "o": ["نعم، الكاف", "نعم، مثل", "لا، الأداة محذوفة (تشبيه مؤكد)", "لا يوجد تشبيه"], "a": 2, "e": ""}, {"q": "أيّ بيت يتفق مع القول «من جدّ وجد، ومن زرع حصد»؟", "o": ["«وطني أحبك والفؤاد متيّم»", "«وازرع بقلبك فكرة وطنية، تجني ثمار الخير عند نجاحك»", "«في أرضك الخيرات تزهو دائمًا»", "لا يوجد"], "a": 1, "e": ""}]}, "lang": {"text": "شارك طلّابُ الصفِّ الثامنِ في مبادرةٍ تطوّعيّةٍ، وعادوا إلى المدرسةِ مبتسمين. وقد ازداد الطلّابُ نشاطًا بعد مشاركتِهم في المبادرةِ، وراحوا يساعدون زملاءَهم لِيَنشُروا ثقافةَ التعاونِ. ولن يتأخّروا عن أداءِ واجبِهم؛ لأنّ خدمةَ المجتمعِ تزيدُ الإنسانَ سعادةً.", "qs": [{"q": "استخرج التمييز في «ازداد الطلّاب نشاطًا»:", "o": ["الطلّاب", "نشاطًا", "ازداد", "بعد"], "a": 1, "e": ""}, {"q": "ما نوع التمييز «نشاطًا»؟", "o": ["تمييز ملحوظ (تمييز نسبة)", "تمييز ملفوظ (تمييز ذات)", "تمييز عدد", "حال"], "a": 0, "e": ""}, {"q": "ما الحال المفردة في الفقرة؟", "o": ["مبتسمين", "تطوعية", "زملاءهم", "سعادة"], "a": 0, "e": ""}, {"q": "من صاحب الحال «مبتسمين»؟", "o": ["المدرسة", "واو الجماعة في «عادوا» وتعود على الطلاب", "المبادرة", "المجتمع"], "a": 1, "e": ""}, {"q": "ما علامة نصب الفعل «لِيَنشُروا»؟", "o": ["الفتحة الظاهرة", "حذف النون لأنه من الأفعال الخمسة", "الضمة", "السكون"], "a": 1, "e": "منصوب بأن مضمرة بعد لام التعليل، وعلامة نصبه حذف النون."}, {"q": "«لن يتأخّروا»: ما أداة النصب؟", "o": ["لام التعليل", "كي", "لن", "أنْ"], "a": 2, "e": ""}, {"q": "أعرب «يتأخّروا» في «لن يتأخّروا عن أداء واجبهم»:", "o": ["فعل مضارع مرفوع بثبوت النون", "فعل مضارع منصوب بلن وعلامة نصبه حذف النون لأنه من الأفعال الخمسة", "فعل مضارع مجزوم بالسكون", "فعل أمر"], "a": 1, "e": "والواو ضمير متصل مبني في محل رفع فاعل."}, {"q": "«الطالبُ كالنحلة في نشاطه»: ما وجه الشبه؟", "o": ["الطالب", "النحلة", "الكاف", "النشاط"], "a": 3, "e": ""}, {"q": "«الجنديُّ أسدٌ في الشجاعة»: هذا تشبيه مؤكد لأن:", "o": ["الأداة مذكورة", "الأداة محذوفة", "المشبه محذوف", "وجه الشبه محذوف"], "a": 1, "e": ""}]}, "story": {"title": "نافذة الأمل", "text": ["في إحدى القرى الصغيرةِ، كان يعيشُ فتًى يُدعى راشدًا، عُرف بحبِّه للعلمِ وشغفِه باكتشافِ الأشياء. وكان يقضي أوقاتَ فراغِه في قراءةِ الكتبِ العلميّةِ وتجربةِ الأفكارِ الجديدة.", "وفي أحدِ الأيّامِ، أعلن مديرُ المدرسةِ عن مسابقةٍ علميّةٍ تهدفُ إلى ابتكارِ مشروعٍ يخدمُ المجتمع. شعر راشدٌ بالحماسِ، وقرّر المشاركةَ مع زميليه خالدٍ وسعيد.", "بدأ الفريقُ بوضعِ الأفكارِ، لكنّ الخلافَ نشب بينهم حول اختيارِ المشروعِ؛ فقد أراد خالدٌ تصميمَ جهازٍ لتنقيةِ المياهِ، بينما اقترح سعيدٌ إنشاءَ حديقةٍ مدرسيّةٍ ذكيّةٍ، أمّا راشدٌ فكان يميلُ إلى ابتكارِ وسيلةٍ لترشيدِ استهلاكِ الكهرباء. قال راشدٌ بهدوء: «لماذا لا نستمعُ إلى أفكارِ بعضِنا، ثم نختارُ المشروعَ الأكثرَ فائدة؟».", "وبعد نقاشٍ طويلٍ، اتفق الأصدقاءُ على تصميمِ نظامٍ ذكيٍّ لترشيدِ استهلاكِ الكهرباءِ في المدرسة. ووزّعوا المهامَّ بينهم، فكان خالدٌ مسؤولًا عن البحثِ، وسعيدٌ مسؤولًا عن إعدادِ المجسّمِ، بينما تولّى راشدٌ كتابةَ التقريرِ وعرضَ الفكرة.", "واجه الفريقُ بعضَ الصعوباتِ أثناءَ تنفيذِ المشروعِ، لكنّهم لم يستسلموا، بل تعاونوا وتبادلوا الخبراتِ حتى تمكّنوا من إنجازِه. وفي يومِ المسابقةِ، عرض الفريقُ مشروعَه أمام لجنةِ التحكيمِ، وأشاد أعضاءُ اللجنةِ بفكرتِه وأثرِه الإيجابيِّ في المجتمع.", "عاد الأصدقاءُ إلى المدرسةِ سعداءَ، وقد أدركوا أنّ النجاحَ لا يتحقّقُ بالمعرفةِ وحدَها، بل يحتاجُ إلى التعاونِ والصبرِ وحسنِ التخطيط."], "qs": [{"q": "ما الحدث الرئيس الذي تدور حوله القصة؟", "o": ["رحلة راشد إلى إحدى القرى", "مشاركة راشد وزميليه في مسابقة علمية", "انتقال خالد إلى مدرسة جديدة", "تنظيم المدرسة رحلة ترفيهية"], "a": 1, "e": ""}, {"q": "أيّ الأحداث الآتية وقع أولًا؟", "o": ["عرض الفريق مشروعه أمام لجنة التحكيم", "واجه الفريق صعوبات في تنفيذ المشروع", "أعلن مدير المدرسة عن المسابقة العلمية", "عاد الأصدقاء إلى المدرسة سعداء"], "a": 2, "e": ""}, {"q": "ما الصفة التي اتصف بها راشد عندما اقترح الاستماع إلى أفكار زميليه؟", "o": ["الأنانية", "التسرّع", "الحكمة وحسن الحوار", "الإهمال"], "a": 2, "e": ""}, {"q": "ما دلالة قول راشد: «لماذا لا نستمع إلى أفكار بعضنا»؟", "o": ["رغبته في فرض رأيه على الآخرين", "إيمانه بأهمية التعاون واحترام الآراء", "عدم اهتمامه بالمشروع", "رغبته في الانسحاب من المسابقة"], "a": 1, "e": ""}, {"q": "ما المقصود بعبارة «لم يستسلموا» في سياق القصة؟", "o": ["توقفوا عن العمل", "تخلّوا عن المشروع", "واصلوا العمل رغم الصعوبات", "طلبوا إلغاء المسابقة"], "a": 2, "e": ""}, {"q": "أين دارت معظم أحداث القصة؟", "o": ["في المدرسة", "في المستشفى", "في الحديقة العامة", "في المكتبة الوطنية"], "a": 0, "e": ""}, {"q": "لماذا وزّع الأصدقاء المهام بينهم؟", "o": ["لتجنّب المشاركة في المشروع", "لتنظيم العمل والاستفادة من قدرات كل فرد", "لتأجيل إنجاز المشروع", "لإبعاد بعضهم عن العمل"], "a": 1, "e": ""}, {"q": "ما مآل الصراع بين الأصدقاء في بداية القصة؟", "o": ["انسحب خالد من الفريق", "فشل الفريق في اختيار المشروع", "اتفقوا على مشروع يخدم المجتمع", "توقفوا عن المشاركة في المسابقة"], "a": 2, "e": ""}, {"q": "ما مرادف كلمة «أشاد» في عبارة «وأشاد أعضاء اللجنة بفكرته»؟", "o": ["انتقد", "أثنى", "تجاهل", "رفض"], "a": 1, "e": "أشاد بالشيء = مدحه وأثنى عليه."}, {"q": "ما الدلالة الإيحائية لعبارة «نافذة الأمل» في عنوان القصة؟", "o": ["الإشارة إلى نافذة حقيقية في المنزل", "التعبير عن التفاؤل وفتح آفاق النجاح", "وصف مكان مظلم", "الإشارة إلى نهاية الطريق"], "a": 1, "e": ""}]}, "info": {"title": "الطاقة المتجددة ومستقبل الأرض", "text": ["تُعدّ الطاقةُ المتجدّدةُ من أهمِّ الحلولِ التي يتّجهُ إليها العالمُ لمواجهةِ التحدّياتِ البيئيّةِ والاقتصاديّةِ؛ فهي طاقةٌ نحصلُ عليها من مصادرَ طبيعيّةٍ تتجدّدُ باستمرارٍ، مثل الشمسِ والرياحِ والمياه.", "وتتميّزُ هذه المصادرُ بأنّها أقلُّ إسهامًا في انبعاثِ الغازاتِ المسبّبةِ للاحتباسِ الحراريِّ مقارنةً بالوقودِ الأحفوريِّ، مثل الفحمِ والنفطِ والغازِ الطبيعيِّ، الذي يؤدّي احتراقُه إلى زيادةِ تلوّثِ الهواءِ وارتفاعِ درجاتِ الحرارة.", "وتُعدّ الطاقةُ الشمسيّةُ من أبرزِ أنواعِ الطاقةِ المتجدّدةِ؛ إذ يمكنُ الاستفادةُ من أشعّةِ الشمسِ في توليدِ الكهرباءِ وتسخينِ المياهِ، باستخدامِ تقنيّاتٍ وأجهزةٍ متخصّصة. كما تُستخدمُ طاقةُ الرياحِ في تشغيلِ التوربيناتِ التي تنتجُ الكهرباءَ، بينما تستفيدُ محطّاتُ الطاقةِ الكهرومائيّةِ من حركةِ المياهِ في توليدِ الطاقة.", "وتسعى دولةُ الإماراتِ العربيّةِ المتّحدةِ إلى دعمِ مشروعاتِ الطاقةِ النظيفةِ، والاستثمارِ في التقنيّاتِ الحديثةِ التي تساعدُ على تحقيقِ التنميةِ المستدامة. ومن الأمثلةِ على ذلك مجمّعُ محمّد بن راشد آل مكتوم للطاقةِ الشمسيّةِ في دبي، الذي يُعدّ من المشروعاتِ المهمّةِ في مجالِ الطاقةِ النظيفة.", "ولا تقتصرُ مسؤوليّةُ حمايةِ البيئةِ على الحكوماتِ والمؤسّساتِ؛ بل تشملُ الأفرادَ أيضًا، من خلالِ ترشيدِ استهلاكِ الكهرباءِ والمياهِ، واستخدامِ وسائلِ النقلِ المناسبةِ، ونشرِ الوعيِ بأهمّيّةِ المحافظةِ على المواردِ الطبيعيّة.", "إنّ التحوّلَ إلى الطاقةِ المتجدّدةِ خطوةٌ مهمّةٌ نحو مستقبلٍ أكثرَ استدامةً، يحافظُ على البيئةِ ويضمنُ للأجيالِ القادمةِ فرصًا أفضلَ للحياة."], "qs": [{"q": "ما الفكرة الرئيسة للنص؟", "o": ["أهمية الطاقة المتجددة في حماية البيئة وتحقيق التنمية المستدامة", "أنواع الوقود الأحفوري فقط", "تاريخ وسائل النقل الحديثة", "أهمية الصناعات التقليدية"], "a": 0, "e": ""}, {"q": "ما المقصود بالطاقة المتجددة وفق النص؟", "o": ["الطاقة الناتجة عن احتراق الفحم", "الطاقة المستمدة من مصادر طبيعية تتجدد باستمرار", "الطاقة الناتجة عن حرق النفط فقط", "الطاقة التي لا يمكن استخدامها في الحياة اليومية"], "a": 1, "e": ""}, {"q": "أيٌّ مما يأتي يُعدّ مصدرًا للطاقة المتجددة؟", "o": ["الفحم", "النفط", "الرياح", "الغاز الطبيعي"], "a": 2, "e": ""}, {"q": "ما الاستخدام الرئيس للطاقة الشمسية الذي ورد في النص؟", "o": ["توليد الكهرباء وتسخين المياه", "صناعة الوقود الأحفوري", "استخراج المعادن من الأرض", "إنتاج الفحم"], "a": 0, "e": ""}, {"q": "لماذا يُعدّ الوقود الأحفوري من أسباب التلوث البيئي؟", "o": ["لأنه لا يحتاج إلى احتراق", "لأن احتراقه يؤدي إلى زيادة انبعاث الغازات الملوثة", "لأنه يعتمد على طاقة الرياح", "لأنه يحافظ على درجات الحرارة"], "a": 1, "e": ""}, {"q": "أيّ المشروعات الآتية ورد ذكره في النص بوصفه مشروعًا للطاقة النظيفة في الإمارات؟", "o": ["متحف المستقبل", "مجمع محمد بن راشد آل مكتوم للطاقة الشمسية", "مطار دبي الدولي", "برج خليفة"], "a": 1, "e": ""}, {"q": "أيٌّ مما يأتي يُعدّ من مسؤوليات الأفراد في حماية البيئة؟", "o": ["زيادة استهلاك الكهرباء", "الإسراف في استخدام المياه", "ترشيد استهلاك الكهرباء والمياه", "إهمال الموارد الطبيعية"], "a": 2, "e": ""}, {"q": "ما المعلومة الرقمية الصحيحة التي وردت في النص؟", "o": ["ذُكرت نسبة محددة لإنتاج الطاقة الشمسية", "ذُكر عدد محطات الطاقة في الإمارات", "لم يرد في النص رقم محدد أو إحصائية رقمية", "ذُكرت مساحة مجمع الطاقة الشمسية"], "a": 2, "e": ""}, {"q": "ما الغرض من ذكر مجمع محمد بن راشد آل مكتوم للطاقة الشمسية؟", "o": ["تقديم مثال واقعي على مشروعات الطاقة النظيفة في الإمارات", "المقارنة بين المباني السكنية", "وصف أحد المعالم السياحية", "توضيح أنواع الوقود الأحفوري"], "a": 0, "e": ""}, {"q": "أيّ فقرة من النص تضمّنت الحديث عن مسؤولية الأفراد في حماية البيئة؟", "o": ["الفقرة الأولى", "الفقرة الثانية", "الفقرة الرابعة", "الفقرة الخامسة"], "a": 3, "e": "الفقرة الخامسة تبدأ بـ«ولا تقتصر مسؤولية حماية البيئة...»."}]}}]};
+const AUDIO_IDS = "11xssthpagu 15eh5w6jqar 1c701qcngh 1cnk4pawcux 1eaqrwnahvp 1i9hpguhko2 1jx7hnmepxc 1n65tjwmphz 1samky9toob 1th7tf39jqs 1xvyjl9l2di 1y2fuuqflyw 20a4cjhghr8 2b09kfbw8iv 2e0qe4icve6 3ojbnygfdh 582hg3odsm 5x1rltmulm 6tpq1edyhf 9afalqkfvx aqyuy12wt4 djwi49wwhn hjlbcl8hgz iaaabxd3sb jqrbyyguh5 opm8ulk3mj qja2lffogh rot6bnye1p vm1e75k22p w4gwxytd45";
+</script>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LET = ['A', 'B', 'C', 'D'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- storage ---------- */
+const KEY = 'yousef-arabic-eot1';
+const S = (() => { let o; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { o = {}; }
+  o.xp = o.xp || 0; o.best = o.best || {}; o.wrong = o.wrong || {}; o.seen = o.seen || {}; o.mock = o.mock || null; return o; })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- toast / fx ---------- */
+let tT; function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => t.style.display = 'none', ms); }
+let actx;
+function beep(ok) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); (ok ? [660, 880] : [240, 190]).forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f; o.connect(g); g.connect(actx.destination); const t = actx.currentTime + i * .11; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .18); o.start(t); o.stop(t + .2); }); } catch (e) {} }
+function floatXP(n, el) { const r = el ? el.getBoundingClientRect() : {left: innerWidth / 2, top: innerHeight / 2, width: 0}; const f = document.createElement('div'); f.className = 'xpf'; f.textContent = '+' + n + ' XP'; f.style.left = (r.left + r.width / 2 - 30) + 'px'; f.style.top = (r.top - 8) + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); }
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#confetti'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const C = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#f78c6b', '#9b5de5'];
+  const P = Array.from({length: 150}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 220, y: innerHeight / 3, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 4, s: Math.random() * 8 + 4, c: C[Math.random() * 6 | 0], r: Math.random() * 6, vr: (Math.random() - .5) * .3}));
+  let t = 0; (function st() { cx.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }); if (++t < 120) requestAnimationFrame(st); else cx.clearRect(0, 0, cv.width, cv.height); })();
+}
+function celebrate(e, title, sub, say) {
+  const d = document.createElement('div'); d.className = 'cele';
+  d.innerHTML = `<div class="box"><div class="e">${e}</div><h3 style="font-size:24px;margin:8px 0 4px">${title}</h3><div>${sub}</div><button class="btn gold" style="margin-top:16px">يلّا نكمل 💪</button></div>`;
+  document.body.appendChild(d); confetti(); if (say) narrate(say);
+  const close = () => d.remove(); $('button', d).onclick = close; d.onclick = e => { if (e.target === d) close(); };
+}
+
+/* ---------- XP & levels ---------- */
+const LEVELS = [0, 80, 200, 380, 600, 880, 1200, 1600, 2100, 2700];
+const lvlOf = xp => { let i = 0; LEVELS.forEach((v, j) => { if (xp >= v) i = j; }); return i; };
+function addXP(n, el) {
+  const b = lvlOf(S.xp); S.xp += n; save(); floatXP(n, el); ui();
+  const a = lvlOf(S.xp); if (a > b) setTimeout(() => celebrate('🚀', `المستوى ${a + 1}!`, 'ارتفع مستواك، استمر يا بطل!', 'رائع يا يوسف! ارتفع مستواك.'), 600);
+}
+function ui() {
+  const i = lvlOf(S.xp), lo = LEVELS[i], hi = LEVELS[i + 1] || (lo + 600);
+  $('#lvl').textContent = '⭐ ' + (i + 1); $('#xpn').textContent = S.xp + ' XP'; $('#xpbar').style.width = Math.min(100, 100 * (S.xp - lo) / (hi - lo)) + '%';
+}
+const starsOf = n => { const b = S.best[n] || 0; return b >= 100 ? 3 : b >= 80 ? 2 : b >= 50 ? 1 : 0; };
+const starHTML = k => '★'.repeat(k) + `<span class="off">${'★'.repeat(3 - k)}</span>`;
+
+/* ---------- audio: recorded Fenrir clips, device voice as fallback ---------- */
+const AUDIO_SET = new Set(AUDIO_IDS.split(' ').filter(Boolean));
+const CLIP = new Audio(); CLIP.preload = 'auto';
+function clipId(lang, txt) { const str = lang + '|' + txt; let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+const clean = t => String(t).replace(/\p{Extended_Pictographic}/gu, '').replace(/[️‍]/g, '').replace(/\s+/g, ' ').trim();
+let tok = 0;
+function stopAudio() { tok++; try { CLIP.pause(); } catch (e) {} if ('speechSynthesis' in window) speechSynthesis.cancel(); $$('.spk.playing').forEach(b => b.classList.remove('playing')); }
+function narrate(text, btn) {
+  stopAudio(); const my = tok; const txt = clean(text); if (!txt) return;
+  if (btn) btn.classList.add('playing');
+  const done = () => { if (my === tok && btn) btn.classList.remove('playing'); };
+  const id = clipId('ar', txt);
+  if (AUDIO_SET.has(id)) {
+    CLIP.onended = done; CLIP.onerror = () => { done(); fallback(); }; CLIP.src = 'audio/' + id + '.mp3';
+    const p = CLIP.play(); if (p && p.catch) p.catch(() => { done(); toast('اضغط مرة أخرى لتشغيل الصوت 🔊'); });
+    return;
+  }
+  fallback();
+  function fallback() { if (!('speechSynthesis' in window)) return done(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(v => /^ar/i.test(v.lang)); if (v) u.voice = v; u.onend = done; u.onerror = done; speechSynthesis.speak(u); }
+}
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-narr]'); if (n) { e.stopPropagation(); if (n.classList.contains('playing')) return stopAudio(); const el = document.getElementById(n.dataset.narr); narrate(el ? el.textContent : n.dataset.narr, n); return; }
+});
+$('#stopBtn').onclick = stopAudio;
+const PRAISE = ['أحسنت يا يوسف!', 'ممتاز! إجابة صحيحة.', 'رائع، استمر هكذا!', 'برافو يا بطل!', 'صحيح، أنت تتحسن بسرعة!'];
+const TRY = ['لا بأس، اقرأ الحل وستفهمها.', 'قريب! راجع الخطوات في الحل.', 'الخطأ جزء من التعلم، انظر إلى الحل.'];
+
+/* ---------- navigation ---------- */
+function go(v) { stopAudio(); $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v)); scrollTo({top: 0, behavior: 'smooth'}); if (v === 'home') renderHome(); if (v === 'review') renderReview(); }
+$$('.tabs button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+/* ---------- HOME ---------- */
+/* ---------- Arabic practice: data helpers ---------- */
+const AR = ['أ', 'ب', 'ج', 'د'];
+const SECS = {
+  poem: {ic: '🎵', name: 'النص الشعري', sub: 'الأسئلة 1–5', kind: 'الأبيات'},
+  lang: {ic: '✏️', name: 'المهارات اللغوية', sub: 'التمييز · الحال · نصب المضارع · التشبيه', kind: 'الفقرة'},
+  story: {ic: '📖', name: 'النص السردي', sub: 'الأسئلة 14–23', kind: 'القصة'},
+  info: {ic: '📰', name: 'النص المعلوماتي', sub: 'الأسئلة 24–33', kind: 'النص'}
+};
+const ORDER = ['poem', 'lang', 'story', 'info'];
+const EX = DATA.exams;
+const sid = (n, s) => n + '-' + s;
+ORDER.forEach(s => EX.forEach(e => e[s].qs.forEach((q, k) => { q.id = `${e.n}-${s}-${k}`; q.n = e.n; q.s = s; })));
+const ALLQ = EX.flatMap(e => ORDER.flatMap(s => e[s].qs));
+const QBY = Object.fromEntries(ALLQ.map(q => [q.id, q]));
+const passageSpeech = (e, s) => { const p = e[s]; if (s === 'poem') return p.title + '. ' + p.lines.map(l => l[0] + '، ' + l[1] + '.').join(' '); if (s === 'lang') return p.text; return p.title + '. ' + p.text.join(' '); };
+
+/* ---------- passage rendering ---------- */
+function passageHTML(e, s, open = true) {
+  const p = e[s], sp = `<button class="spk" data-say="${e.n}|${s}">🔊 اسمع ${SECS[s].kind}</button>`;
+  let inner;
+  if (s === 'poem') inner = `<h3>${p.title}</h3><div class="poem">${p.lines.map(l => `<div class="v"><span>${l[0]}</span><i>✦</i><span>${l[1]}</span></div>`).join('')}</div>`;
+  else if (s === 'lang') inner = `<h3>اقرأ الفقرة الآتية</h3><p>${p.text}</p>${p.note ? `<div class="lang-note">ملاحظة: ${p.note}</div>` : ''}`;
+  else inner = `<h3>${p.title}</h3>${p.text.map((t, i) => `<p><span class="pn">${i + 1}</span>${t}</p>`).join('')}`;
+  return `<details class="passage pwrap" id="passage" ${open ? 'open' : ''}><summary>📖 ${SECS[s].kind}: ${s === 'lang' ? 'المهارات اللغوية' : p.title} <span class="mut" style="font-size:14px;font-weight:500">(اضغط للإظهار أو الإخفاء)</span></summary><div class="row" style="margin:6px 0 4px">${sp}</div>${inner}</details>`;
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-say]'); if (!b) return;
+  if (b.classList.contains('playing')) return stopAudio();
+  const [n, s] = b.dataset.say.split('|'); narrate(passageSpeech(EX[n - 1], s), b);
+});
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-sec]'); if (b) openSec(+b.dataset.n, b.dataset.sec); });
+
+/* ---------- progress ---------- */
+const starsOfS = id => { const b = S.best[id] || 0; return b >= 100 ? 3 : b >= 80 ? 2 : b >= 50 ? 1 : 0; };
+function renderHome() {
+  ui();
+  const ids = EX.flatMap(e => ORDER.map(s => sid(e.n, s)));
+  const done = ids.filter(i => starsOfS(i) >= 2).length, stars = ids.reduce((a, i) => a + starsOfS(i), 0), pct = Math.round(100 * done / ids.length);
+  $('#ringAll').style.setProperty('--p', pct); $('#ringTxt').textContent = pct + '%';
+  $('#doneTxt').textContent = done + ' / ' + ids.length; $('#starTxt').textContent = stars + ' / ' + ids.length * 3;
+  $('#mockTxt').textContent = S.mock ? S.mock + ' / 20' : '—';
+  $('#exams').innerHTML = EX.map(e => {
+    const d = ORDER.filter(s => starsOfS(sid(e.n, s)) >= 2).length;
+    return `<div class="exam" style="--c:${e.color}"><div class="exam-h"><div class="badge" style="background:${e.color}">${e.n}</div><div><span class="mut" style="font-size:14px">محاكاة الاختبار الوزاري</span><h2 style="margin:0">الاختبار التدريبي ${e.n}</h2></div><span class="sp"></span><span class="mut" style="font-size:14px">${d}/4</span><div class="prog"><i style="width:${25 * d}%;background:${e.color}"></i></div></div>
+    <div class="secs">${ORDER.map(s => { const id = sid(e.n, s), st = starsOfS(id); return `<button class="sec ${st >= 2 ? 'done' : ''}" style="--c:${e.color}" data-sec="${s}" data-n="${e.n}"><span class="ic">${SECS[s].ic}</span><b>${SECS[s].name}</b><small>${s === 'lang' ? SECS[s].sub : '«' + e[s].title + '»'}</small><div class="meta"><span class="stars">${starHTML(st)}</span><span>${e[s].qs.length} أسئلة</span></div></button>`; }).join('')}</div></div>`;
+  }).join('');
+}
+$('#goNext').onclick = () => { for (const e of EX) for (const s of ORDER) if (starsOfS(sid(e.n, s)) < 2) return openSec(e.n, s); openSec(1, 'poem'); };
+
+/* ---------- section practice ---------- */
+function openSec(n, s) {
+  const e = EX[n - 1]; S.seen[sid(n, s)] = 1; save();
+  $('#tabSec').classList.remove('hidden'); $('#tabSec').textContent = SECS[s].ic + ' ' + SECS[s].name + ' ' + n;
+  go('sec'); $('#tabSec').setAttribute('aria-selected', 'true');
+  const i = ORDER.indexOf(s), prev = i ? [n, ORDER[i - 1]] : n > 1 ? [n - 1, 'info'] : null, next = i < 3 ? [n, ORDER[i + 1]] : n < 4 ? [n + 1, 'poem'] : null;
+  const body = $('#secBody'); body.style.setProperty('--c', e.color);
+  body.innerHTML = `<div class="crumb"><button class="btn ghost sm" id="backHome">→ الاختبارات</button><span class="mut">الاختبار التدريبي ${n}</span></div>
+    <div class="thead" style="--c:${e.color}"><div class="bign">${SECS[s].ic}</div><div style="flex:1;min-width:200px"><h2>${SECS[s].name}</h2><div class="goal">${s === 'lang' ? SECS[s].sub : '«' + e[s].title + '» · ' + SECS[s].sub}</div></div><div class="stars" style="font-size:22px">${starHTML(starsOfS(sid(n, s)))}</div></div>
+    ${passageHTML(e, s)}<div id="pracBox"></div>
+    <div class="row" style="margin-top:22px">${prev ? `<button class="btn ghost sm" data-sec="${prev[1]}" data-n="${prev[0]}">→ ${SECS[prev[1]].name} ${prev[0]}</button>` : ''}<span class="sp"></span>${next ? `<button class="btn ghost sm" data-sec="${next[1]}" data-n="${next[0]}">${SECS[next[1]].name} ${next[0]} ←</button>` : ''}</div>
+    <button class="reread" id="reread">📖 النص</button>`;
+  $('#backHome').onclick = () => go('home');
+  $('#reread').onclick = () => { const p = $('#passage'); p.open = true; p.scrollIntoView({behavior: 'smooth'}); };
+  practice($('#pracBox'), e[s].qs, {id: sid(n, s), color: e.color, label: SECS[s].name + ' ' + n, next});
+}
+function qcardHTML(q, k, total, color, tag) {
+  return `<div class="qcard" style="--c:${color}"><div class="row" style="margin-bottom:6px"><span class="qid">السؤال ${k + 1} من ${total}</span><span class="sp"></span>${tag ? `<span class="chip">${tag}</span>` : ''}</div>
+    <div class="stem">${q.q}</div><div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}"><span class="L">${AR[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fb"></div>`;
+}
+function markOpts(card, q, pick) {
+  $$('.opt', card).forEach(o => { o.disabled = true; const j = +o.dataset.j; if (j === q.a) o.classList.add('right'); else if (j === pick) o.classList.add('wrong'); });
+  const ok = pick === q.a, fb = $('.fb', card);
+  fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `<b>${ok ? '✅ ' + PRAISE[Math.random() * PRAISE.length | 0] : '❌ الإجابة الصحيحة: ' + AR[q.a] + ') ' + q.o[q.a]}</b>${q.e ? `<div class="sol">${q.e}</div>` : ''}`;
+  card.classList.remove('card-ok', 'card-no'); void card.offsetWidth; card.classList.add(ok ? 'card-ok' : 'card-no');
+}
+function practice(box, qs, ctx) {
+  let i = 0; const res = qs.map(() => null), pick = qs.map(() => -1);
+  const draw = () => {
+    if (i >= qs.length) return finish();
+    const q = qs[i];
+    box.innerHTML = `<div class="pbar">${qs.map((x, k) => `<button class="${k === i ? 'cur ' : ''}${res[k] === true ? 'ok' : res[k] === false ? 'no' : ''}" data-k="${k}">${k + 1}</button>`).join('')}</div>` +
+      qcardHTML(q, i, qs.length, ctx.color, ctx.tag ? ctx.tag(q) : '') +
+      `<div class="qnav"><button class="btn ghost sm" id="qPrev" ${i ? '' : 'disabled'}>→ السابق</button><span class="sp"></span><button class="btn sm" id="qNext">${i === qs.length - 1 ? 'النتيجة 🏁' : 'التالي ←'}</button></div></div>`;
+    const card = $('.qcard', box);
+    $$('.pbar button', box).forEach(b => b.onclick = () => { i = +b.dataset.k; draw(); });
+    $('#qPrev', box).onclick = () => { i--; draw(); };
+    $('#qNext', box).onclick = () => { i++; draw(); };
+    if (res[i] !== null) { markOpts(card, q, pick[i]); card.classList.remove('card-ok', 'card-no'); return; }
+    $$('.opt', card).forEach(o => o.onclick = () => {
+      const j = +o.dataset.j, ok = j === q.a; res[i] = ok; pick[i] = j; beep(ok);
+      if (ok) { addXP(10, o); if (S.wrong[q.id]) { delete S.wrong[q.id]; save(); } } else { o.classList.add('shake'); S.wrong[q.id] = 1; save(); }
+      markOpts(card, q, j);
+      if (ok && Math.random() < .35) narrate(PRAISE[Math.random() * PRAISE.length | 0]);
+      if (!ok && Math.random() < .5) narrate(TRY[Math.random() * TRY.length | 0]);
+      $$('.pbar button', box)[i].className = 'cur ' + (ok ? 'ok' : 'no');
+    });
+  };
+  const finish = () => {
+    const ans = res.filter(x => x !== null).length, sc = res.filter(x => x).length, pct = Math.round(100 * sc / qs.length);
+    if (ctx.id) scoreSec(ctx.id, ctx.label, pct);
+    box.innerHTML = `<div class="result"><div class="big">${sc} / ${qs.length}</div><div>${ans < qs.length ? `أجبت عن ${ans} من ${qs.length}. ` : ''}${pct === 100 ? 'علامة كاملة! 🌟' : pct >= 80 ? 'ممتاز، أنت جاهز تقريباً في هذا القسم 💪' : 'اقرأ النص مرة أخرى ثم أعد المحاولة، ستتحسن 👍'}</div>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold sm" id="again">🔁 أعد المحاولة</button>${ctx.next ? `<button class="btn sm" style="background:#fff;color:#13203f" data-sec="${ctx.next[1]}" data-n="${ctx.next[0]}">التالي: ${SECS[ctx.next[1]].name} ${ctx.next[0]} ←</button>` : ''}</div></div>`;
+    $('#again', box).onclick = () => practice(box, qs, ctx);
+  };
+  draw();
+}
+function scoreSec(id, label, pct) {
+  const before = starsOfS(id); if ((S.best[id] || 0) < pct) { S.best[id] = pct; save(); } const after = starsOfS(id);
+  if (pct === 100 && before < 3) { addXP(30); setTimeout(() => celebrate('🌟', 'علامة كاملة!', `أنهيت ${label} بلا أخطاء. +30 XP`, 'ممتاز يا يوسف! علامة كاملة.'), 300); }
+  else if (after > before) setTimeout(() => celebrate('⭐', 'نجمة جديدة!', `حصلت على ${after} من 3 نجوم في ${label}`, 'رائع! حصلت على نجمة جديدة.'), 300);
+}
+
+/* ---------- quick challenge (mixed 20) ---------- */
+$('#mockStart').onclick = () => {
+  $('#mockIntro').classList.add('hidden'); const body = $('#mockBody');
+  const pool = shuffle(ALLQ), qs = []; const per = {poem: 3, lang: 5, story: 6, info: 6};
+  ORDER.forEach(s => qs.push(...pool.filter(q => q.s === s).slice(0, per[s])));
+  const order = shuffle(qs); let sc = 0, done = 0;
+  body.innerHTML = `<div class="card row" style="position:sticky;top:112px;z-index:5;margin-bottom:14px"><b>🏆 التحدي السريع</b><span class="sp"></span><span class="chip" id="mScore">✅ 0 · ❌ 0</span><span class="chip" id="mCount">0 / 20</span></div>` +
+    order.map((q, k) => { const e = EX[q.n - 1]; return `<div class="mq" data-k="${k}">${qcardHTML(q, k, 20, e.color, `${SECS[q.s].ic} ${SECS[q.s].name} · اختبار ${q.n}`)}<details class="passage pwrap" style="margin:10px 0 0"><summary>📖 اعرض ${SECS[q.s].kind}</summary>${passageHTML(e, q.s).replace(/^<details[^>]*>[\s\S]*?<\/summary>/, '').replace(/<\/details>$/, '')}</details></div></div>`; }).join('') + `<div id="mRes"></div>`;
+  $$('.mq', body).forEach(w => { const q = order[+w.dataset.k], card = $('.qcard', w);
+    $$('.opt', card).forEach(o => o.onclick = () => { if (card.dataset.locked) return; card.dataset.locked = 1; const j = +o.dataset.j, ok = j === q.a; beep(ok); done++;
+      if (ok) { sc++; addXP(5, o); delete S.wrong[q.id]; } else { o.classList.add('shake'); S.wrong[q.id] = 1; } save();
+      markOpts(card, q, j);
+      $('#mScore').textContent = `✅ ${sc} · ❌ ${done - sc}`; $('#mCount').textContent = done + ' / 20';
+      if (done === 20) { if (!S.mock || sc > S.mock) { S.mock = sc; save(); }
+        $('#mRes').innerHTML = `<div class="result"><div class="big">${sc} / 20</div><div>${sc >= 18 ? 'ممتاز! أنت جاهز للاختبار 🏆' : sc >= 14 ? 'جيد جداً! راجع «أخطائي» 💪' : 'بداية جيدة، راجع الأقسام ثم أعد التحدي 👍'}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn gold sm" id="mAgain">🔁 تحدٍّ جديد</button></div></div>`;
+        $('#mAgain').onclick = () => { $('#mockStart').click(); scrollTo({top: 0}); }; $('#mRes').scrollIntoView({behavior: 'smooth'});
+        if (sc >= 18) celebrate('🏆', 'أنت جاهز!', `${sc} من 20 في التحدي السريع`, 'ممتاز يا يوسف، أنت جاهز للامتحان!'); } }); });
+};
+
+/* ---------- mistakes ---------- */
+function renderReview() {
+  const ids = Object.keys(S.wrong).filter(id => QBY[id]), body = $('#reviewBody');
+  if (!ids.length) { body.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:56px">🎯</div><h2>لا توجد أخطاء محفوظة</h2><p class="mut">أي سؤال تخطئ فيه يظهر هنا لتعيد حلّه. عندما تحلّه صح يختفي من القائمة.</p><button class="btn gold" onclick="go('home')">إلى الاختبارات</button></div>`; return; }
+  const groups = {}; ids.forEach(id => { const q = QBY[id], g = sid(q.n, q.s); (groups[g] = groups[g] || []).push(q); });
+  body.innerHTML = `<div class="card"><h2>🔁 أخطائي (${ids.length})</h2><p class="mut">اختر قسماً لتعيد حلّ ما أخطأت فيه. عندما تحلّ السؤال صح يُحذف من هنا.</p><div class="topic-res">${Object.entries(groups).map(([g, qs]) => { const [n, s] = g.split('-'); return `<button class="no" data-rv="${g}">${SECS[s].ic} ${SECS[s].name} ${n} (${qs.length})</button>`; }).join('')}</div></div><div id="rvBox" style="margin-top:16px"></div>`;
+  $$('[data-rv]', body).forEach(b => b.onclick = () => { const [n, s] = b.dataset.rv.split('-'), e = EX[n - 1], box = $('#rvBox');
+    box.innerHTML = passageHTML(e, s, false) + '<div id="rvP"></div>'; box.style.setProperty('--c', e.color);
+    practice($('#rvP'), groups[b.dataset.rv], {color: e.color}); box.scrollIntoView({behavior: 'smooth'}); });
+}
+
+renderHome();
+
+</script>
+</body>
+</html>
