@@ -1,0 +1,643 @@
+1
+00:00:00,350 --> 00:00:01,899
+Where is the best plan
+
+2
+00:00:01,899 --> 00:00:03,448
+hiding in a linear program?
+
+3
+00:00:03,768 --> 00:00:06,984
+Not in the middle, and not somewhere random.
+
+4
+00:00:07,304 --> 00:00:09,338
+It always sits at a
+
+5
+00:00:09,338 --> 00:00:11,372
+corner of the feasible region.
+
+6
+00:00:11,692 --> 00:00:13,591
+Today you will see why, with nothing
+
+7
+00:00:13,591 --> 00:00:15,219
+but a ruler and a pencil.
+
+8
+00:00:16,069 --> 00:00:18,853
+Welcome to Optimization for Engineering,
+
+9
+00:00:18,853 --> 00:00:21,638
+with Doctor Mohammad Al Bataineh.
+
+10
+00:00:21,958 --> 00:00:24,766
+This is episode twelve: the
+
+11
+00:00:24,766 --> 00:00:27,573
+graphical method for linear programming.
+
+12
+00:00:28,423 --> 00:00:31,155
+First, last episode's challenge: the
+
+13
+00:00:31,155 --> 00:00:33,887
+cheapest diet from two foods.
+
+14
+00:00:34,207 --> 00:00:36,710
+Food A costs two and food
+
+15
+00:00:36,710 --> 00:00:39,213
+B costs three, so we minimize
+
+16
+00:00:39,213 --> 00:00:41,299
+two A plus three B.
+
+17
+00:00:41,619 --> 00:00:44,912
+Protein needs three A plus B to be
+
+18
+00:00:44,912 --> 00:00:48,205
+at least nine, and fiber needs A plus
+
+19
+00:00:48,205 --> 00:00:51,086
+three B to be at least nine.
+
+20
+00:00:51,406 --> 00:00:54,132
+Both constraints say at least, so the
+
+21
+00:00:54,132 --> 00:00:56,858
+allowed region lies above both lines, and
+
+22
+00:00:56,858 --> 00:00:59,194
+it is open to the top.
+
+23
+00:00:59,514 --> 00:01:02,649
+Check the three corners: twenty seven,
+
+24
+00:01:02,649 --> 00:01:05,783
+eighteen, and eleven and a quarter.
+
+25
+00:01:06,103 --> 00:01:08,439
+The cheapest is two and a quarter
+
+26
+00:01:08,439 --> 00:01:10,776
+of each food, for a cost of
+
+27
+00:01:10,776 --> 00:01:13,112
+eleven and a quarter. And notice: the
+
+28
+00:01:13,112 --> 00:01:14,781
+answer sits at a corner.
+
+29
+00:01:15,631 --> 00:01:19,526
+The graphical method works for any linear
+
+30
+00:01:19,526 --> 00:01:23,422
+program with two variables, in four steps.
+
+31
+00:01:23,742 --> 00:01:26,421
+Step one: turn each inequality into
+
+32
+00:01:26,421 --> 00:01:29,100
+an equation, and draw its line.
+
+33
+00:01:29,420 --> 00:01:33,007
+Step two: keep the allowed side of every
+
+34
+00:01:33,007 --> 00:01:36,145
+line. What survives is the feasible region.
+
+35
+00:01:36,465 --> 00:01:39,792
+Step three: draw a line of equal objective
+
+36
+00:01:39,792 --> 00:01:43,118
+value, and slide it in the improving direction.
+
+37
+00:01:43,438 --> 00:01:46,488
+Step four: the last point of the region
+
+38
+00:01:46,488 --> 00:01:49,157
+that the line touches is the optimum.
+
+39
+00:01:50,007 --> 00:01:52,691
+Let's solve a real looking problem: a
+
+40
+00:01:52,691 --> 00:01:54,992
+date farm deciding what to plant.
+
+41
+00:01:55,312 --> 00:01:57,572
+Let x be the hectares of date
+
+42
+00:01:57,572 --> 00:01:59,831
+palms, and y the hectares of vegetables.
+
+43
+00:02:00,151 --> 00:02:02,943
+A hectare of dates earns forty thousand dirhams,
+
+44
+00:02:02,943 --> 00:02:05,734
+and a hectare of vegetables thirty thousand, so
+
+45
+00:02:05,734 --> 00:02:08,177
+we maximize forty x plus thirty y.
+
+46
+00:02:08,497 --> 00:02:13,048
+Land: x plus y cannot exceed twelve hectares.
+
+47
+00:02:13,368 --> 00:02:17,342
+Water: dates need two units per hectare and
+
+48
+00:02:17,342 --> 00:02:20,820
+vegetables need one, with sixteen units available.
+
+49
+00:02:21,140 --> 00:02:23,696
+And of course, no negative
+
+50
+00:02:23,696 --> 00:02:26,253
+hectares. These numbers are illustrative.
+
+51
+00:02:27,103 --> 00:02:30,225
+Draw the land line: x plus y equals
+
+52
+00:02:30,225 --> 00:02:32,956
+twelve. We keep the side below it.
+
+53
+00:02:33,276 --> 00:02:35,780
+Then the water line: two x
+
+54
+00:02:35,780 --> 00:02:38,283
+plus y equals sixteen. Again, we
+
+55
+00:02:38,283 --> 00:02:40,369
+keep the side below it.
+
+56
+00:02:40,689 --> 00:02:42,620
+Together with the axes, they cut
+
+57
+00:02:42,620 --> 00:02:44,551
+out a polygon with four corners.
+
+58
+00:02:44,871 --> 00:02:48,123
+Now slide the profit line upward. Each
+
+59
+00:02:48,123 --> 00:02:51,375
+position is a line of equal profit,
+
+60
+00:02:51,375 --> 00:02:53,697
+and they are all parallel.
+
+61
+00:02:54,017 --> 00:02:56,798
+The last point it touches is
+
+62
+00:02:56,798 --> 00:02:59,579
+the corner four, eight: four hectares
+
+63
+00:02:59,579 --> 00:03:02,360
+of dates and eight of vegetables.
+
+64
+00:03:02,680 --> 00:03:04,254
+The profit is four hundred
+
+65
+00:03:04,254 --> 00:03:05,514
+thousand dirhams per season.
+
+66
+00:03:06,364 --> 00:03:07,951
+This is no accident. It
+
+67
+00:03:07,951 --> 00:03:09,538
+is the corner point theorem.
+
+68
+00:03:09,858 --> 00:03:12,615
+The objective is linear, so it keeps improving
+
+69
+00:03:12,615 --> 00:03:15,371
+in one direction, until it hits the boundary.
+
+70
+00:03:15,691 --> 00:03:18,514
+So if a linear program has an
+
+71
+00:03:18,514 --> 00:03:21,336
+optimum, at least one optimum sits at
+
+72
+00:03:21,336 --> 00:03:23,756
+a corner of the feasible region.
+
+73
+00:03:24,076 --> 00:03:26,184
+Instead of infinitely many points,
+
+74
+00:03:26,184 --> 00:03:28,293
+we only test the corners.
+
+75
+00:03:28,613 --> 00:03:31,097
+Zero, three hundred twenty, four
+
+76
+00:03:31,097 --> 00:03:33,580
+hundred, and three hundred sixty.
+
+77
+00:03:33,900 --> 00:03:36,873
+The winner is the corner four, eight,
+
+78
+00:03:36,873 --> 00:03:39,420
+exactly what the sliding line found.
+
+79
+00:03:40,270 --> 00:03:43,465
+Now the special cases that exams
+
+80
+00:03:43,465 --> 00:03:46,127
+love. First: an unbounded problem.
+
+81
+00:03:46,447 --> 00:03:49,744
+Maximize x plus y, with x minus
+
+82
+00:03:49,744 --> 00:03:53,040
+y at most two. The region is
+
+83
+00:03:53,040 --> 00:03:56,336
+open, and the objective line slides forever.
+
+84
+00:03:56,656 --> 00:03:59,445
+There is no optimum. In practice, this
+
+85
+00:03:59,445 --> 00:04:01,835
+usually means you forgot a constraint.
+
+86
+00:04:02,685 --> 00:04:04,733
+Second: a problem with no
+
+87
+00:04:04,733 --> 00:04:06,371
+feasible point at all.
+
+88
+00:04:06,691 --> 00:04:10,257
+Ask for x plus y at most
+
+89
+00:04:10,257 --> 00:04:13,823
+two, and also at least five. The
+
+90
+00:04:13,823 --> 00:04:16,371
+two allowed sides never meet.
+
+91
+00:04:16,691 --> 00:04:19,240
+The feasible region is empty, so
+
+92
+00:04:19,240 --> 00:04:21,789
+there is nothing to optimize. Check
+
+93
+00:04:21,789 --> 00:04:23,914
+your data and your units.
+
+94
+00:04:24,764 --> 00:04:27,564
+Third: multiple optima. Change the
+
+95
+00:04:27,564 --> 00:04:29,804
+vegetable profit to twenty.
+
+96
+00:04:30,124 --> 00:04:32,373
+Now the profit line is parallel
+
+97
+00:04:32,373 --> 00:04:34,621
+to the water line, so it
+
+98
+00:04:34,621 --> 00:04:36,869
+touches a whole edge at once.
+
+99
+00:04:37,189 --> 00:04:40,042
+Both corners, and every point between them,
+
+100
+00:04:40,042 --> 00:04:42,894
+give the same profit: three hundred twenty.
+
+101
+00:04:43,214 --> 00:04:45,943
+The theorem still holds: a corner
+
+102
+00:04:45,943 --> 00:04:48,673
+is optimal, it just has company.
+
+103
+00:04:49,523 --> 00:04:51,123
+Now the exam trap.
+
+104
+00:04:51,443 --> 00:04:54,410
+A student finds where the water line
+
+105
+00:04:54,410 --> 00:04:57,377
+meets the y axis, at zero, sixteen,
+
+106
+00:04:57,377 --> 00:05:00,343
+and gets a profit of four hundred
+
+107
+00:05:00,343 --> 00:05:02,462
+eighty. Better than our answer?
+
+108
+00:05:02,782 --> 00:05:05,598
+No. That point needs sixteen hectares,
+
+109
+00:05:05,598 --> 00:05:08,415
+but the farm has only twelve.
+
+110
+00:05:08,415 --> 00:05:10,761
+It is outside the region.
+
+111
+00:05:11,081 --> 00:05:13,607
+Rule: a corner counts only
+
+112
+00:05:13,607 --> 00:05:16,132
+if it satisfies every constraint.
+
+113
+00:05:16,982 --> 00:05:20,475
+Engineer's corner. Real problems have far more than
+
+114
+00:05:20,475 --> 00:05:23,531
+two variables, so we cannot draw them.
+
+115
+00:05:23,851 --> 00:05:26,081
+Factories choose a product mix
+
+116
+00:05:26,081 --> 00:05:28,311
+under machine and labor limits.
+
+117
+00:05:28,631 --> 00:05:31,758
+Power grids decide which plants to run, to
+
+118
+00:05:31,758 --> 00:05:34,493
+meet the demand at the lowest cost.
+
+119
+00:05:34,813 --> 00:05:37,758
+But the geometry is the same: a
+
+120
+00:05:37,758 --> 00:05:40,703
+region with flat sides, and the best
+
+121
+00:05:40,703 --> 00:05:43,649
+answer at a corner. Next episode, the
+
+122
+00:05:43,649 --> 00:05:46,594
+simplex method walks those corners for us.
+
+123
+00:05:47,444 --> 00:05:51,223
+Let's check with Python, in thirty seconds.
+
+124
+00:05:51,543 --> 00:05:55,163
+SciPy's linprog always minimizes, so we pass
+
+125
+00:05:55,163 --> 00:05:58,267
+the profits with a minus sign.
+
+126
+00:05:58,587 --> 00:06:01,024
+The matrix rows are the land
+
+127
+00:06:01,024 --> 00:06:03,462
+and water constraints, and the bounds
+
+128
+00:06:03,462 --> 00:06:05,494
+keep both variables non negative.
+
+129
+00:06:05,814 --> 00:06:08,286
+Python agrees: four and eight, with
+
+130
+00:06:08,286 --> 00:06:10,346
+a profit of four hundred.
+
+131
+00:06:11,196 --> 00:06:14,328
+Your turn. A feasible region has
+
+132
+00:06:14,328 --> 00:06:17,460
+four corners: zero zero, four zero,
+
+133
+00:06:17,460 --> 00:06:20,070
+three two, and zero three.
+
+134
+00:06:20,390 --> 00:06:22,254
+Where does x plus two
+
+135
+00:06:22,254 --> 00:06:23,744
+y reach its maximum?
+
+136
+00:06:24,064 --> 00:06:26,277
+Pause the video and test the corners.
+
+137
+00:06:26,597 --> 00:06:30,636
+The answer is B: three, two gives
+
+138
+00:06:30,636 --> 00:06:34,099
+seven, more than four or six.
+
+139
+00:06:34,949 --> 00:06:37,266
+Now your challenge: beat the
+
+140
+00:06:37,266 --> 00:06:39,120
+algorithm with a pencil.
+
+141
+00:06:39,440 --> 00:06:42,792
+Maximize x plus y, subject to x
+
+142
+00:06:42,792 --> 00:06:46,145
+plus two y at most eight, and
+
+143
+00:06:46,145 --> 00:06:49,497
+three x plus y at most nine,
+
+144
+00:06:49,497 --> 00:06:52,371
+with x and y non negative.
+
+145
+00:06:52,691 --> 00:06:54,683
+Draw the region, list the corners,
+
+146
+00:06:54,683 --> 00:06:56,344
+and find the best one.
+
+147
+00:06:56,664 --> 00:06:59,517
+Write your answer in the comments. The
+
+148
+00:06:59,517 --> 00:07:01,962
+algorithm reveals it in episode thirteen.
+
+149
+00:07:02,812 --> 00:07:03,760
+Let's recap.
+
+150
+00:07:04,080 --> 00:07:07,158
+One: draw the constraint lines, shade the
+
+151
+00:07:07,158 --> 00:07:10,236
+feasible region, and slide the objective line.
+
+152
+00:07:10,556 --> 00:07:13,877
+Two: the optimum is always at a
+
+153
+00:07:13,877 --> 00:07:16,723
+feasible corner, so test only those.
+
+154
+00:07:17,043 --> 00:07:20,564
+Three: watch for unbounded problems,
+
+155
+00:07:20,564 --> 00:07:24,085
+infeasible problems, and multiple optima.
+
+156
+00:07:24,935 --> 00:07:28,172
+Next episode: the simplex method, the algorithm
+
+157
+00:07:28,172 --> 00:07:30,947
+that walks from corner to corner.
+
+158
+00:07:31,267 --> 00:07:33,133
+If this helped you, subscribe to
+
+159
+00:07:33,133 --> 00:07:34,998
+the channel and tap the bell,
+
+160
+00:07:34,998 --> 00:07:36,553
+so you don't miss it.
+
+161
+00:07:36,873 --> 00:07:39,784
+See you in episode thirteen.

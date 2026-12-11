@@ -1,0 +1,619 @@
+1
+00:00:00,350 --> 00:00:02,825
+You are walking along a road on a
+
+2
+00:00:02,825 --> 00:00:05,300
+hillside, and you want the lowest point of
+
+3
+00:00:05,300 --> 00:00:07,157
+the road, not of the hill.
+
+4
+00:00:07,477 --> 00:00:09,732
+That point has a beautiful property:
+
+5
+00:00:09,732 --> 00:00:11,988
+there, the road just touches a
+
+6
+00:00:11,988 --> 00:00:13,867
+contour line of the hill.
+
+7
+00:00:14,187 --> 00:00:16,298
+Turning that touch into equations is one
+
+8
+00:00:16,298 --> 00:00:18,408
+of the most useful ideas in engineering.
+
+9
+00:00:18,728 --> 00:00:21,465
+It is called the method of Lagrange multipliers.
+
+10
+00:00:22,315 --> 00:00:25,099
+Welcome to Optimization for Engineering,
+
+11
+00:00:25,099 --> 00:00:27,884
+with Doctor Mohammad Al Bataineh.
+
+12
+00:00:28,204 --> 00:00:31,303
+This is episode seventeen, the first
+
+13
+00:00:31,303 --> 00:00:34,402
+episode of unit four: Lagrange multipliers.
+
+14
+00:00:35,252 --> 00:00:38,579
+First, the answer to last episode's challenge:
+
+15
+00:00:38,579 --> 00:00:41,430
+maximize five x plus four y.
+
+16
+00:00:41,750 --> 00:00:43,576
+The two constraints cut out
+
+17
+00:00:43,576 --> 00:00:45,037
+this four sided region.
+
+18
+00:00:45,357 --> 00:00:47,716
+At the corner four, zero, the
+
+19
+00:00:47,716 --> 00:00:50,075
+profit is twenty, and at zero,
+
+20
+00:00:50,075 --> 00:00:52,041
+three, it is only twelve.
+
+21
+00:00:52,361 --> 00:00:54,996
+The best corner is where both
+
+22
+00:00:54,996 --> 00:00:57,631
+constraints meet: x equals three, y
+
+23
+00:00:57,631 --> 00:00:59,827
+equals one and a half.
+
+24
+00:01:00,147 --> 00:01:03,697
+The maximum is twenty one. Today the constraints
+
+25
+00:01:03,697 --> 00:01:07,247
+become curves, and corners are no longer enough.
+
+26
+00:01:08,097 --> 00:01:11,125
+Here is the hill: f equals x squared
+
+27
+00:01:11,125 --> 00:01:14,154
+plus y squared. Its bottom is the origin.
+
+28
+00:01:14,474 --> 00:01:17,444
+But we must stay on the road,
+
+29
+00:01:17,444 --> 00:01:20,413
+the line x plus y equals two.
+
+30
+00:01:20,733 --> 00:01:23,628
+Let the gold ball walk along the
+
+31
+00:01:23,628 --> 00:01:26,523
+road. The value of f keeps falling,
+
+32
+00:01:26,523 --> 00:01:29,419
+from eight point four eight down to
+
+33
+00:01:29,419 --> 00:01:31,073
+two point zero eight.
+
+34
+00:01:31,393 --> 00:01:34,305
+It stops where the road stops crossing
+
+35
+00:01:34,305 --> 00:01:37,217
+contours and only touches one of them.
+
+36
+00:01:37,537 --> 00:01:40,636
+That is the point one, one, where f
+
+37
+00:01:40,636 --> 00:01:43,735
+equals two: the lowest point of the road.
+
+38
+00:01:44,585 --> 00:01:47,635
+Why does touching matter? Look at the gradients.
+
+39
+00:01:47,955 --> 00:01:50,499
+At the point zero, two, the gradient
+
+40
+00:01:50,499 --> 00:01:53,044
+of f points straight up, while the
+
+41
+00:01:53,044 --> 00:01:55,589
+gradient of the road constraint points diagonally.
+
+42
+00:01:55,909 --> 00:01:58,294
+They are not parallel, so part of
+
+43
+00:01:58,294 --> 00:02:00,679
+the gradient lies along the road, and
+
+44
+00:02:00,679 --> 00:02:02,382
+you can still walk downhill.
+
+45
+00:02:02,702 --> 00:02:05,643
+At one, one, the gradient of f
+
+46
+00:02:05,643 --> 00:02:08,585
+is two, two, exactly twice the gradient
+
+47
+00:02:08,585 --> 00:02:10,685
+of g. They are parallel.
+
+48
+00:02:11,005 --> 00:02:13,400
+This is the Lagrange condition: the gradient of
+
+49
+00:02:13,400 --> 00:02:15,796
+f equals lambda times the gradient of g.
+
+50
+00:02:16,646 --> 00:02:19,450
+Now the general recipe: minimize f of x,
+
+51
+00:02:19,450 --> 00:02:21,905
+subject to g of x equals c.
+
+52
+00:02:22,225 --> 00:02:25,510
+Build one new function, the Lagrangian: f
+
+53
+00:02:25,510 --> 00:02:28,326
+minus lambda times g minus c.
+
+54
+00:02:28,646 --> 00:02:31,188
+Setting its gradient with respect to x
+
+55
+00:02:31,188 --> 00:02:33,367
+to zero gives the tangency condition.
+
+56
+00:02:33,687 --> 00:02:36,218
+Setting its derivative with respect to lambda
+
+57
+00:02:36,218 --> 00:02:38,749
+to zero gives back the constraint itself.
+
+58
+00:02:39,069 --> 00:02:42,234
+So with n variables we get n
+
+59
+00:02:42,234 --> 00:02:45,399
+plus one equations for n plus one
+
+60
+00:02:45,399 --> 00:02:47,660
+unknowns. We just solve them.
+
+61
+00:02:48,510 --> 00:02:50,670
+Let's solve our road problem by hand.
+
+62
+00:02:50,990 --> 00:02:55,066
+The Lagrangian is x squared plus y squared,
+
+63
+00:02:55,066 --> 00:02:59,142
+minus lambda times x plus y minus two.
+
+64
+00:02:59,462 --> 00:03:02,353
+The derivative in x gives two
+
+65
+00:03:02,353 --> 00:03:05,245
+x equals lambda, and in y
+
+66
+00:03:05,245 --> 00:03:07,655
+gives two y equals lambda.
+
+67
+00:03:07,975 --> 00:03:09,621
+So x equals y.
+
+68
+00:03:09,941 --> 00:03:12,382
+Put that into the constraint: x
+
+69
+00:03:12,382 --> 00:03:14,416
+and y are both one.
+
+70
+00:03:14,736 --> 00:03:16,703
+And lambda equals two, with the
+
+71
+00:03:16,703 --> 00:03:18,669
+minimum value of f equal to
+
+72
+00:03:18,669 --> 00:03:20,635
+two, exactly what the ball found.
+
+73
+00:03:21,485 --> 00:03:23,937
+Lambda is not just a helper.
+
+74
+00:03:23,937 --> 00:03:26,390
+It has a meaning engineers love.
+
+75
+00:03:26,710 --> 00:03:29,108
+Move the road to x plus
+
+76
+00:03:29,108 --> 00:03:31,506
+y equals c. The best value
+
+77
+00:03:31,506 --> 00:03:33,504
+becomes c squared over two.
+
+78
+00:03:33,824 --> 00:03:35,930
+At c equals two, the
+
+79
+00:03:35,930 --> 00:03:37,615
+best value is two.
+
+80
+00:03:37,935 --> 00:03:40,978
+The slope of this curve at c equals
+
+81
+00:03:40,978 --> 00:03:43,641
+two is exactly two, which is lambda.
+
+82
+00:03:43,961 --> 00:03:47,324
+So if the constraint moves by zero point
+
+83
+00:03:47,324 --> 00:03:50,687
+one, the optimum changes by about lambda times
+
+84
+00:03:50,687 --> 00:03:54,049
+zero point one, which is zero point two.
+
+85
+00:03:54,049 --> 00:03:56,992
+Lambda is the price of the constraint.
+
+86
+00:03:57,842 --> 00:04:00,509
+Now a curved constraint: maximize x
+
+87
+00:04:00,509 --> 00:04:03,177
+plus y on the circle x
+
+88
+00:04:03,177 --> 00:04:05,845
+squared plus y squared equals eight.
+
+89
+00:04:06,165 --> 00:04:08,357
+The level lines of x plus
+
+90
+00:04:08,357 --> 00:04:10,185
+y are straight and parallel.
+
+91
+00:04:10,505 --> 00:04:12,307
+Slide them outward until the last
+
+92
+00:04:12,307 --> 00:04:13,809
+one just touches the circle.
+
+93
+00:04:14,129 --> 00:04:17,179
+The equations say one equals two lambda
+
+94
+00:04:17,179 --> 00:04:20,228
+x, and one equals two lambda y,
+
+95
+00:04:20,228 --> 00:04:22,407
+so again x equals y.
+
+96
+00:04:22,727 --> 00:04:26,132
+On the circle that gives x equals y
+
+97
+00:04:26,132 --> 00:04:29,112
+equals two, and the maximum is four.
+
+98
+00:04:29,432 --> 00:04:30,999
+And lambda equals one quarter.
+
+99
+00:04:31,849 --> 00:04:34,138
+Now the classic exam trap.
+
+100
+00:04:34,458 --> 00:04:36,807
+A student sets the gradient of f
+
+101
+00:04:36,807 --> 00:04:39,157
+to zero and gets the origin, the
+
+102
+00:04:39,157 --> 00:04:41,506
+bottom of the hill. But the origin
+
+103
+00:04:41,506 --> 00:04:43,184
+is not on the road.
+
+104
+00:04:43,504 --> 00:04:46,937
+The right way solves the tangency equations and
+
+105
+00:04:46,937 --> 00:04:49,941
+the constraint together, which gives one, one.
+
+106
+00:04:50,261 --> 00:04:52,770
+Remember: with a constraint, the gradient is
+
+107
+00:04:52,770 --> 00:04:55,279
+not zero at the optimum. It is
+
+108
+00:04:55,279 --> 00:04:57,788
+parallel to the gradient of the constraint.
+
+109
+00:04:58,638 --> 00:05:01,366
+In the engineer's corner: how a power
+
+110
+00:05:01,366 --> 00:05:03,703
+grid shares the load between plants.
+
+111
+00:05:04,023 --> 00:05:06,657
+Two plants must supply three hundred
+
+112
+00:05:06,657 --> 00:05:09,291
+megawatts, at the lowest total cost.
+
+113
+00:05:09,291 --> 00:05:11,486
+The costs here are illustrative.
+
+114
+00:05:11,806 --> 00:05:14,674
+Lagrange says: run both plants at
+
+115
+00:05:14,674 --> 00:05:17,064
+the same incremental cost, lambda.
+
+116
+00:05:17,384 --> 00:05:19,938
+That gives two hundred megawatts from the cheaper
+
+117
+00:05:19,938 --> 00:05:22,173
+plant and one hundred from the other.
+
+118
+00:05:22,493 --> 00:05:25,812
+And lambda equals four: the cost of
+
+119
+00:05:25,812 --> 00:05:29,131
+one more megawatt hour. Grid operators really
+
+120
+00:05:29,131 --> 00:05:31,501
+call it the system lambda.
+
+121
+00:05:32,351 --> 00:05:34,120
+Let's check it in Python.
+
+122
+00:05:34,440 --> 00:05:36,714
+We write the hill, and the
+
+123
+00:05:36,714 --> 00:05:38,609
+road as an equality constraint.
+
+124
+00:05:38,929 --> 00:05:41,437
+The SLSQP solver handles constraints
+
+125
+00:05:41,437 --> 00:05:43,443
+like this one directly.
+
+126
+00:05:43,763 --> 00:05:46,270
+And the answer is one, one,
+
+127
+00:05:46,270 --> 00:05:48,360
+with f equal to two.
+
+128
+00:05:49,210 --> 00:05:52,804
+Your turn. At the optimum of a problem
+
+129
+00:05:52,804 --> 00:05:56,399
+with one equality constraint, which statement is true?
+
+130
+00:05:56,719 --> 00:05:58,227
+Pause the video and decide.
+
+131
+00:05:58,547 --> 00:06:01,686
+The answer is B. The contour touches the
+
+132
+00:06:01,686 --> 00:06:04,432
+constraint, so the two gradients are parallel.
+
+133
+00:06:05,282 --> 00:06:07,778
+Now your challenge for this
+
+134
+00:06:07,778 --> 00:06:09,775
+episode: beat the algorithm.
+
+135
+00:06:10,095 --> 00:06:12,557
+Maximize x times y, subject to
+
+136
+00:06:12,557 --> 00:06:14,609
+x plus y equals ten.
+
+137
+00:06:14,929 --> 00:06:16,785
+Find x, y, the maximum
+
+138
+00:06:16,785 --> 00:06:18,640
+value, and the multiplier lambda.
+
+139
+00:06:18,960 --> 00:06:22,047
+Write your answer in the comments. The
+
+140
+00:06:22,047 --> 00:06:24,693
+algorithm reveals it in episode eighteen.
+
+141
+00:06:25,543 --> 00:06:26,491
+Let's recap.
+
+142
+00:06:26,811 --> 00:06:29,905
+One: at the constrained optimum, the constraint
+
+143
+00:06:29,905 --> 00:06:32,558
+just touches a contour of f.
+
+144
+00:06:32,878 --> 00:06:34,771
+Two: solve the gradient of f
+
+145
+00:06:34,771 --> 00:06:36,665
+equals lambda times the gradient of
+
+146
+00:06:36,665 --> 00:06:38,242
+g, together with the constraint.
+
+147
+00:06:38,562 --> 00:06:40,826
+Three: lambda is the price of
+
+148
+00:06:40,826 --> 00:06:43,089
+the constraint, how fast the optimum
+
+149
+00:06:43,089 --> 00:06:44,976
+moves when the constraint moves.
+
+150
+00:06:45,826 --> 00:06:48,993
+Next episode: the KKT conditions,
+
+151
+00:06:48,993 --> 00:06:51,527
+Lagrange for inequality constraints.
+
+152
+00:06:51,847 --> 00:06:53,713
+If this helped you, subscribe to
+
+153
+00:06:53,713 --> 00:06:55,578
+the channel and tap the bell,
+
+154
+00:06:55,578 --> 00:06:57,133
+so you don't miss it.
+
+155
+00:06:57,453 --> 00:06:59,755
+See you in episode eighteen.

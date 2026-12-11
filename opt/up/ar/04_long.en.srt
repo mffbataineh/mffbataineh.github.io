@@ -1,0 +1,679 @@
+1
+00:00:00,350 --> 00:00:02,590
+Some equations have no formula for
+
+2
+00:00:02,590 --> 00:00:04,830
+their answer, like two x equals
+
+3
+00:00:04,830 --> 00:00:06,697
+e to the minus x.
+
+4
+00:00:07,017 --> 00:00:10,385
+Yet engineers still need the minimum,
+
+5
+00:00:10,385 --> 00:00:13,191
+to many digits, and fast.
+
+6
+00:00:13,511 --> 00:00:16,221
+The answer is to search: shrink the
+
+7
+00:00:16,221 --> 00:00:18,932
+interval step by step, until the minimum
+
+8
+00:00:18,932 --> 00:00:20,867
+has nowhere left to hide.
+
+9
+00:00:21,717 --> 00:00:24,502
+Welcome to Optimization for Engineering,
+
+10
+00:00:24,502 --> 00:00:27,287
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:27,607 --> 00:00:31,764
+This is episode four: searching in one variable,
+
+12
+00:00:31,764 --> 00:00:35,920
+with bisection, the golden section, and Newton's method.
+
+13
+00:00:36,770 --> 00:00:40,599
+First, last episode's challenge: the stationary points of
+
+14
+00:00:40,599 --> 00:00:44,428
+x cubed minus three x plus y squared.
+
+15
+00:00:44,748 --> 00:00:47,827
+The gradient is three x squared minus
+
+16
+00:00:47,827 --> 00:00:50,905
+three, and two y. It vanishes at
+
+17
+00:00:50,905 --> 00:00:53,983
+one, zero, and at minus one, zero.
+
+18
+00:00:54,303 --> 00:00:56,618
+The Hessian is diagonal, with
+
+19
+00:00:56,618 --> 00:00:58,470
+six x and two.
+
+20
+00:00:58,790 --> 00:01:02,938
+At one, zero, both entries are positive: a
+
+21
+00:01:02,938 --> 00:01:06,567
+local minimum, where f equals minus two.
+
+22
+00:01:06,887 --> 00:01:09,471
+At minus one, zero, we get
+
+23
+00:01:09,471 --> 00:01:12,056
+minus six and two, mixed signs,
+
+24
+00:01:12,056 --> 00:01:14,641
+so it is a saddle point.
+
+25
+00:01:15,491 --> 00:01:18,222
+Our test function is f equals x
+
+26
+00:01:18,222 --> 00:01:20,953
+squared plus e to the minus x.
+
+27
+00:01:21,273 --> 00:01:23,963
+On the interval from zero to one it
+
+28
+00:01:23,963 --> 00:01:26,654
+has a single valley. We call it unimodal,
+
+29
+00:01:26,654 --> 00:01:29,008
+and the gold bar is our bracket.
+
+30
+00:01:29,328 --> 00:01:32,174
+Setting the derivative to zero gives two
+
+31
+00:01:32,174 --> 00:01:35,020
+x equals e to the minus x,
+
+32
+00:01:35,020 --> 00:01:37,865
+which has no simple formula. The minimum
+
+33
+00:01:37,865 --> 00:01:40,304
+is near zero point three five.
+
+34
+00:01:40,624 --> 00:01:43,676
+Every method today does the same thing: it
+
+35
+00:01:43,676 --> 00:01:46,728
+shrinks the bracket while keeping the minimum inside.
+
+36
+00:01:47,578 --> 00:01:50,299
+Method one: bisection. At the minimum the
+
+37
+00:01:50,299 --> 00:01:53,020
+derivative is zero, so we hunt for
+
+38
+00:01:53,020 --> 00:01:54,963
+the zero of f prime.
+
+39
+00:01:55,283 --> 00:01:58,465
+Check the midpoint, zero point five. The derivative
+
+40
+00:01:58,465 --> 00:02:01,647
+is positive, so the ground rises there, and
+
+41
+00:02:01,647 --> 00:02:04,034
+the minimum lies to the left.
+
+42
+00:02:04,354 --> 00:02:07,322
+At zero point two five the derivative is
+
+43
+00:02:07,322 --> 00:02:10,291
+negative, so the minimum is to the right.
+
+44
+00:02:10,611 --> 00:02:14,275
+Each step keeps the half where the sign
+
+45
+00:02:14,275 --> 00:02:17,482
+changes, so the bracket halves every time.
+
+46
+00:02:17,802 --> 00:02:21,812
+After six steps, the minimum is trapped
+
+47
+00:02:21,812 --> 00:02:25,822
+between zero point three four four and
+
+48
+00:02:25,822 --> 00:02:28,687
+zero point three seven five.
+
+49
+00:02:29,537 --> 00:02:32,833
+Bisection needs the derivative. Golden-section search
+
+50
+00:02:32,833 --> 00:02:36,130
+needs only the values of f.
+
+51
+00:02:36,450 --> 00:02:40,310
+Inside the bracket, place two points, at zero
+
+52
+00:02:40,310 --> 00:02:44,170
+point three eight two and zero point six
+
+53
+00:02:44,170 --> 00:02:47,065
+one eight of the way across.
+
+54
+00:02:47,385 --> 00:02:50,333
+Compare f at the two points. The left
+
+55
+00:02:50,333 --> 00:02:53,281
+one is lower, so the minimum cannot be
+
+56
+00:02:53,281 --> 00:02:56,228
+in the right part, and we drop it.
+
+57
+00:02:56,548 --> 00:03:00,154
+Then repeat. Each step shrinks the bracket to
+
+58
+00:03:00,154 --> 00:03:03,760
+sixty one point eight percent of its length.
+
+59
+00:03:04,080 --> 00:03:07,512
+After eight steps, the bracket is about two
+
+60
+00:03:07,512 --> 00:03:10,944
+hundredths wide, and it still holds the minimum.
+
+61
+00:03:11,794 --> 00:03:14,895
+Why this strange number? The two inner points
+
+62
+00:03:14,895 --> 00:03:17,996
+sit at a fraction tau from each end.
+
+63
+00:03:18,316 --> 00:03:21,078
+We want one old point to be reused
+
+64
+00:03:21,078 --> 00:03:23,840
+as a new point after the cut, so
+
+65
+00:03:23,840 --> 00:03:26,602
+each step costs only one new evaluation. That
+
+66
+00:03:26,602 --> 00:03:29,364
+forces tau squared to equal one minus tau.
+
+67
+00:03:29,684 --> 00:03:33,067
+Solve it, and tau is root five
+
+68
+00:03:33,067 --> 00:03:36,450
+minus one, over two: about zero point
+
+69
+00:03:36,450 --> 00:03:39,350
+six one eight, the golden ratio.
+
+70
+00:03:39,670 --> 00:03:42,349
+So after n steps, the bracket length
+
+71
+00:03:42,349 --> 00:03:45,029
+is zero point six one eight to
+
+72
+00:03:45,029 --> 00:03:47,708
+the power n, times the starting length.
+
+73
+00:03:48,558 --> 00:03:52,206
+Method three: Newton's method, the sprinter. It
+
+74
+00:03:52,206 --> 00:03:55,853
+uses the first and the second derivative.
+
+75
+00:03:56,173 --> 00:03:58,472
+At the current point, it fits a
+
+76
+00:03:58,472 --> 00:04:00,770
+parabola to f, and jumps straight to
+
+77
+00:04:00,770 --> 00:04:02,412
+the bottom of that parabola.
+
+78
+00:04:02,732 --> 00:04:05,136
+On the graph of the derivative, that is
+
+79
+00:04:05,136 --> 00:04:07,540
+the same as following the tangent line down
+
+80
+00:04:07,540 --> 00:04:09,343
+to zero. We start at zero.
+
+81
+00:04:09,663 --> 00:04:11,910
+The first tangent lands at one third.
+
+82
+00:04:12,230 --> 00:04:16,664
+The second tangent lands at zero point three
+
+83
+00:04:16,664 --> 00:04:21,098
+five one seven, already correct to four digits.
+
+84
+00:04:21,948 --> 00:04:24,907
+Worked example: let's run Newton by hand
+
+85
+00:04:24,907 --> 00:04:27,867
+on the same function, starting at zero.
+
+86
+00:04:28,187 --> 00:04:30,561
+At zero, f prime is minus one
+
+87
+00:04:30,561 --> 00:04:32,935
+and f double prime is three, so
+
+88
+00:04:32,935 --> 00:04:35,309
+the first step lands at one third.
+
+89
+00:04:35,629 --> 00:04:38,503
+At one third, f prime is minus
+
+90
+00:04:38,503 --> 00:04:41,378
+zero point zero four nine nine and
+
+91
+00:04:41,378 --> 00:04:44,252
+f double prime is two point seven
+
+92
+00:04:44,252 --> 00:04:47,127
+one six five, so we move to
+
+93
+00:04:47,127 --> 00:04:49,590
+zero point three five one seven.
+
+94
+00:04:49,910 --> 00:04:52,730
+Look at the errors: about two
+
+95
+00:04:52,730 --> 00:04:55,550
+hundredths, then four in a hundred
+
+96
+00:04:55,550 --> 00:04:58,370
+thousand, then three in ten billion.
+
+97
+00:04:58,690 --> 00:05:01,788
+The number of correct digits roughly doubles
+
+98
+00:05:01,788 --> 00:05:04,886
+every step. This is called quadratic convergence.
+
+99
+00:05:05,736 --> 00:05:08,100
+Now the race: how many steps
+
+100
+00:05:08,100 --> 00:05:10,464
+does each method need for six
+
+101
+00:05:10,464 --> 00:05:12,434
+correct digits on our function?
+
+102
+00:05:12,754 --> 00:05:15,518
+Golden section needs twenty nine steps,
+
+103
+00:05:15,518 --> 00:05:17,822
+using only values of f.
+
+104
+00:05:18,142 --> 00:05:20,322
+Bisection needs twenty steps, using
+
+105
+00:05:20,322 --> 00:05:22,502
+the sign of the derivative.
+
+106
+00:05:22,822 --> 00:05:27,501
+Newton needs only three steps, using both derivatives.
+
+107
+00:05:27,821 --> 00:05:30,819
+But there is no free lunch: faster
+
+108
+00:05:30,819 --> 00:05:33,816
+methods need more information, and Newton also
+
+109
+00:05:33,816 --> 00:05:35,957
+needs a good starting point.
+
+110
+00:05:36,807 --> 00:05:41,229
+Now the exam trap. Many students remember Newton's
+
+111
+00:05:41,229 --> 00:05:45,650
+method as x minus f over f prime.
+
+112
+00:05:45,970 --> 00:05:50,206
+But that formula finds where f equals zero.
+
+113
+00:05:50,206 --> 00:05:54,442
+Our f is never zero, so the iterates
+
+114
+00:05:54,442 --> 00:05:58,678
+jump around: zero, one, zero point one six,
+
+115
+00:05:58,678 --> 00:06:02,913
+one point eight three, and so on, forever.
+
+116
+00:06:03,233 --> 00:06:06,536
+For a minimum, apply Newton to the derivative:
+
+117
+00:06:06,536 --> 00:06:09,838
+x minus f prime over f double prime.
+
+118
+00:06:09,838 --> 00:06:12,314
+It converges in a few steps.
+
+119
+00:06:12,634 --> 00:06:15,874
+The rule: to minimize, look for f prime
+
+120
+00:06:15,874 --> 00:06:19,115
+equal to zero, not f equal to zero.
+
+121
+00:06:19,965 --> 00:06:23,948
+Where do engineers search in one variable? Everywhere.
+
+122
+00:06:24,268 --> 00:06:27,131
+Every gradient method must choose how far
+
+123
+00:06:27,131 --> 00:06:29,994
+to step along a direction. That is
+
+124
+00:06:29,994 --> 00:06:32,857
+a one variable problem, called line search.
+
+125
+00:06:33,177 --> 00:06:36,416
+And when you tune one knob, like
+
+126
+00:06:36,416 --> 00:06:39,655
+the tilt angle of solar panels, using
+
+127
+00:06:39,655 --> 00:06:42,893
+a slow simulation with no derivatives, golden
+
+128
+00:06:42,893 --> 00:06:45,206
+section is a safe choice.
+
+129
+00:06:45,526 --> 00:06:50,009
+Real libraries use Brent's method, which mixes golden-section
+
+130
+00:06:50,009 --> 00:06:53,931
+safety with the speed of parabola fitting.
+
+131
+00:06:54,781 --> 00:06:59,841
+Let's race golden section against Brent in SciPy.
+
+132
+00:07:00,161 --> 00:07:02,510
+We define f, and call the
+
+133
+00:07:02,510 --> 00:07:04,858
+scalar minimizer with each method, starting
+
+134
+00:07:04,858 --> 00:07:07,207
+from the bracket zero to one.
+
+135
+00:07:07,527 --> 00:07:09,271
+We print the answer and
+
+136
+00:07:09,271 --> 00:07:11,014
+the number of function evaluations.
+
+137
+00:07:11,334 --> 00:07:15,277
+Both find zero point three five one
+
+138
+00:07:15,277 --> 00:07:19,220
+seven three four. Golden section used forty
+
+139
+00:07:19,220 --> 00:07:22,036
+six evaluations, Brent only twelve.
+
+140
+00:07:22,886 --> 00:07:25,127
+Your turn. Bisection starts with
+
+141
+00:07:25,127 --> 00:07:27,368
+the bracket zero to one.
+
+142
+00:07:27,688 --> 00:07:30,528
+How wide is the bracket after ten steps?
+
+143
+00:07:30,848 --> 00:07:32,356
+Pause the video and decide.
+
+144
+00:07:32,676 --> 00:07:35,544
+The answer is C. Ten halvings
+
+145
+00:07:35,544 --> 00:07:38,413
+give one over one thousand and
+
+146
+00:07:38,413 --> 00:07:40,803
+twenty four, about one thousandth.
+
+147
+00:07:41,653 --> 00:07:44,149
+Now your challenge for this
+
+148
+00:07:44,149 --> 00:07:46,146
+episode: beat the algorithm.
+
+149
+00:07:46,466 --> 00:07:50,119
+Golden-section search starts on the interval zero
+
+150
+00:07:50,119 --> 00:07:53,773
+to one. How many steps until the
+
+151
+00:07:53,773 --> 00:07:56,904
+bracket is narrower than one thousandth?
+
+152
+00:07:57,224 --> 00:08:00,484
+Hint: each step multiplies the length
+
+153
+00:08:00,484 --> 00:08:03,744
+by zero point six one eight.
+
+154
+00:08:04,064 --> 00:08:06,812
+Write your answer in the comments. The
+
+155
+00:08:06,812 --> 00:08:09,168
+algorithm reveals it in episode five.
+
+156
+00:08:10,018 --> 00:08:10,966
+Let's recap.
+
+157
+00:08:11,286 --> 00:08:14,432
+One: bisection on the derivative halves
+
+158
+00:08:14,432 --> 00:08:17,054
+the bracket at every step.
+
+159
+00:08:17,374 --> 00:08:21,001
+Two: golden-section search needs only values of
+
+160
+00:08:21,001 --> 00:08:24,628
+f, and shrinks the bracket by zero
+
+161
+00:08:24,628 --> 00:08:27,736
+point six one eight per step.
+
+162
+00:08:28,056 --> 00:08:31,038
+Three: Newton's method, x minus f prime
+
+163
+00:08:31,038 --> 00:08:34,020
+over f double prime, roughly doubles the
+
+164
+00:08:34,020 --> 00:08:36,150
+correct digits at every step.
+
+165
+00:08:37,000 --> 00:08:40,939
+Next episode: unit one solved problems,
+
+166
+00:08:40,939 --> 00:08:44,221
+exam style, putting everything together.
+
+167
+00:08:44,541 --> 00:08:46,406
+If this helped you, subscribe to
+
+168
+00:08:46,406 --> 00:08:48,272
+the channel and tap the bell,
+
+169
+00:08:48,272 --> 00:08:49,826
+so you don't miss it.
+
+170
+00:08:50,146 --> 00:08:51,996
+See you in episode five.

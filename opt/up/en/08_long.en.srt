@@ -1,0 +1,723 @@
+1
+00:00:00,350 --> 00:00:03,364
+Steepest descent, with a perfect line search, still
+
+2
+00:00:03,364 --> 00:00:06,002
+zig-zags twenty four times in this bowl.
+
+3
+00:00:06,322 --> 00:00:08,506
+Now a method that uses only
+
+4
+00:00:08,506 --> 00:00:10,325
+gradients, and no Hessian inverse.
+
+5
+00:00:10,645 --> 00:00:13,382
+It reaches the exact bottom in two steps.
+
+6
+00:00:13,382 --> 00:00:15,777
+In two dimensions, it is always two.
+
+7
+00:00:16,097 --> 00:00:18,389
+This is the conjugate gradient method,
+
+8
+00:00:18,389 --> 00:00:20,681
+and it quietly solves some of
+
+9
+00:00:20,681 --> 00:00:22,590
+the biggest problems in engineering.
+
+10
+00:00:23,440 --> 00:00:25,972
+Welcome to Optimization for Engineering,
+
+11
+00:00:25,972 --> 00:00:28,503
+with Doctor Mohammad Al Bataineh.
+
+12
+00:00:28,823 --> 00:00:32,250
+This is episode eight: the conjugate gradient method.
+
+13
+00:00:33,100 --> 00:00:36,291
+First, last episode's challenge: Newton's method on x
+
+14
+00:00:36,291 --> 00:00:39,082
+to the fourth, from x equals one.
+
+15
+00:00:39,402 --> 00:00:42,140
+The first derivative is four x cubed and
+
+16
+00:00:42,140 --> 00:00:44,877
+the second is twelve x squared, so the
+
+17
+00:00:44,877 --> 00:00:46,929
+step simplifies to x over three.
+
+18
+00:00:47,249 --> 00:00:49,642
+So every new x is two thirds
+
+19
+00:00:49,642 --> 00:00:52,034
+of the old one: one, zero point
+
+20
+00:00:52,034 --> 00:00:54,427
+six six seven, zero point four four
+
+21
+00:00:54,427 --> 00:00:55,794
+four, and so on.
+
+22
+00:00:56,114 --> 00:00:59,246
+The error shrinks by the same factor every
+
+23
+00:00:59,246 --> 00:01:02,377
+step. That is linear convergence, not quadratic. It
+
+24
+00:01:02,377 --> 00:01:05,509
+needs thirty five steps to reach one millionth.
+
+25
+00:01:05,829 --> 00:01:08,231
+The reason: the second derivative at the
+
+26
+00:01:08,231 --> 00:01:10,634
+minimum is zero, and Newton's speed needs
+
+27
+00:01:10,634 --> 00:01:12,693
+a curvature that is not zero.
+
+28
+00:01:13,543 --> 00:01:15,631
+Conjugate gradient is built for
+
+29
+00:01:15,631 --> 00:01:17,718
+one shape: the quadratic bowl.
+
+30
+00:01:18,038 --> 00:01:20,519
+We write it as one half x
+
+31
+00:01:20,519 --> 00:01:23,001
+transpose A x, minus b transpose x,
+
+32
+00:01:23,001 --> 00:01:25,482
+where A is symmetric and positive definite.
+
+33
+00:01:25,802 --> 00:01:27,960
+Its gradient is A x minus
+
+34
+00:01:27,960 --> 00:01:30,118
+b. The negative of the gradient
+
+35
+00:01:30,118 --> 00:01:31,916
+is called the residual, r.
+
+36
+00:01:32,236 --> 00:01:34,733
+So the bottom of the bowl is
+
+37
+00:01:34,733 --> 00:01:37,230
+exactly the solution of the linear system
+
+38
+00:01:37,230 --> 00:01:39,727
+A x equals b. Minimizing and solving
+
+39
+00:01:39,727 --> 00:01:41,153
+are the same job.
+
+40
+00:01:41,473 --> 00:01:43,255
+Our bowl has A equal to
+
+41
+00:01:43,255 --> 00:01:45,036
+three, two, two, six, and its
+
+42
+00:01:45,036 --> 00:01:46,817
+bottom is at two, minus two.
+
+43
+00:01:47,667 --> 00:01:49,141
+First, let's see what goes
+
+44
+00:01:49,141 --> 00:01:50,320
+wrong with steepest descent.
+
+45
+00:01:50,640 --> 00:01:53,570
+It moves along the residual and stops exactly
+
+46
+00:01:53,570 --> 00:01:56,499
+where the line touches a contour. For a
+
+47
+00:01:56,499 --> 00:01:59,062
+quadratic, that step size has a formula.
+
+48
+00:01:59,382 --> 00:02:01,707
+But at that point the new gradient
+
+49
+00:02:01,707 --> 00:02:04,031
+is perpendicular to the old one, so
+
+50
+00:02:04,031 --> 00:02:06,356
+the ball turns ninety degrees, every time.
+
+51
+00:02:06,676 --> 00:02:08,681
+It keeps undoing its own progress,
+
+52
+00:02:08,681 --> 00:02:10,687
+and needs twenty four steps to
+
+53
+00:02:10,687 --> 00:02:12,692
+reach a residual of one millionth.
+
+54
+00:02:13,542 --> 00:02:15,659
+Conjugate gradient fixes this with
+
+55
+00:02:15,659 --> 00:02:17,352
+a smarter second direction.
+
+56
+00:02:17,672 --> 00:02:19,598
+The first step is the same
+
+57
+00:02:19,598 --> 00:02:21,523
+as steepest descent, along d zero.
+
+58
+00:02:21,843 --> 00:02:24,277
+But the second direction, d one, is
+
+59
+00:02:24,277 --> 00:02:26,711
+chosen so that moving along it never
+
+60
+00:02:26,711 --> 00:02:29,145
+spoils what the first step achieved. It
+
+61
+00:02:29,145 --> 00:02:30,883
+lands on the exact minimum.
+
+62
+00:02:31,203 --> 00:02:33,904
+The condition is d zero transpose A
+
+63
+00:02:33,904 --> 00:02:36,605
+d one equals zero. We call the
+
+64
+00:02:36,605 --> 00:02:39,306
+two directions A conjugate. They are not
+
+65
+00:02:39,306 --> 00:02:41,235
+perpendicular in the usual sense.
+
+66
+00:02:41,555 --> 00:02:44,660
+Here is the picture: stretch the bowl
+
+67
+00:02:44,660 --> 00:02:47,765
+until its ellipses become circles. In that
+
+68
+00:02:47,765 --> 00:02:50,870
+stretched world, conjugate directions are simply perpendicular.
+
+69
+00:02:51,720 --> 00:02:54,050
+The whole algorithm fits in five lines.
+
+70
+00:02:54,370 --> 00:02:56,244
+Start with the residual, and use
+
+71
+00:02:56,244 --> 00:02:57,805
+it as the first direction.
+
+72
+00:02:58,125 --> 00:03:00,595
+The step length alpha is r transpose
+
+73
+00:03:00,595 --> 00:03:02,713
+r over d transpose A d.
+
+74
+00:03:03,033 --> 00:03:05,204
+Move x, and update the residual
+
+75
+00:03:05,204 --> 00:03:07,013
+with one matrix vector product.
+
+76
+00:03:07,333 --> 00:03:08,901
+Beta compares the new residual
+
+77
+00:03:08,901 --> 00:03:10,156
+with the old one.
+
+78
+00:03:10,476 --> 00:03:13,041
+And the new direction is the new
+
+79
+00:03:13,041 --> 00:03:15,606
+residual plus beta times the old direction.
+
+80
+00:03:15,606 --> 00:03:18,172
+That small memory of the past is
+
+81
+00:03:18,172 --> 00:03:20,004
+what makes the directions conjugate.
+
+82
+00:03:20,854 --> 00:03:22,800
+Let's run it by hand on
+
+83
+00:03:22,800 --> 00:03:24,746
+a small system: four, one, one,
+
+84
+00:03:24,746 --> 00:03:26,692
+three, times x, equals one, two.
+
+85
+00:03:27,012 --> 00:03:29,151
+From zero, the residual is one,
+
+86
+00:03:29,151 --> 00:03:31,289
+two. Alpha is five over twenty,
+
+87
+00:03:31,289 --> 00:03:33,428
+which is zero point two five.
+
+88
+00:03:33,748 --> 00:03:36,857
+The first point is zero point two five,
+
+89
+00:03:36,857 --> 00:03:39,965
+zero point five, and the new residual is
+
+90
+00:03:39,965 --> 00:03:43,074
+minus zero point five, zero point two five.
+
+91
+00:03:43,394 --> 00:03:46,133
+Beta is zero point zero six two
+
+92
+00:03:46,133 --> 00:03:48,872
+five, which bends the new direction slightly.
+
+93
+00:03:49,192 --> 00:03:51,403
+The second step length is four elevenths.
+
+94
+00:03:51,723 --> 00:03:54,109
+And x two is one eleventh,
+
+95
+00:03:54,109 --> 00:03:56,495
+seven elevenths, with a residual of
+
+96
+00:03:56,495 --> 00:03:58,881
+exactly zero. Two unknowns, two steps.
+
+97
+00:03:59,731 --> 00:04:02,245
+How many steps does CG need in general?
+
+98
+00:04:02,565 --> 00:04:05,026
+Our two by two bowl: twenty four
+
+99
+00:04:05,026 --> 00:04:07,486
+steps for steepest descent, two for CG.
+
+100
+00:04:07,806 --> 00:04:11,196
+A hundred unknowns, with eigenvalues spread from one
+
+101
+00:04:11,196 --> 00:04:14,587
+to one hundred: steepest descent needs six hundred
+
+102
+00:04:14,587 --> 00:04:17,977
+and sixteen steps, and CG only forty five.
+
+103
+00:04:18,297 --> 00:04:21,209
+In exact arithmetic CG never needs more
+
+104
+00:04:21,209 --> 00:04:24,121
+than n steps. Even better, it needs
+
+105
+00:04:24,121 --> 00:04:27,033
+at most one step per distinct eigenvalue.
+
+106
+00:04:27,353 --> 00:04:29,943
+So a five by five matrix with
+
+107
+00:04:29,943 --> 00:04:32,533
+only two distinct eigenvalues, two and seven,
+
+108
+00:04:32,533 --> 00:04:34,382
+is solved in two steps.
+
+109
+00:04:35,232 --> 00:04:37,753
+In real problems the eigenvalues are
+
+110
+00:04:37,753 --> 00:04:40,273
+spread out, and CG slows down.
+
+111
+00:04:40,273 --> 00:04:42,373
+The fix is called preconditioning.
+
+112
+00:04:42,693 --> 00:04:45,023
+Here is a badly scaled system
+
+113
+00:04:45,023 --> 00:04:47,353
+with a hundred unknowns. Its condition
+
+114
+00:04:47,353 --> 00:04:49,294
+number is about seven million.
+
+115
+00:04:49,614 --> 00:04:52,307
+Plain CG, with rounding errors, needs one
+
+116
+00:04:52,307 --> 00:04:54,000
+thousand two hundred and eighty one steps.
+
+117
+00:04:55,320 --> 00:04:59,294
+Preconditioning means solving an easier, equivalent system,
+
+118
+00:04:59,294 --> 00:05:02,701
+multiplied by an approximate inverse M.
+
+119
+00:05:03,021 --> 00:05:04,968
+The simplest choice, M equal to
+
+120
+00:05:04,968 --> 00:05:06,914
+the diagonal of A, brings it
+
+121
+00:05:06,914 --> 00:05:08,536
+down to forty eight steps.
+
+122
+00:05:09,386 --> 00:05:12,216
+Now the exam trap. A student applies CG
+
+123
+00:05:12,216 --> 00:05:14,692
+to the matrix one, two, two, one.
+
+124
+00:05:15,012 --> 00:05:17,979
+It is symmetric, but its eigenvalues are three
+
+125
+00:05:17,979 --> 00:05:20,946
+and minus one. The quadratic is a saddle,
+
+126
+00:05:20,946 --> 00:05:23,914
+not a bowl, and CG can break down.
+
+127
+00:05:24,234 --> 00:05:26,270
+CG needs A to be
+
+128
+00:05:26,270 --> 00:05:28,307
+symmetric with all eigenvalues positive.
+
+129
+00:05:28,627 --> 00:05:31,752
+Remember: no bowl, no CG. For other
+
+130
+00:05:31,752 --> 00:05:34,878
+systems, use methods like MINRES or GMRES.
+
+131
+00:05:35,728 --> 00:05:37,473
+Where does this matter? Everywhere
+
+132
+00:05:37,473 --> 00:05:39,218
+the unknowns count in millions.
+
+133
+00:05:39,538 --> 00:05:42,353
+A finite element model of a bridge
+
+134
+00:05:42,353 --> 00:05:45,167
+or a tower gives a stiffness system
+
+135
+00:05:45,167 --> 00:05:47,982
+K u equals F. It is sparse,
+
+136
+00:05:47,982 --> 00:05:50,797
+symmetric and positive definite: perfect for CG.
+
+137
+00:05:51,117 --> 00:05:53,790
+Heat flow and electric potential on fine grids
+
+138
+00:05:53,790 --> 00:05:56,128
+lead to the same kind of system.
+
+139
+00:05:56,448 --> 00:05:59,456
+And medical scanners rebuild images with CG
+
+140
+00:05:59,456 --> 00:06:02,464
+type methods, because they only need matrix
+
+141
+00:06:02,464 --> 00:06:04,612
+vector products, never an inverse.
+
+142
+00:06:05,462 --> 00:06:07,457
+In Python, SciPy's sparse module
+
+143
+00:06:07,457 --> 00:06:09,054
+has CG built in.
+
+144
+00:06:09,374 --> 00:06:11,984
+We build a sparse two hundred by two
+
+145
+00:06:11,984 --> 00:06:14,594
+hundred matrix with two on the diagonal and
+
+146
+00:06:14,594 --> 00:06:17,204
+minus one beside it, like a heated rod.
+
+147
+00:06:17,524 --> 00:06:19,206
+We call cg, and count
+
+148
+00:06:19,206 --> 00:06:20,888
+the iterations with a callback.
+
+149
+00:06:21,208 --> 00:06:23,657
+Two hundred unknowns, solved in one
+
+150
+00:06:23,657 --> 00:06:26,107
+hundred iterations, and the largest value
+
+151
+00:06:26,107 --> 00:06:28,149
+is five thousand and fifty.
+
+152
+00:06:28,999 --> 00:06:32,005
+Your turn. In exact arithmetic, a fifty
+
+153
+00:06:32,005 --> 00:06:35,012
+by fifty symmetric positive definite system needs
+
+154
+00:06:35,012 --> 00:06:37,590
+at most how many CG steps?
+
+155
+00:06:37,910 --> 00:06:40,594
+One, two, fifty, or two thousand five hundred?
+
+156
+00:06:40,914 --> 00:06:42,374
+Pause the video and decide.
+
+157
+00:06:42,694 --> 00:06:45,581
+The answer is C, fifty. It is never
+
+158
+00:06:45,581 --> 00:06:48,468
+more than n, and fewer when eigenvalues repeat.
+
+159
+00:06:49,318 --> 00:06:51,095
+Now your challenge for this
+
+160
+00:06:51,095 --> 00:06:52,517
+episode: beat the algorithm.
+
+161
+00:06:52,837 --> 00:06:55,445
+Run conjugate gradient on a five
+
+162
+00:06:55,445 --> 00:06:58,053
+by five diagonal matrix with entries
+
+163
+00:06:58,053 --> 00:07:00,662
+one, one, one, ten and ten.
+
+164
+00:07:00,982 --> 00:07:02,406
+At most how many iterations
+
+165
+00:07:02,406 --> 00:07:03,831
+does it need, and why?
+
+166
+00:07:04,151 --> 00:07:06,616
+Write your answer in the comments. The
+
+167
+00:07:06,616 --> 00:07:08,730
+algorithm reveals it in episode nine.
+
+168
+00:07:09,580 --> 00:07:10,526
+Let's recap.
+
+169
+00:07:10,846 --> 00:07:13,323
+One: minimizing a quadratic bowl is the
+
+170
+00:07:13,323 --> 00:07:15,800
+same as solving A x equals b.
+
+171
+00:07:16,120 --> 00:07:19,074
+Two: conjugate directions never undo earlier
+
+172
+00:07:19,074 --> 00:07:22,029
+progress, so CG needs at most
+
+173
+00:07:22,029 --> 00:07:24,983
+n steps, one per distinct eigenvalue.
+
+174
+00:07:25,303 --> 00:07:28,352
+Three: a good preconditioner clusters the eigenvalues
+
+175
+00:07:28,352 --> 00:07:31,402
+and makes CG fast on real problems.
+
+176
+00:07:32,252 --> 00:07:35,185
+Next episode: least squares and curve fitting, how
+
+177
+00:07:35,185 --> 00:07:38,118
+to draw the best line through noisy data.
+
+178
+00:07:38,438 --> 00:07:39,953
+If this helped you, subscribe to
+
+179
+00:07:39,953 --> 00:07:41,468
+the channel and tap the bell,
+
+180
+00:07:41,468 --> 00:07:42,731
+so you don't miss it.
+
+181
+00:07:43,051 --> 00:07:44,395
+See you in episode nine.

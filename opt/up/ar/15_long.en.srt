@@ -1,0 +1,583 @@
+1
+00:00:00,350 --> 00:00:04,059
+Two warehouses, three stores, and six possible routes.
+
+2
+00:00:04,379 --> 00:00:06,037
+How much should travel on each
+
+3
+00:00:06,037 --> 00:00:07,694
+route, so that the total shipping
+
+4
+00:00:07,694 --> 00:00:09,352
+cost is as small as possible?
+
+5
+00:00:09,672 --> 00:00:11,873
+And a cousin problem: who
+
+6
+00:00:11,873 --> 00:00:13,633
+should do which job?
+
+7
+00:00:13,953 --> 00:00:16,697
+Both are linear programs with a special
+
+8
+00:00:16,697 --> 00:00:19,441
+shape, and today we use that shape.
+
+9
+00:00:20,291 --> 00:00:23,076
+Welcome to Optimization for Engineering,
+
+10
+00:00:23,076 --> 00:00:25,861
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:26,181 --> 00:00:30,681
+This is episode fifteen: transportation and assignment problems.
+
+12
+00:00:31,531 --> 00:00:34,936
+First, last episode's challenge: the dual of
+
+13
+00:00:34,936 --> 00:00:38,341
+maximize three x plus two y, with
+
+14
+00:00:38,341 --> 00:00:41,747
+x plus y at most four, and
+
+15
+00:00:41,747 --> 00:00:45,152
+x plus three y at most six.
+
+16
+00:00:45,472 --> 00:00:49,059
+The dual: minimize four u plus six w,
+
+17
+00:00:49,059 --> 00:00:52,646
+with u plus w at least three, and
+
+18
+00:00:52,646 --> 00:00:55,785
+u plus three w at least two.
+
+19
+00:00:56,105 --> 00:00:58,552
+The primal is best at x
+
+20
+00:00:58,552 --> 00:01:00,000
+equals four and y equals zero,
+
+21
+00:01:00,000 --> 00:01:03,039
+with a value of twelve.
+
+22
+00:01:03,359 --> 00:01:07,084
+The dual is best at u equals
+
+23
+00:01:07,084 --> 00:01:10,808
+three and w equals zero, also twelve.
+
+24
+00:01:11,128 --> 00:01:14,565
+Equal values, as strong duality promised.
+
+25
+00:01:14,565 --> 00:01:18,001
+And w is zero because the
+
+26
+00:01:18,001 --> 00:01:21,438
+second constraint has slack: complementary slackness.
+
+27
+00:01:22,288 --> 00:01:25,341
+Here is the setting. Warehouse one holds
+
+28
+00:01:25,341 --> 00:01:28,394
+fifty tons, and warehouse two holds forty.
+
+29
+00:01:28,714 --> 00:01:33,740
+Three stores need thirty, thirty five, and twenty
+
+30
+00:01:33,740 --> 00:01:38,766
+five tons. Total supply equals total demand: ninety.
+
+31
+00:01:39,086 --> 00:01:41,614
+Each route has a cost per
+
+32
+00:01:41,614 --> 00:01:43,720
+ton. These costs are illustrative.
+
+33
+00:01:44,040 --> 00:01:47,205
+The decision: x i j, the tons
+
+34
+00:01:47,205 --> 00:01:50,371
+shipped from warehouse i to store j.
+
+35
+00:01:51,221 --> 00:01:53,983
+As a linear program: minimize the sum
+
+36
+00:01:53,983 --> 00:01:56,746
+of cost times tons over all routes.
+
+37
+00:01:57,066 --> 00:01:59,556
+Each warehouse ships exactly its supply.
+
+38
+00:01:59,876 --> 00:02:02,689
+Each store receives exactly its demand.
+
+39
+00:02:03,009 --> 00:02:06,073
+Every coefficient is zero or one, and this
+
+40
+00:02:06,073 --> 00:02:09,137
+special structure gives us fast methods by hand.
+
+41
+00:02:09,987 --> 00:02:12,948
+Method one: the northwest corner rule.
+
+42
+00:02:12,948 --> 00:02:15,909
+Start at the top left cell.
+
+43
+00:02:16,229 --> 00:02:18,629
+Ship as much as possible, thirty, then
+
+44
+00:02:18,629 --> 00:02:21,030
+move right or down whenever a supply
+
+45
+00:02:21,030 --> 00:02:23,087
+or a demand is used up.
+
+46
+00:02:23,407 --> 00:02:27,326
+Thirty, twenty, fifteen, and twenty five:
+
+47
+00:02:27,326 --> 00:02:30,592
+a feasible plan in seconds.
+
+48
+00:02:30,912 --> 00:02:33,560
+But it ignores the costs completely, and
+
+49
+00:02:33,560 --> 00:02:35,830
+the total is four hundred sixty.
+
+50
+00:02:36,680 --> 00:02:40,589
+Method two: the least cost rule. Always
+
+51
+00:02:40,589 --> 00:02:43,941
+fill the cheapest remaining route first.
+
+52
+00:02:44,261 --> 00:02:47,488
+The cheapest costs three: warehouse two
+
+53
+00:02:47,488 --> 00:02:50,715
+to store two, thirty five tons.
+
+54
+00:02:51,035 --> 00:02:55,912
+Then four: thirty tons to store one. Then
+
+55
+00:02:55,912 --> 00:03:00,789
+seven: five tons. And finally nine: twenty tons.
+
+56
+00:03:01,109 --> 00:03:04,278
+The total drops to four hundred forty.
+
+57
+00:03:04,598 --> 00:03:08,549
+Here linprog confirms that four hundred forty is
+
+58
+00:03:08,549 --> 00:03:12,501
+optimal. In general, you improve the starting plan
+
+59
+00:03:12,501 --> 00:03:15,958
+with the stepping stone or MODI methods.
+
+60
+00:03:16,808 --> 00:03:20,870
+Now the assignment problem: n workers, n jobs,
+
+61
+00:03:20,870 --> 00:03:24,425
+and each worker takes exactly one job.
+
+62
+00:03:24,745 --> 00:03:27,365
+It is a transportation problem in which
+
+63
+00:03:27,365 --> 00:03:29,985
+every supply and every demand equals one.
+
+64
+00:03:30,305 --> 00:03:33,576
+Trying every possibility is hopeless: three
+
+65
+00:03:33,576 --> 00:03:36,847
+workers give six options, but ten
+
+66
+00:03:36,847 --> 00:03:40,118
+workers give more than three million.
+
+67
+00:03:40,438 --> 00:03:42,533
+And twenty workers give more
+
+68
+00:03:42,533 --> 00:03:44,210
+than two billion billion.
+
+69
+00:03:45,060 --> 00:03:48,355
+Example: three cranes must unload three
+
+70
+00:03:48,355 --> 00:03:51,650
+ships. The table shows the hours
+
+71
+00:03:51,650 --> 00:03:54,945
+each crane needs for each ship.
+
+72
+00:03:55,265 --> 00:03:58,167
+The Hungarian method starts from a simple idea:
+
+73
+00:03:58,167 --> 00:04:01,070
+subtracting a constant from a whole row does
+
+74
+00:04:01,070 --> 00:04:03,247
+not change which assignment is best.
+
+75
+00:04:03,567 --> 00:04:05,907
+Because every assignment uses exactly
+
+76
+00:04:05,907 --> 00:04:08,247
+one cell from that row.
+
+77
+00:04:08,567 --> 00:04:11,742
+So subtract each row's minimum:
+
+78
+00:04:11,742 --> 00:04:14,281
+four, two, and four.
+
+79
+00:04:15,131 --> 00:04:17,901
+After the rows, do the same for
+
+80
+00:04:17,901 --> 00:04:20,670
+the columns: the first column has minimum
+
+81
+00:04:20,670 --> 00:04:23,440
+three, and the last has minimum one.
+
+82
+00:04:23,760 --> 00:04:26,544
+Now look at the zeros. They can
+
+83
+00:04:26,544 --> 00:04:29,328
+all be covered with just two lines,
+
+84
+00:04:29,328 --> 00:04:32,111
+but we need three, one per crane.
+
+85
+00:04:32,431 --> 00:04:36,343
+So we adjust: the smallest uncovered number is
+
+86
+00:04:36,343 --> 00:04:40,254
+one. Subtract it from the uncovered cells, and
+
+87
+00:04:40,254 --> 00:04:43,187
+add it where the lines cross.
+
+88
+00:04:44,037 --> 00:04:47,043
+Now there are three independent zeros, one
+
+89
+00:04:47,043 --> 00:04:50,048
+in each row and in each column.
+
+90
+00:04:50,368 --> 00:04:54,234
+Crane three has only one zero: ship
+
+91
+00:04:54,234 --> 00:04:58,100
+two. Then crane one takes ship one,
+
+92
+00:04:58,100 --> 00:05:01,414
+and crane two takes ship three.
+
+93
+00:05:01,734 --> 00:05:05,539
+Back in the original table: eight plus
+
+94
+00:05:05,539 --> 00:05:08,800
+three plus four equals fifteen hours.
+
+95
+00:05:09,120 --> 00:05:12,425
+Checking all six assignments confirms it:
+
+96
+00:05:12,425 --> 00:05:15,180
+fifteen hours is the minimum.
+
+97
+00:05:16,030 --> 00:05:19,364
+Now the exam trap: the greedy shortcut.
+
+98
+00:05:19,684 --> 00:05:22,724
+Take the cheapest cell, two hours, then
+
+99
+00:05:22,724 --> 00:05:25,765
+the cheapest remaining cell, seven, and you
+
+100
+00:05:25,765 --> 00:05:27,937
+are forced to take nine.
+
+101
+00:05:28,257 --> 00:05:31,513
+Total: eighteen hours, three hours
+
+102
+00:05:31,513 --> 00:05:34,117
+worse than the optimum.
+
+103
+00:05:34,437 --> 00:05:37,553
+Rule: grabbing the cheapest cell first can
+
+104
+00:05:37,553 --> 00:05:40,223
+lock you into expensive choices later.
+
+105
+00:05:41,073 --> 00:05:45,905
+Engineer's corner. These two models are everywhere.
+
+106
+00:05:46,225 --> 00:05:49,778
+Logistics companies plan the distribution of fuel,
+
+107
+00:05:49,778 --> 00:05:52,824
+water, and goods as transportation problems.
+
+108
+00:05:53,144 --> 00:05:56,065
+In wireless networks, users are assigned
+
+109
+00:05:56,065 --> 00:05:58,986
+to base stations or to channels.
+
+110
+00:05:59,306 --> 00:06:02,570
+And ride hailing apps and cloud
+
+111
+00:06:02,570 --> 00:06:05,834
+systems match drivers to riders, and
+
+112
+00:06:05,834 --> 00:06:08,554
+tasks to servers, every second.
+
+113
+00:06:09,404 --> 00:06:12,740
+In Python, the assignment problem is one line.
+
+114
+00:06:13,060 --> 00:06:16,029
+We pass the cost matrix to
+
+115
+00:06:16,029 --> 00:06:18,502
+linear sum assignment, from SciPy.
+
+116
+00:06:18,822 --> 00:06:22,093
+It returns which ship each crane takes.
+
+117
+00:06:22,413 --> 00:06:25,139
+Ship one, ship three, ship two,
+
+118
+00:06:25,139 --> 00:06:27,866
+and fifteen hours in total, the
+
+119
+00:06:27,866 --> 00:06:30,137
+same as our Hungarian method.
+
+120
+00:06:30,987 --> 00:06:34,604
+Your turn. In the Hungarian method, a
+
+121
+00:06:34,604 --> 00:06:38,220
+row of costs is seven, three, five.
+
+122
+00:06:38,540 --> 00:06:41,863
+What does this row become after row reduction?
+
+123
+00:06:42,183 --> 00:06:43,691
+Pause the video and decide.
+
+124
+00:06:44,011 --> 00:06:47,975
+The answer is A: subtract the minimum,
+
+125
+00:06:47,975 --> 00:06:51,939
+three, and you get four, zero, two.
+
+126
+00:06:52,789 --> 00:06:55,342
+Now your challenge: beat the
+
+127
+00:06:55,342 --> 00:06:57,894
+algorithm with the Hungarian method.
+
+128
+00:06:58,214 --> 00:07:02,014
+Three workers and three jobs, with
+
+129
+00:07:02,014 --> 00:07:05,813
+these costs: nine, two, seven; six,
+
+130
+00:07:05,813 --> 00:07:09,613
+four, three; and five, eight, one.
+
+131
+00:07:09,933 --> 00:07:13,588
+Find the assignment with the smallest total cost.
+
+132
+00:07:13,908 --> 00:07:16,814
+Write your answer in the comments. The
+
+133
+00:07:16,814 --> 00:07:19,305
+algorithm reveals it in episode sixteen.
+
+134
+00:07:20,155 --> 00:07:21,103
+Let's recap.
+
+135
+00:07:21,423 --> 00:07:24,265
+One: a transportation problem ships supplies to
+
+136
+00:07:24,265 --> 00:07:26,701
+demands at the lowest total cost.
+
+137
+00:07:27,021 --> 00:07:30,005
+Two: the northwest corner and least
+
+138
+00:07:30,005 --> 00:07:32,989
+cost rules give fast starting plans.
+
+139
+00:07:33,309 --> 00:07:36,213
+Three: for assignment, use the
+
+140
+00:07:36,213 --> 00:07:39,118
+Hungarian method, never greedy choices.
+
+141
+00:07:39,968 --> 00:07:44,534
+Next episode: unit three solved problems, a
+
+142
+00:07:44,534 --> 00:07:48,449
+full exam review of linear programming.
+
+143
+00:07:48,769 --> 00:07:50,634
+If this helped you, subscribe to
+
+144
+00:07:50,634 --> 00:07:52,500
+the channel and tap the bell,
+
+145
+00:07:52,500 --> 00:07:54,054
+so you don't miss it.
+
+146
+00:07:54,374 --> 00:07:56,623
+See you in episode sixteen.

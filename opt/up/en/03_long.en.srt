@@ -1,0 +1,655 @@
+1
+00:00:00,350 --> 00:00:03,009
+At this point the ground is perfectly flat.
+
+2
+00:00:03,009 --> 00:00:05,336
+The slope is zero in every direction.
+
+3
+00:00:05,656 --> 00:00:07,150
+So is it the lowest
+
+4
+00:00:07,150 --> 00:00:08,643
+point? Many students say yes.
+
+5
+00:00:08,963 --> 00:00:10,933
+But walk one way and you go up,
+
+6
+00:00:10,933 --> 00:00:12,903
+walk the other way and you go down.
+
+7
+00:00:13,223 --> 00:00:14,888
+This is a saddle point, and
+
+8
+00:00:14,888 --> 00:00:16,554
+today you will learn to tell
+
+9
+00:00:16,554 --> 00:00:18,219
+it apart from a true minimum.
+
+10
+00:00:19,069 --> 00:00:21,600
+Welcome to Optimization for Engineering,
+
+11
+00:00:21,600 --> 00:00:24,132
+with Doctor Mohammad Al Bataineh.
+
+12
+00:00:24,452 --> 00:00:27,529
+This is episode three: gradients, Hessians, and the
+
+13
+00:00:27,529 --> 00:00:30,221
+conditions that prove a point is optimal.
+
+14
+00:00:31,071 --> 00:00:33,818
+First, last episode's challenge: is x to
+
+15
+00:00:33,818 --> 00:00:36,566
+the fourth minus two x squared convex?
+
+16
+00:00:36,886 --> 00:00:39,542
+Differentiate twice: the second derivative is
+
+17
+00:00:39,542 --> 00:00:41,755
+twelve x squared minus four.
+
+18
+00:00:42,075 --> 00:00:44,304
+At zero it equals minus four, so
+
+19
+00:00:44,304 --> 00:00:46,533
+near the middle the curve is a
+
+20
+00:00:46,533 --> 00:00:48,444
+cap. The function is not convex.
+
+21
+00:00:48,764 --> 00:00:51,416
+But the second derivative is non negative when
+
+22
+00:00:51,416 --> 00:00:54,068
+x squared is at least one third, that
+
+23
+00:00:54,068 --> 00:00:56,721
+is, when the absolute value of x is
+
+24
+00:00:56,721 --> 00:00:58,710
+at least one over root three.
+
+25
+00:00:59,030 --> 00:01:01,810
+So the function is convex on each side,
+
+26
+00:01:01,810 --> 00:01:04,589
+where the absolute value of x is at
+
+27
+00:01:04,589 --> 00:01:07,022
+least about zero point five seven seven.
+
+28
+00:01:07,872 --> 00:01:10,186
+Imagine you are standing on a sand dune,
+
+29
+00:01:10,186 --> 00:01:12,211
+and you want the fastest way up.
+
+30
+00:01:12,531 --> 00:01:14,892
+The gradient is the vector of
+
+31
+00:01:14,892 --> 00:01:17,253
+partial derivatives, one for each variable.
+
+32
+00:01:17,573 --> 00:01:19,944
+At every point it aims in the
+
+33
+00:01:19,944 --> 00:01:22,315
+direction of steepest ascent, and it is
+
+34
+00:01:22,315 --> 00:01:24,347
+always perpendicular to the contour line.
+
+35
+00:01:24,667 --> 00:01:27,320
+For f equals x squared plus two y
+
+36
+00:01:27,320 --> 00:01:29,973
+squared, the gradient is two x, four y.
+
+37
+00:01:30,293 --> 00:01:32,326
+At the point one, one, it is
+
+38
+00:01:32,326 --> 00:01:34,358
+two, four: it climbs faster in y,
+
+39
+00:01:34,358 --> 00:01:35,810
+where the bowl is steeper.
+
+40
+00:01:36,130 --> 00:01:38,199
+To go downhill, the ball moves
+
+41
+00:01:38,199 --> 00:01:40,269
+against the gradient, and it reaches
+
+42
+00:01:40,269 --> 00:01:42,338
+the bottom where the gradient vanishes.
+
+43
+00:01:43,188 --> 00:01:45,339
+At a smooth minimum, the ground
+
+44
+00:01:45,339 --> 00:01:47,491
+is flat. So the first-order condition
+
+45
+00:01:47,491 --> 00:01:49,642
+says the gradient must be zero.
+
+46
+00:01:49,962 --> 00:01:52,549
+For this curve, the derivative is zero at
+
+47
+00:01:52,549 --> 00:01:55,136
+one point five, and that is the minimum.
+
+48
+00:01:55,456 --> 00:01:57,954
+But it is also zero at the origin,
+
+49
+00:01:57,954 --> 00:02:00,452
+where the curve flattens and keeps going down.
+
+50
+00:02:00,772 --> 00:02:03,584
+Points where the gradient is zero are
+
+51
+00:02:03,584 --> 00:02:06,396
+called stationary points. They are only candidates.
+
+52
+00:02:06,716 --> 00:02:08,849
+A zero gradient is necessary for
+
+53
+00:02:08,849 --> 00:02:10,983
+a minimum, but it is not
+
+54
+00:02:10,983 --> 00:02:13,116
+sufficient. We need a second test.
+
+55
+00:02:13,966 --> 00:02:17,035
+The second test uses the Hessian at the
+
+56
+00:02:17,035 --> 00:02:19,721
+stationary point, the matrix of second derivatives.
+
+57
+00:02:20,041 --> 00:02:23,173
+If all its eigenvalues are positive, the surface
+
+58
+00:02:23,173 --> 00:02:26,305
+curves up in every direction: a local minimum.
+
+59
+00:02:26,625 --> 00:02:29,235
+If all are negative, it curves down
+
+60
+00:02:29,235 --> 00:02:31,472
+in every direction: a local maximum.
+
+61
+00:02:31,792 --> 00:02:34,219
+If the signs are mixed, it curves up
+
+62
+00:02:34,219 --> 00:02:36,647
+one way and down another: a saddle point.
+
+63
+00:02:36,967 --> 00:02:39,852
+And if some eigenvalue is zero, the test
+
+64
+00:02:39,852 --> 00:02:42,737
+cannot decide, and you must look more closely.
+
+65
+00:02:43,587 --> 00:02:45,670
+Here is the classic saddle: f
+
+66
+00:02:45,670 --> 00:02:47,753
+equals x squared minus y squared.
+
+67
+00:02:48,073 --> 00:02:50,692
+Along the x direction, the ball rolls down
+
+68
+00:02:50,692 --> 00:02:53,311
+to the centre, where the gradient is zero.
+
+69
+00:02:53,631 --> 00:02:56,763
+The Hessian has two and minus two on
+
+70
+00:02:56,763 --> 00:02:59,895
+its diagonal, one positive and one negative eigenvalue.
+
+71
+00:03:00,215 --> 00:03:02,478
+So give the ball the smallest push
+
+72
+00:03:02,478 --> 00:03:04,741
+along y, and it rolls away downhill.
+
+73
+00:03:05,061 --> 00:03:07,358
+The centre is a saddle point: flat,
+
+74
+00:03:07,358 --> 00:03:09,654
+but neither a minimum nor a maximum.
+
+75
+00:03:10,504 --> 00:03:13,233
+Worked example one: find and classify the
+
+76
+00:03:13,233 --> 00:03:15,961
+stationary point of f equals two x
+
+77
+00:03:15,961 --> 00:03:18,689
+squared plus two x y plus y
+
+78
+00:03:18,689 --> 00:03:20,248
+squared minus two x.
+
+79
+00:03:20,568 --> 00:03:22,480
+Set the gradient to zero: four
+
+80
+00:03:22,480 --> 00:03:24,392
+x plus two y minus two,
+
+81
+00:03:24,392 --> 00:03:26,304
+and two x plus two y.
+
+82
+00:03:26,624 --> 00:03:29,478
+The second equation gives y equals minus x,
+
+83
+00:03:29,478 --> 00:03:32,333
+so two x minus two is zero, and
+
+84
+00:03:32,333 --> 00:03:34,474
+the point is one, minus one.
+
+85
+00:03:34,794 --> 00:03:37,027
+The Hessian has a positive corner,
+
+86
+00:03:37,027 --> 00:03:39,261
+four, and a positive determinant, eight
+
+87
+00:03:39,261 --> 00:03:41,123
+minus four, which is four.
+
+88
+00:03:41,443 --> 00:03:43,965
+So it is a minimum, with f
+
+89
+00:03:43,965 --> 00:03:46,488
+equal to minus one. And since the
+
+90
+00:03:46,488 --> 00:03:49,011
+Hessian is constant and positive definite, f
+
+91
+00:03:49,011 --> 00:03:51,533
+is convex, so this minimum is global.
+
+92
+00:03:52,383 --> 00:03:55,123
+Worked example two: f equals x cubed
+
+93
+00:03:55,123 --> 00:03:57,862
+plus y cubed minus three x y.
+
+94
+00:03:58,182 --> 00:04:01,284
+The gradient is zero when x squared equals
+
+95
+00:04:01,284 --> 00:04:04,387
+y and y squared equals x, which gives
+
+96
+00:04:04,387 --> 00:04:07,101
+two points: zero, zero, and one, one.
+
+97
+00:04:07,421 --> 00:04:09,322
+The Hessian is six x, minus
+
+98
+00:04:09,322 --> 00:04:10,907
+three, minus three, six y.
+
+99
+00:04:11,227 --> 00:04:13,635
+At the origin its determinant is minus
+
+100
+00:04:13,635 --> 00:04:16,043
+nine, so the origin is a saddle.
+
+101
+00:04:16,363 --> 00:04:19,310
+At one, one, the determinant is twenty seven
+
+102
+00:04:19,310 --> 00:04:22,258
+and the corner is six, both positive: a
+
+103
+00:04:22,258 --> 00:04:25,206
+local minimum, with f equal to minus one.
+
+104
+00:04:25,526 --> 00:04:27,652
+Watch two balls: both slide past the
+
+105
+00:04:27,652 --> 00:04:29,474
+saddle and settle at the minimum.
+
+106
+00:04:30,324 --> 00:04:33,337
+Now the exam trap. Take f equals minus
+
+107
+00:04:33,337 --> 00:04:36,350
+x squared minus y squared plus x y,
+
+108
+00:04:36,350 --> 00:04:38,986
+with a stationary point at the origin.
+
+109
+00:04:39,306 --> 00:04:41,581
+The determinant of the Hessian is
+
+110
+00:04:41,581 --> 00:04:43,855
+four minus one, which is three.
+
+111
+00:04:43,855 --> 00:04:46,129
+Positive, so many students write: minimum.
+
+112
+00:04:46,449 --> 00:04:49,193
+But the corner entry is minus two.
+
+113
+00:04:49,193 --> 00:04:51,937
+Both eigenvalues, minus one and minus three,
+
+114
+00:04:51,937 --> 00:04:54,289
+are negative: it is a maximum.
+
+115
+00:04:54,609 --> 00:04:57,109
+The rule: a positive determinant only
+
+116
+00:04:57,109 --> 00:04:59,608
+says minimum or maximum. The sign
+
+117
+00:04:59,608 --> 00:05:02,107
+of the corner entry decides which.
+
+118
+00:05:02,957 --> 00:05:05,807
+These conditions are not just exam questions.
+
+119
+00:05:06,127 --> 00:05:08,473
+A structure at rest, like a bridge
+
+120
+00:05:08,473 --> 00:05:10,818
+or a truss, sits at a stationary
+
+121
+00:05:10,818 --> 00:05:12,494
+point of its potential energy.
+
+122
+00:05:12,814 --> 00:05:16,095
+It is stable when the Hessian, which engineers
+
+123
+00:05:16,095 --> 00:05:19,377
+call the stiffness matrix, is positive definite. When
+
+124
+00:05:19,377 --> 00:05:22,249
+it loses that property, the structure buckles.
+
+125
+00:05:22,569 --> 00:05:25,333
+And training a neural network means following
+
+126
+00:05:25,333 --> 00:05:28,097
+gradients of millions of weights, through a
+
+127
+00:05:28,097 --> 00:05:30,071
+landscape full of saddle points.
+
+128
+00:05:30,921 --> 00:05:32,668
+Let's classify the points of
+
+129
+00:05:32,668 --> 00:05:34,066
+example two in Python.
+
+130
+00:05:34,386 --> 00:05:35,940
+We write the Hessian as a
+
+131
+00:05:35,940 --> 00:05:37,494
+small function of x and y.
+
+132
+00:05:37,814 --> 00:05:39,638
+Then we print its eigenvalues
+
+133
+00:05:39,638 --> 00:05:41,097
+at each stationary point.
+
+134
+00:05:41,417 --> 00:05:43,519
+At the origin we get minus three
+
+135
+00:05:43,519 --> 00:05:45,620
+and three, a saddle. At one, one
+
+136
+00:05:45,620 --> 00:05:47,722
+we get three and nine, a minimum.
+
+137
+00:05:48,572 --> 00:05:51,386
+Your turn. At a stationary point, the Hessian
+
+138
+00:05:51,386 --> 00:05:53,848
+is diagonal, with two and minus three.
+
+139
+00:05:54,168 --> 00:05:56,150
+Is the point a minimum, a maximum,
+
+140
+00:05:56,150 --> 00:05:58,132
+a saddle, or can we not tell?
+
+141
+00:05:58,452 --> 00:05:59,912
+Pause the video and decide.
+
+142
+00:06:00,232 --> 00:06:03,066
+The answer is C. One positive and
+
+143
+00:06:03,066 --> 00:06:05,899
+one negative eigenvalue means a saddle point.
+
+144
+00:06:06,749 --> 00:06:08,527
+Now your challenge for this
+
+145
+00:06:08,527 --> 00:06:09,948
+episode: beat the algorithm.
+
+146
+00:06:10,268 --> 00:06:13,396
+Find every stationary point of f equals x
+
+147
+00:06:13,396 --> 00:06:16,133
+cubed minus three x plus y squared.
+
+148
+00:06:16,453 --> 00:06:19,967
+Then classify each one: minimum, maximum, or saddle?
+
+149
+00:06:20,287 --> 00:06:22,766
+Write your answer in the comments. The
+
+150
+00:06:22,766 --> 00:06:24,890
+algorithm reveals it in episode four.
+
+151
+00:06:25,740 --> 00:06:26,686
+Let's recap.
+
+152
+00:06:27,006 --> 00:06:29,089
+One: the gradient points in the
+
+153
+00:06:29,089 --> 00:06:31,171
+direction of steepest ascent, so we
+
+154
+00:06:31,171 --> 00:06:32,907
+descend by moving against it.
+
+155
+00:06:33,227 --> 00:06:35,264
+Two: a zero gradient gives
+
+156
+00:06:35,264 --> 00:06:37,302
+the candidates, the stationary points.
+
+157
+00:06:37,622 --> 00:06:41,463
+Three: the Hessian decides. All eigenvalues positive, a
+
+158
+00:06:41,463 --> 00:06:45,305
+minimum. All negative, a maximum. Mixed, a saddle.
+
+159
+00:06:46,155 --> 00:06:49,258
+Next episode: one variable search, with bisection,
+
+160
+00:06:49,258 --> 00:06:51,917
+the golden section, and Newton's method.
+
+161
+00:06:52,237 --> 00:06:53,752
+If this helped you, subscribe to
+
+162
+00:06:53,752 --> 00:06:55,267
+the channel and tap the bell,
+
+163
+00:06:55,267 --> 00:06:56,529
+so you don't miss it.
+
+164
+00:06:56,849 --> 00:06:58,213
+See you in episode four.

@@ -1,0 +1,751 @@
+1
+00:00:00,350 --> 00:00:03,587
+Every neural network, and many engineering solvers,
+
+2
+00:00:03,587 --> 00:00:06,823
+rely on one simple idea: walk downhill.
+
+3
+00:00:07,143 --> 00:00:09,175
+But choose the step size badly, and
+
+4
+00:00:09,175 --> 00:00:11,207
+the ball flies out of the valley.
+
+5
+00:00:11,527 --> 00:00:13,679
+Choose it too small, and you wait forever.
+
+6
+00:00:13,999 --> 00:00:16,354
+Today: gradient descent, and how to choose
+
+7
+00:00:16,354 --> 00:00:18,372
+that one number, the learning rate.
+
+8
+00:00:19,222 --> 00:00:21,754
+Welcome to Optimization for Engineering,
+
+9
+00:00:21,754 --> 00:00:24,285
+with Doctor Mohammad Al Bataineh.
+
+10
+00:00:24,605 --> 00:00:27,334
+This is episode six, and the start of
+
+11
+00:00:27,334 --> 00:00:29,721
+unit two: gradient descent and line search.
+
+12
+00:00:30,571 --> 00:00:33,869
+First, last episode's challenge: minimize x squared
+
+13
+00:00:33,869 --> 00:00:37,167
+plus sixteen over x, for positive x.
+
+14
+00:00:37,487 --> 00:00:40,179
+The derivative is two x minus sixteen
+
+15
+00:00:40,179 --> 00:00:42,872
+over x squared. It vanishes when x
+
+16
+00:00:42,872 --> 00:00:45,564
+cubed equals eight, so x equals two.
+
+17
+00:00:45,884 --> 00:00:48,533
+The second derivative, two plus thirty two
+
+18
+00:00:48,533 --> 00:00:51,181
+over x cubed, is positive for every
+
+19
+00:00:51,181 --> 00:00:53,829
+positive x, so f is convex there.
+
+20
+00:00:54,149 --> 00:00:56,515
+So the stationary point is the global
+
+21
+00:00:56,515 --> 00:00:58,543
+minimum, and the ball confirms it.
+
+22
+00:00:58,863 --> 00:01:01,118
+x equals two, and the minimum value
+
+23
+00:01:01,118 --> 00:01:03,373
+is four plus eight, which is twelve.
+
+24
+00:01:04,223 --> 00:01:07,100
+Gradient descent is the gold ball in code.
+
+25
+00:01:07,100 --> 00:01:09,978
+From the current point, step against the gradient.
+
+26
+00:01:10,298 --> 00:01:12,210
+The new point is the old
+
+27
+00:01:12,210 --> 00:01:14,123
+point minus alpha times the gradient.
+
+28
+00:01:14,443 --> 00:01:16,602
+Alpha is the step size. In machine
+
+29
+00:01:16,602 --> 00:01:18,760
+learning it is called the learning rate.
+
+30
+00:01:19,080 --> 00:01:21,405
+For x squared with alpha equal
+
+31
+00:01:21,405 --> 00:01:23,731
+to zero point two, every step
+
+32
+00:01:23,731 --> 00:01:26,056
+multiplies x by zero point six.
+
+33
+00:01:26,376 --> 00:01:28,976
+Notice that the steps shrink by themselves, because
+
+34
+00:01:28,976 --> 00:01:31,251
+the slope gets flatter near the bottom.
+
+35
+00:01:32,101 --> 00:01:34,414
+Let's race three learning rates on
+
+36
+00:01:34,414 --> 00:01:36,726
+x squared. Each step multiplies x
+
+37
+00:01:36,726 --> 00:01:38,653
+by one minus two alpha.
+
+38
+00:01:38,973 --> 00:01:41,392
+With alpha zero point zero five,
+
+39
+00:01:41,392 --> 00:01:43,811
+x shrinks by only ten percent
+
+40
+00:01:43,811 --> 00:01:46,231
+per step. Safe, but painfully slow.
+
+41
+00:01:46,551 --> 00:01:48,911
+With alpha zero point four, x shrinks
+
+42
+00:01:48,911 --> 00:01:51,272
+five times per step, and the ball
+
+43
+00:01:51,272 --> 00:01:52,958
+is home almost at once.
+
+44
+00:01:53,278 --> 00:01:55,921
+With alpha one point zero five, the
+
+45
+00:01:55,921 --> 00:01:58,564
+factor is minus one point one. The
+
+46
+00:01:58,564 --> 00:02:01,207
+ball overshoots, jumps to the other side,
+
+47
+00:02:01,207 --> 00:02:03,095
+and climbs higher every time.
+
+48
+00:02:03,415 --> 00:02:05,362
+Too small is slow, too big
+
+49
+00:02:05,362 --> 00:02:07,309
+explodes. The art is in between.
+
+50
+00:02:08,159 --> 00:02:10,723
+Why does that happen? For a parabola
+
+51
+00:02:10,723 --> 00:02:13,287
+with curvature a, each step multiplies x
+
+52
+00:02:13,287 --> 00:02:15,484
+by one minus alpha times a.
+
+53
+00:02:15,804 --> 00:02:18,474
+The steps shrink only if that factor is
+
+54
+00:02:18,474 --> 00:02:21,143
+between minus one and one, so alpha must
+
+55
+00:02:21,143 --> 00:02:23,479
+lie between zero and two over a.
+
+56
+00:02:23,799 --> 00:02:26,019
+And alpha equal to one over a lands
+
+57
+00:02:26,019 --> 00:02:27,961
+on the bottom in a single step.
+
+58
+00:02:28,281 --> 00:02:31,152
+In many variables, the steepest direction rules:
+
+59
+00:02:31,152 --> 00:02:34,023
+alpha must stay below two over the
+
+60
+00:02:34,023 --> 00:02:36,074
+largest eigenvalue of the Hessian.
+
+61
+00:02:36,924 --> 00:02:39,444
+Now a narrow valley: f equals x
+
+62
+00:02:39,444 --> 00:02:41,964
+squared plus ten y squared. It is
+
+63
+00:02:41,964 --> 00:02:44,123
+ten times steeper across than along.
+
+64
+00:02:44,443 --> 00:02:46,274
+The minimum is at the centre, at
+
+65
+00:02:46,274 --> 00:02:48,105
+the end of a long flat floor.
+
+66
+00:02:48,425 --> 00:02:50,419
+The gradient points mostly across the
+
+67
+00:02:50,419 --> 00:02:52,413
+valley, not along it, so the
+
+68
+00:02:52,413 --> 00:02:54,407
+ball bounces from wall to wall.
+
+69
+00:02:54,727 --> 00:02:57,010
+And alpha cannot be larger, because
+
+70
+00:02:57,010 --> 00:02:59,293
+the steep direction would explode. So
+
+71
+00:02:59,293 --> 00:03:01,577
+progress along the floor is slow.
+
+72
+00:03:01,897 --> 00:03:04,483
+With the best safe step, it takes
+
+73
+00:03:04,483 --> 00:03:07,069
+forty five steps to get the gradient
+
+74
+00:03:07,069 --> 00:03:09,655
+below one thousandth. This zig-zag is the
+
+75
+00:03:09,655 --> 00:03:11,502
+classic weakness of gradient descent.
+
+76
+00:03:12,352 --> 00:03:14,765
+A smarter idea: at every step, choose
+
+77
+00:03:14,765 --> 00:03:17,178
+alpha to go as far down as
+
+78
+00:03:17,178 --> 00:03:18,901
+possible along the current direction.
+
+79
+00:03:19,221 --> 00:03:21,898
+That is a one variable problem, exactly
+
+80
+00:03:21,898 --> 00:03:24,575
+what we solved in episode four. It
+
+81
+00:03:24,575 --> 00:03:26,487
+is called exact line search.
+
+82
+00:03:26,807 --> 00:03:29,233
+Each step stops where the new gradient
+
+83
+00:03:29,233 --> 00:03:31,658
+is perpendicular to the old direction, so
+
+84
+00:03:31,658 --> 00:03:33,737
+the path turns at right angles.
+
+85
+00:03:34,057 --> 00:03:36,598
+It needs twenty one steps instead of
+
+86
+00:03:36,598 --> 00:03:39,140
+forty five. Better, but still a zig-zag:
+
+87
+00:03:39,140 --> 00:03:41,682
+the direction itself is the real problem,
+
+88
+00:03:41,682 --> 00:03:43,497
+and episode seven fixes it.
+
+89
+00:03:44,347 --> 00:03:47,436
+In practice, exact line search is too expensive.
+
+90
+00:03:47,436 --> 00:03:50,526
+Engineers use backtracking with the Armijo condition. Let's
+
+91
+00:03:50,526 --> 00:03:53,615
+run it at the point one, one, for
+
+92
+00:03:53,615 --> 00:03:55,932
+x squared plus ten y squared.
+
+93
+00:03:56,252 --> 00:03:58,514
+Here f is eleven, the gradient is
+
+94
+00:03:58,514 --> 00:04:00,777
+two, twenty, and its squared length is
+
+95
+00:04:00,777 --> 00:04:03,039
+four hundred and four. Accept a step
+
+96
+00:04:03,039 --> 00:04:05,301
+only if f drops by at least
+
+97
+00:04:05,301 --> 00:04:07,240
+a tenth of alpha times that.
+
+98
+00:04:07,560 --> 00:04:10,450
+Start with alpha equal to one: f
+
+99
+00:04:10,450 --> 00:04:13,341
+jumps to three thousand six hundred eleven.
+
+100
+00:04:13,341 --> 00:04:16,231
+Rejected. Halve it: eight hundred ten. Rejected.
+
+101
+00:04:16,551 --> 00:04:19,367
+A quarter gives one hundred sixty, and an
+
+102
+00:04:19,367 --> 00:04:21,831
+eighth gives twenty three. Both still fail.
+
+103
+00:04:22,151 --> 00:04:24,739
+At one sixteenth, f is one point
+
+104
+00:04:24,739 --> 00:04:27,326
+three nine, below the target of eight
+
+105
+00:04:27,326 --> 00:04:29,913
+point four seven five. Accepted after five
+
+106
+00:04:29,913 --> 00:04:32,501
+tries, and the cost dropped from eleven
+
+107
+00:04:32,501 --> 00:04:34,349
+to under one point four.
+
+108
+00:04:35,199 --> 00:04:38,292
+Worked example: two steps of gradient descent on
+
+109
+00:04:38,292 --> 00:04:41,384
+x squared plus four y squared, with alpha
+
+110
+00:04:41,384 --> 00:04:43,704
+zero point one, from two, one.
+
+111
+00:04:44,024 --> 00:04:46,326
+The gradient there is four, eight. Subtract
+
+112
+00:04:46,326 --> 00:04:48,628
+a tenth of it, and we reach
+
+113
+00:04:48,628 --> 00:04:50,602
+one point six, zero point two.
+
+114
+00:04:50,922 --> 00:04:53,789
+The new gradient is three point two, one
+
+115
+00:04:53,789 --> 00:04:56,656
+point six, and the second step lands at
+
+116
+00:04:56,656 --> 00:04:59,523
+one point two eight, zero point zero four.
+
+117
+00:04:59,843 --> 00:05:02,931
+The cost falls from eight to two point
+
+118
+00:05:02,931 --> 00:05:06,018
+seven two, then to one point six four.
+
+119
+00:05:06,018 --> 00:05:09,105
+Notice y is almost solved while x lags
+
+120
+00:05:09,105 --> 00:05:11,421
+behind: the steep direction converges first.
+
+121
+00:05:12,271 --> 00:05:14,133
+Now the exam trap, on x
+
+122
+00:05:14,133 --> 00:05:15,996
+squared plus ten y squared again.
+
+123
+00:05:16,316 --> 00:05:19,305
+A student notices that alpha equal to zero
+
+124
+00:05:19,305 --> 00:05:22,294
+point five solves x in one step, and
+
+125
+00:05:22,294 --> 00:05:25,283
+uses it. But in y the factor is
+
+126
+00:05:25,283 --> 00:05:28,272
+minus nine: one, minus nine, eighty one, minus
+
+127
+00:05:28,272 --> 00:05:29,767
+seven hundred twenty nine.
+
+128
+00:05:30,087 --> 00:05:32,774
+The Hessian eigenvalues are two and twenty.
+
+129
+00:05:32,774 --> 00:05:35,461
+The largest one sets the limit: alpha
+
+130
+00:05:35,461 --> 00:05:38,148
+must stay below two over twenty, which
+
+131
+00:05:38,148 --> 00:05:39,683
+is zero point one.
+
+132
+00:05:40,003 --> 00:05:42,227
+The rule: keep alpha below two
+
+133
+00:05:42,227 --> 00:05:44,451
+over the largest Hessian eigenvalue, or
+
+134
+00:05:44,451 --> 00:05:46,674
+let a line search choose it.
+
+135
+00:05:47,524 --> 00:05:50,286
+Where is gradient descent used? Above all,
+
+136
+00:05:50,286 --> 00:05:53,048
+in training neural networks, with millions or
+
+137
+00:05:53,048 --> 00:05:55,810
+even billions of weights. The learning rate
+
+138
+00:05:55,810 --> 00:05:58,178
+is the first setting engineers tune.
+
+139
+00:05:58,498 --> 00:06:01,915
+Narrow valleys often come from mixing units, like
+
+140
+00:06:01,915 --> 00:06:05,332
+meters and millimeters. Scaling the variables to similar
+
+141
+00:06:05,332 --> 00:06:08,748
+sizes rounds the valley and kills the zig-zag.
+
+142
+00:06:09,068 --> 00:06:11,968
+And professional solvers hide a line search
+
+143
+00:06:11,968 --> 00:06:14,868
+inside, usually Armijo or Wolfe conditions, so
+
+144
+00:06:14,868 --> 00:06:17,353
+you never pick alpha by hand.
+
+145
+00:06:17,673 --> 00:06:19,992
+Gradient descent is simple and cheap
+
+146
+00:06:19,992 --> 00:06:22,310
+per step. That is exactly why
+
+147
+00:06:22,310 --> 00:06:24,242
+it scales to giant problems.
+
+148
+00:06:25,092 --> 00:06:26,879
+Let's test three learning rates in
+
+149
+00:06:26,879 --> 00:06:28,368
+a few lines of NumPy.
+
+150
+00:06:28,688 --> 00:06:31,302
+We write the gradient of x squared plus
+
+151
+00:06:31,302 --> 00:06:33,916
+ten y squared, and run one hundred steps
+
+152
+00:06:33,916 --> 00:06:35,877
+from two, one, for each alpha.
+
+153
+00:06:36,197 --> 00:06:37,767
+Then print where each run ends.
+
+154
+00:06:38,087 --> 00:06:40,910
+Zero point zero one is still far
+
+155
+00:06:40,910 --> 00:06:43,733
+away, zero point zero nine reaches the
+
+156
+00:06:43,733 --> 00:06:46,556
+minimum, and zero point one one explodes
+
+157
+00:06:46,556 --> 00:06:48,169
+to about eighty million.
+
+158
+00:06:49,019 --> 00:06:51,203
+Your turn. Gradient descent on x
+
+159
+00:06:51,203 --> 00:06:53,386
+squared, with alpha equal to one,
+
+160
+00:06:53,386 --> 00:06:55,206
+starting at one point five.
+
+161
+00:06:55,526 --> 00:06:57,982
+Does it converge, diverge, bounce, or stop?
+
+162
+00:06:58,302 --> 00:06:59,761
+Pause the video and decide.
+
+163
+00:07:00,081 --> 00:07:02,573
+The answer is C. The factor one
+
+164
+00:07:02,573 --> 00:07:05,064
+minus two alpha is minus one, so
+
+165
+00:07:05,064 --> 00:07:07,556
+x flips between one point five and
+
+166
+00:07:07,556 --> 00:07:09,335
+minus one point five forever.
+
+167
+00:07:10,185 --> 00:07:11,962
+Now your challenge for this
+
+168
+00:07:11,962 --> 00:07:13,384
+episode: beat the algorithm.
+
+169
+00:07:13,704 --> 00:07:16,506
+Run gradient descent on five x squared.
+
+170
+00:07:16,506 --> 00:07:19,308
+Which values of alpha make it diverge?
+
+171
+00:07:19,628 --> 00:07:21,043
+And which alpha reaches the
+
+172
+00:07:21,043 --> 00:07:22,458
+minimum in a single step?
+
+173
+00:07:22,778 --> 00:07:25,255
+Write your answer in the comments. The
+
+174
+00:07:25,255 --> 00:07:27,378
+algorithm reveals it in episode seven.
+
+175
+00:07:28,228 --> 00:07:29,175
+Let's recap.
+
+176
+00:07:29,495 --> 00:07:32,361
+One: gradient descent steps against the gradient,
+
+177
+00:07:32,361 --> 00:07:34,818
+scaled by the learning rate alpha.
+
+178
+00:07:35,138 --> 00:07:38,419
+Two: it is safe when alpha is between
+
+179
+00:07:38,419 --> 00:07:41,701
+zero and two over the largest Hessian eigenvalue.
+
+180
+00:07:41,701 --> 00:07:44,162
+Too big explodes, too small crawls.
+
+181
+00:07:44,482 --> 00:07:47,802
+Three: narrow valleys cause zig-zags, and line searches,
+
+182
+00:07:47,802 --> 00:07:50,707
+exact or Armijo, choose alpha for you.
+
+183
+00:07:51,557 --> 00:07:54,429
+Next episode: Newton and quasi-Newton methods,
+
+184
+00:07:54,429 --> 00:07:57,301
+which straighten the zig-zag using curvature.
+
+185
+00:07:57,621 --> 00:07:59,136
+If this helped you, subscribe to
+
+186
+00:07:59,136 --> 00:08:00,651
+the channel and tap the bell,
+
+187
+00:08:00,651 --> 00:08:01,913
+so you don't miss it.
+
+188
+00:08:02,233 --> 00:08:03,653
+See you in episode seven.

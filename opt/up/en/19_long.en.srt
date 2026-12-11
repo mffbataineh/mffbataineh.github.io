@@ -1,0 +1,555 @@
+1
+00:00:00,350 --> 00:00:02,392
+What if a computer could simply ignore
+
+2
+00:00:02,392 --> 00:00:04,434
+a constraint, as long as it pays
+
+3
+00:00:04,434 --> 00:00:05,892
+a fine for breaking it?
+
+4
+00:00:06,212 --> 00:00:07,922
+Make the fine bigger, and the
+
+5
+00:00:07,922 --> 00:00:09,632
+answer moves closer to the rule.
+
+6
+00:00:09,952 --> 00:00:11,453
+Make it huge, and the
+
+7
+00:00:11,453 --> 00:00:12,655
+answer almost obeys it.
+
+8
+00:00:12,975 --> 00:00:15,574
+That is the penalty method, and its twin,
+
+9
+00:00:15,574 --> 00:00:17,848
+the barrier method, is our topic today.
+
+10
+00:00:18,698 --> 00:00:21,230
+Welcome to Optimization for Engineering,
+
+11
+00:00:21,230 --> 00:00:23,761
+with Doctor Mohammad Al Bataineh.
+
+12
+00:00:24,081 --> 00:00:26,716
+This is episode nineteen: penalty and
+
+13
+00:00:26,716 --> 00:00:29,350
+barrier methods, how to turn a
+
+14
+00:00:29,350 --> 00:00:31,984
+constrained problem into easy unconstrained ones.
+
+15
+00:00:32,834 --> 00:00:35,284
+First, the answer to last episode's
+
+16
+00:00:35,284 --> 00:00:37,733
+challenge: minimize x minus three, squared,
+
+17
+00:00:37,733 --> 00:00:39,775
+with x at most one.
+
+18
+00:00:40,095 --> 00:00:41,853
+The free minimum at three is
+
+19
+00:00:41,853 --> 00:00:43,612
+behind the wall, so the ball
+
+20
+00:00:43,612 --> 00:00:45,077
+stops at x equals one.
+
+21
+00:00:45,397 --> 00:00:47,762
+There the slope is minus four,
+
+22
+00:00:47,762 --> 00:00:50,126
+and stationarity says two times x
+
+23
+00:00:50,126 --> 00:00:52,491
+minus three, plus mu, equals zero.
+
+24
+00:00:52,811 --> 00:00:55,456
+So mu equals four, positive, as a wall's
+
+25
+00:00:55,456 --> 00:00:58,101
+force must be. Keep the number four in
+
+26
+00:00:58,101 --> 00:01:00,086
+mind, it will come back today.
+
+27
+00:01:00,936 --> 00:01:03,087
+Here is the idea. We start
+
+28
+00:01:03,087 --> 00:01:05,239
+with minimize f, subject to g
+
+29
+00:01:05,239 --> 00:01:07,391
+less than or equal to zero.
+
+30
+00:01:07,711 --> 00:01:10,956
+The penalty method adds a fine, rho times
+
+31
+00:01:10,956 --> 00:01:14,200
+the violation squared. Inside the region the fine
+
+32
+00:01:14,200 --> 00:01:16,634
+is zero, outside it grows fast.
+
+33
+00:01:16,954 --> 00:01:19,568
+The barrier method adds minus mu times the
+
+34
+00:01:19,568 --> 00:01:22,182
+log of minus g. It is a fence
+
+35
+00:01:22,182 --> 00:01:24,797
+that shoots to infinity at the boundary, so
+
+36
+00:01:24,797 --> 00:01:26,431
+you never leave the region.
+
+37
+00:01:26,751 --> 00:01:29,363
+Then we solve a sequence of easy
+
+38
+00:01:29,363 --> 00:01:31,974
+problems: rho growing, or mu shrinking, and
+
+39
+00:01:31,974 --> 00:01:34,586
+the answers slide toward the true optimum.
+
+40
+00:01:35,436 --> 00:01:38,281
+Let's apply it to last episode's problem: x
+
+41
+00:01:38,281 --> 00:01:41,126
+minus three squared, with x at most one.
+
+42
+00:01:41,446 --> 00:01:43,376
+With rho equal to one, the
+
+43
+00:01:43,376 --> 00:01:45,306
+fine is mild, and the minimum
+
+44
+00:01:45,306 --> 00:01:46,915
+sits at two, far outside.
+
+45
+00:01:47,235 --> 00:01:49,366
+With rho equal to ten, the minimum
+
+46
+00:01:49,366 --> 00:01:51,193
+moves to one point one eight.
+
+47
+00:01:51,513 --> 00:01:53,666
+With rho equal to one hundred, it
+
+48
+00:01:53,666 --> 00:01:55,512
+is at one point zero two.
+
+49
+00:01:55,832 --> 00:01:58,295
+Notice: the answers always approach the
+
+50
+00:01:58,295 --> 00:02:00,759
+wall from outside. The penalty method
+
+51
+00:02:00,759 --> 00:02:03,223
+is slightly infeasible at every step.
+
+52
+00:02:04,073 --> 00:02:06,264
+Now let's find the penalty path by hand.
+
+53
+00:02:06,584 --> 00:02:08,916
+Outside the wall, the penalty function
+
+54
+00:02:08,916 --> 00:02:11,249
+is x minus three squared, plus
+
+55
+00:02:11,249 --> 00:02:13,581
+rho times x minus one squared.
+
+56
+00:02:13,901 --> 00:02:15,487
+Set the derivative to zero.
+
+57
+00:02:15,807 --> 00:02:17,903
+And we get x of rho equals
+
+58
+00:02:17,903 --> 00:02:19,000
+three plus rho, over one plus rho.
+
+59
+00:02:20,320 --> 00:02:23,030
+The violation is two over one plus rho,
+
+60
+00:02:23,030 --> 00:02:25,401
+which goes to zero as rho grows.
+
+61
+00:02:25,721 --> 00:02:28,736
+And here is a bonus: two rho times
+
+62
+00:02:28,736 --> 00:02:31,751
+the violation tends to four. That is exactly
+
+63
+00:02:31,751 --> 00:02:34,012
+the multiplier mu from last episode.
+
+64
+00:02:34,862 --> 00:02:37,127
+Now the barrier method on the same problem.
+
+65
+00:02:37,447 --> 00:02:39,829
+With mu equal to one, the log
+
+66
+00:02:39,829 --> 00:02:42,211
+fence pushes hard, and the minimum sits
+
+67
+00:02:42,211 --> 00:02:44,253
+at zero point seven seven five.
+
+68
+00:02:44,573 --> 00:02:47,311
+With mu equal to zero point one, it
+
+69
+00:02:47,311 --> 00:02:49,706
+moves to zero point nine seven five.
+
+70
+00:02:50,026 --> 00:02:52,114
+With mu equal to zero point
+
+71
+00:02:52,114 --> 00:02:54,203
+zero one, it is at zero
+
+72
+00:02:54,203 --> 00:02:55,943
+point nine nine seven five.
+
+73
+00:02:56,263 --> 00:02:58,952
+This time every answer is strictly inside.
+
+74
+00:02:58,952 --> 00:03:01,258
+The barrier method is always feasible.
+
+75
+00:03:02,108 --> 00:03:03,829
+Put both paths on one picture.
+
+76
+00:03:04,149 --> 00:03:06,819
+The penalty path comes down from above,
+
+77
+00:03:06,819 --> 00:03:09,489
+always a little outside the feasible region.
+
+78
+00:03:09,809 --> 00:03:11,555
+The barrier path climbs up
+
+79
+00:03:11,555 --> 00:03:12,953
+from below, always inside.
+
+80
+00:03:13,273 --> 00:03:15,296
+Both squeeze the true answer, x
+
+81
+00:03:15,296 --> 00:03:16,982
+equals one, like a sandwich.
+
+82
+00:03:17,832 --> 00:03:19,439
+Now the exam trap, and
+
+83
+00:03:19,439 --> 00:03:21,045
+a real engineering trap too.
+
+84
+00:03:21,365 --> 00:03:23,720
+If the answer is exact only as
+
+85
+00:03:23,720 --> 00:03:26,075
+rho goes to infinity, why not use
+
+86
+00:03:26,075 --> 00:03:28,429
+rho equal to ten to the twelve
+
+87
+00:03:28,429 --> 00:03:30,784
+at once? Because the curvature becomes about
+
+88
+00:03:30,784 --> 00:03:33,138
+two times ten to the twelve, and
+
+89
+00:03:33,138 --> 00:03:35,156
+the problem is terribly ill conditioned.
+
+90
+00:03:35,476 --> 00:03:38,452
+Solvers stall or return garbage. The right way
+
+91
+00:03:38,452 --> 00:03:41,427
+is to grow rho step by step, starting
+
+92
+00:03:41,427 --> 00:03:43,658
+each solve from the previous answer.
+
+93
+00:03:43,978 --> 00:03:46,742
+Rule: increase rho gradually, and warm start.
+
+94
+00:03:47,592 --> 00:03:49,272
+In the engineer's corner: you
+
+95
+00:03:49,272 --> 00:03:50,952
+have already met these ideas.
+
+96
+00:03:51,272 --> 00:03:54,198
+When we train neural networks, weight decay adds
+
+97
+00:03:54,198 --> 00:03:57,123
+a quadratic penalty that keeps the weights small.
+
+98
+00:03:57,443 --> 00:04:00,355
+In robotics, a log barrier around each obstacle
+
+99
+00:04:00,355 --> 00:04:03,267
+keeps the robot arm at a safe distance.
+
+100
+00:04:03,587 --> 00:04:06,236
+And the interior point solvers behind
+
+101
+00:04:06,236 --> 00:04:08,884
+huge industrial models are barrier methods
+
+102
+00:04:08,884 --> 00:04:11,532
+at heart. That is next episode.
+
+103
+00:04:12,382 --> 00:04:14,273
+Here is the whole penalty method
+
+104
+00:04:14,273 --> 00:04:15,848
+in five lines of Python.
+
+105
+00:04:16,168 --> 00:04:18,136
+For each rho, we build the
+
+106
+00:04:18,136 --> 00:04:20,105
+penalty function, with the max of
+
+107
+00:04:20,105 --> 00:04:22,074
+zero and x minus one, squared.
+
+108
+00:04:22,394 --> 00:04:24,759
+And minimize it with no constraints at all.
+
+109
+00:04:25,079 --> 00:04:27,450
+Two, one point one eight, one
+
+110
+00:04:27,450 --> 00:04:29,821
+point zero two, one point zero
+
+111
+00:04:29,821 --> 00:04:32,191
+zero two: marching toward the wall.
+
+112
+00:04:33,041 --> 00:04:35,349
+Your turn. Which method gives a
+
+113
+00:04:35,349 --> 00:04:37,656
+feasible point at every single iteration?
+
+114
+00:04:37,976 --> 00:04:39,436
+Pause the video and decide.
+
+115
+00:04:39,756 --> 00:04:41,970
+The answer is B, the log barrier.
+
+116
+00:04:41,970 --> 00:04:44,184
+It is infinite at the boundary, so
+
+117
+00:04:44,184 --> 00:04:45,766
+it never leaves the region.
+
+118
+00:04:46,616 --> 00:04:48,393
+Now your challenge for this
+
+119
+00:04:48,393 --> 00:04:49,815
+episode: beat the algorithm.
+
+120
+00:04:50,135 --> 00:04:53,100
+Minimize x squared subject to x equals
+
+121
+00:04:53,100 --> 00:04:56,066
+one, using the quadratic penalty x squared
+
+122
+00:04:56,066 --> 00:04:59,032
+plus rho times x minus one squared.
+
+123
+00:04:59,352 --> 00:05:01,775
+Find the minimizer x of rho, and
+
+124
+00:05:01,775 --> 00:05:04,197
+its value when rho equals ninety nine.
+
+125
+00:05:04,517 --> 00:05:07,063
+Write your answer in the comments. The
+
+126
+00:05:07,063 --> 00:05:09,246
+algorithm reveals it in episode twenty.
+
+127
+00:05:10,096 --> 00:05:11,042
+Let's recap.
+
+128
+00:05:11,362 --> 00:05:14,471
+One: the penalty method fines violations, and
+
+129
+00:05:14,471 --> 00:05:17,579
+its answers approach the optimum from outside.
+
+130
+00:05:17,899 --> 00:05:20,817
+Two: the barrier method builds a log fence,
+
+131
+00:05:20,817 --> 00:05:23,734
+and its answers stay feasible, approaching from inside.
+
+132
+00:05:24,054 --> 00:05:26,488
+Three: change rho or mu gradually, and
+
+133
+00:05:26,488 --> 00:05:28,922
+start each solve from the last answer.
+
+134
+00:05:29,772 --> 00:05:32,826
+Next episode: SQP and interior point
+
+135
+00:05:32,826 --> 00:05:35,881
+methods, the engines inside modern solvers.
+
+136
+00:05:36,201 --> 00:05:37,716
+If this helped you, subscribe to
+
+137
+00:05:37,716 --> 00:05:39,231
+the channel and tap the bell,
+
+138
+00:05:39,231 --> 00:05:40,493
+so you don't miss it.
+
+139
+00:05:40,813 --> 00:05:42,284
+See you in episode twenty.

@@ -1,0 +1,627 @@
+1
+00:00:00,350 --> 00:00:02,482
+Your farm has twelve hectares. A neighbor
+
+2
+00:00:02,482 --> 00:00:04,614
+offers to rent you one more. What
+
+3
+00:00:04,614 --> 00:00:06,441
+is the most you should pay?
+
+4
+00:00:06,761 --> 00:00:08,167
+Not the forty thousand that
+
+5
+00:00:08,167 --> 00:00:09,572
+a hectare of dates earns.
+
+6
+00:00:09,892 --> 00:00:12,536
+The answer is hidden inside the problem
+
+7
+00:00:12,536 --> 00:00:15,180
+itself, as a price on every constraint.
+
+8
+00:00:15,500 --> 00:00:17,573
+Today we find it, using duality.
+
+9
+00:00:18,423 --> 00:00:20,954
+Welcome to Optimization for Engineering,
+
+10
+00:00:20,954 --> 00:00:23,486
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:23,806 --> 00:00:27,875
+This is episode fourteen: duality and sensitivity analysis.
+
+12
+00:00:28,725 --> 00:00:31,370
+First, last episode's challenge: maximize two x
+
+13
+00:00:31,370 --> 00:00:34,015
+plus three y, with x plus y
+
+14
+00:00:34,015 --> 00:00:36,660
+at most four, and x plus three
+
+15
+00:00:36,660 --> 00:00:38,171
+y at most six.
+
+16
+00:00:38,491 --> 00:00:40,878
+In the first tableau, minus three is
+
+17
+00:00:40,878 --> 00:00:43,266
+the most negative, so y enters, and
+
+18
+00:00:43,266 --> 00:00:44,971
+the smaller ratio is two.
+
+19
+00:00:45,291 --> 00:00:46,802
+We move to the corner zero,
+
+20
+00:00:46,802 --> 00:00:48,313
+two, with a value of six.
+
+21
+00:00:48,633 --> 00:00:51,275
+Now minus one remains under x, so x
+
+22
+00:00:51,275 --> 00:00:53,917
+enters, and we reach the corner three, one.
+
+23
+00:00:54,237 --> 00:00:56,472
+No negatives are left: x equals
+
+24
+00:00:56,472 --> 00:00:58,706
+three, y equals one, and the
+
+25
+00:00:58,706 --> 00:01:00,941
+maximum is nine, after two pivots.
+
+26
+00:01:01,791 --> 00:01:03,797
+Imagine a buyer who wants to rent
+
+27
+00:01:03,797 --> 00:01:05,804
+all your land and all your water.
+
+28
+00:01:06,124 --> 00:01:07,989
+He offers a price u for
+
+29
+00:01:07,989 --> 00:01:09,853
+each hectare, and a price w
+
+30
+00:01:09,853 --> 00:01:11,407
+for each unit of water.
+
+31
+00:01:11,727 --> 00:01:13,884
+You accept only if, for every crop,
+
+32
+00:01:13,884 --> 00:01:16,041
+the rent of the resources it uses
+
+33
+00:01:16,041 --> 00:01:18,198
+is at least what the crop earns.
+
+34
+00:01:18,518 --> 00:01:20,746
+A hectare of dates uses one hectare
+
+35
+00:01:20,746 --> 00:01:22,974
+and two water units, so u plus
+
+36
+00:01:22,974 --> 00:01:25,203
+two w must be at least forty.
+
+37
+00:01:25,523 --> 00:01:27,899
+A hectare of vegetables uses one hectare
+
+38
+00:01:27,899 --> 00:01:30,276
+and one water unit, so u plus
+
+39
+00:01:30,276 --> 00:01:31,974
+w is at least thirty.
+
+40
+00:01:32,294 --> 00:01:34,353
+And the buyer wants to pay
+
+41
+00:01:34,353 --> 00:01:36,413
+as little as possible in total:
+
+42
+00:01:36,413 --> 00:01:38,129
+twelve u plus sixteen w.
+
+43
+00:01:38,979 --> 00:01:40,909
+This construction always works, and
+
+44
+00:01:40,909 --> 00:01:42,454
+it follows simple rules.
+
+45
+00:01:42,774 --> 00:01:45,130
+A maximum becomes a minimum, and
+
+46
+00:01:45,130 --> 00:01:47,093
+each constraint becomes a variable.
+
+47
+00:01:47,413 --> 00:01:49,273
+Each variable becomes a constraint,
+
+48
+00:01:49,273 --> 00:01:51,133
+with greater than or equal.
+
+49
+00:01:51,453 --> 00:01:54,769
+The right hand side becomes the new objective,
+
+50
+00:01:54,769 --> 00:01:58,085
+and the matrix is transposed: rows become columns.
+
+51
+00:01:58,405 --> 00:02:01,015
+In short: maximize c x with A x
+
+52
+00:02:01,015 --> 00:02:03,626
+at most b, becomes minimize b u with
+
+53
+00:02:03,626 --> 00:02:05,583
+A transpose u at least c.
+
+54
+00:02:06,433 --> 00:02:08,075
+Now solve the buyer's problem
+
+55
+00:02:08,075 --> 00:02:09,389
+with the graphical method.
+
+56
+00:02:09,709 --> 00:02:12,308
+The outer corners cost four hundred eighty each.
+
+57
+00:02:12,628 --> 00:02:14,790
+The cheapest fair offer is u
+
+58
+00:02:14,790 --> 00:02:16,952
+equals twenty and w equals ten.
+
+59
+00:02:17,272 --> 00:02:20,498
+Its total is four hundred, exactly the farm's
+
+60
+00:02:20,498 --> 00:02:23,320
+maximum profit. That is not a coincidence.
+
+61
+00:02:24,170 --> 00:02:27,013
+Weak duality: the profit of any farm plan
+
+62
+00:02:27,013 --> 00:02:29,856
+never exceeds the value of any fair offer.
+
+63
+00:02:30,176 --> 00:02:32,799
+For example, the plan eight, zero earns
+
+64
+00:02:32,799 --> 00:02:35,422
+three hundred twenty, and the offer forty,
+
+65
+00:02:35,422 --> 00:02:37,670
+zero is worth four hundred eighty.
+
+66
+00:02:37,990 --> 00:02:40,092
+So the primal climbs from below, and
+
+67
+00:02:40,092 --> 00:02:41,894
+the dual comes down from above.
+
+68
+00:02:42,214 --> 00:02:44,301
+Strong duality: at the optimum they
+
+69
+00:02:44,301 --> 00:02:46,388
+meet. The best plan and the
+
+70
+00:02:46,388 --> 00:02:48,474
+cheapest offer are both four hundred.
+
+71
+00:02:49,324 --> 00:02:51,120
+The dual values have a
+
+72
+00:02:51,120 --> 00:02:52,556
+famous name: shadow prices.
+
+73
+00:02:52,876 --> 00:02:54,768
+A shadow price tells you how
+
+74
+00:02:54,768 --> 00:02:56,660
+much the best profit grows when
+
+75
+00:02:56,660 --> 00:02:58,551
+a constraint gets one more unit.
+
+76
+00:02:58,871 --> 00:03:01,368
+One more hectare is worth twenty
+
+77
+00:03:01,368 --> 00:03:03,864
+thousand dirhams: with thirteen hectares, the
+
+78
+00:03:03,864 --> 00:03:05,945
+profit becomes four hundred twenty.
+
+79
+00:03:06,265 --> 00:03:07,753
+One more unit of water
+
+80
+00:03:07,753 --> 00:03:08,944
+is worth ten thousand.
+
+81
+00:03:09,264 --> 00:03:11,595
+And you have seen these numbers before:
+
+82
+00:03:11,595 --> 00:03:13,925
+twenty and ten sit under the slacks
+
+83
+00:03:13,925 --> 00:03:15,590
+in the final simplex tableau.
+
+84
+00:03:16,440 --> 00:03:18,677
+One more link between the
+
+85
+00:03:18,677 --> 00:03:20,466
+two problems: complementary slackness.
+
+86
+00:03:20,786 --> 00:03:23,417
+If a resource is not fully used, its
+
+87
+00:03:23,417 --> 00:03:26,047
+shadow price is zero. More of something you
+
+88
+00:03:26,047 --> 00:03:28,349
+already have left over is worth nothing.
+
+89
+00:03:28,669 --> 00:03:31,268
+Here, land and water are both used
+
+90
+00:03:31,268 --> 00:03:33,868
+completely, so both prices can be positive.
+
+91
+00:03:34,188 --> 00:03:36,569
+And because both crops are planted,
+
+92
+00:03:36,569 --> 00:03:38,950
+both dual constraints hold with equality.
+
+93
+00:03:39,800 --> 00:03:42,494
+But a shadow price is valid only
+
+94
+00:03:42,494 --> 00:03:45,187
+within a range. That is sensitivity analysis.
+
+95
+00:03:45,507 --> 00:03:47,622
+Land keeps its price of twenty
+
+96
+00:03:47,622 --> 00:03:49,384
+between eight and sixteen hectares.
+
+97
+00:03:49,704 --> 00:03:51,675
+Water keeps its price of ten
+
+98
+00:03:51,675 --> 00:03:53,645
+between twelve and twenty four units.
+
+99
+00:03:53,965 --> 00:03:56,627
+And the plan four, eight stays optimal while
+
+100
+00:03:56,627 --> 00:03:59,289
+the dates profit is between thirty and sixty.
+
+101
+00:03:59,609 --> 00:04:01,996
+Inside these ranges, you can answer
+
+102
+00:04:01,996 --> 00:04:04,383
+what if questions without solving again.
+
+103
+00:04:05,233 --> 00:04:06,911
+And that leads to the exam trap.
+
+104
+00:04:07,231 --> 00:04:09,946
+A student says: land is worth twenty per
+
+105
+00:04:09,946 --> 00:04:12,661
+hectare, so twenty more hectares add four hundred,
+
+106
+00:04:12,661 --> 00:04:14,697
+and the profit becomes eight hundred.
+
+107
+00:04:15,017 --> 00:04:17,139
+Wrong. After sixteen hectares, water runs
+
+108
+00:04:17,139 --> 00:04:19,260
+out first, and the profit is
+
+109
+00:04:19,260 --> 00:04:21,027
+stuck at four hundred eighty.
+
+110
+00:04:21,347 --> 00:04:23,121
+Rule: a shadow price holds
+
+111
+00:04:23,121 --> 00:04:24,540
+only inside its range.
+
+112
+00:04:25,390 --> 00:04:28,814
+Engineer's corner. Shadow prices run real markets.
+
+113
+00:04:29,134 --> 00:04:31,378
+In many electricity markets, the price at
+
+114
+00:04:31,378 --> 00:04:33,622
+each node of the grid is the
+
+115
+00:04:33,622 --> 00:04:35,867
+shadow price of its power balance constraint.
+
+116
+00:04:36,187 --> 00:04:38,309
+In a factory, they tell you
+
+117
+00:04:38,309 --> 00:04:40,432
+which bottleneck is worth expanding first.
+
+118
+00:04:40,752 --> 00:04:43,338
+And in wireless power allocation, the famous
+
+119
+00:04:43,338 --> 00:04:45,923
+water level is also a dual variable.
+
+120
+00:04:45,923 --> 00:04:48,139
+We meet it in unit seven.
+
+121
+00:04:48,989 --> 00:04:51,366
+Python gives you the shadow prices for free.
+
+122
+00:04:51,686 --> 00:04:54,547
+After linprog solves the farm, the field
+
+123
+00:04:54,547 --> 00:04:56,998
+called marginals holds the dual values.
+
+124
+00:04:57,318 --> 00:04:59,107
+We flip the sign, because
+
+125
+00:04:59,107 --> 00:05:00,896
+we minimized the negative profit.
+
+126
+00:05:01,216 --> 00:05:02,763
+Four hundred, then twenty for
+
+127
+00:05:02,763 --> 00:05:04,309
+land and ten for water.
+
+128
+00:05:05,159 --> 00:05:07,853
+Your turn. The shadow price of water is
+
+129
+00:05:07,853 --> 00:05:10,547
+ten, valid from twelve to twenty four units.
+
+130
+00:05:10,867 --> 00:05:13,426
+Water rises from sixteen to nineteen units.
+
+131
+00:05:13,426 --> 00:05:15,619
+What is the new best profit?
+
+132
+00:05:15,939 --> 00:05:17,484
+Pause the video and compute.
+
+133
+00:05:17,804 --> 00:05:19,861
+The answer is B: three more
+
+134
+00:05:19,861 --> 00:05:21,917
+units times ten adds thirty, so
+
+135
+00:05:21,917 --> 00:05:23,974
+the profit is four hundred thirty.
+
+136
+00:05:24,824 --> 00:05:27,528
+Now your challenge: beat the algorithm, twice.
+
+137
+00:05:27,848 --> 00:05:30,486
+Take this problem: maximize three x plus two
+
+138
+00:05:30,486 --> 00:05:33,124
+y, with x plus y at most four,
+
+139
+00:05:33,124 --> 00:05:35,762
+and x plus three y at most six.
+
+140
+00:05:36,082 --> 00:05:38,782
+Write its dual, solve both problems, and check
+
+141
+00:05:38,782 --> 00:05:41,144
+that the two optimal values are equal.
+
+142
+00:05:41,464 --> 00:05:44,034
+Write your answer in the comments. The
+
+143
+00:05:44,034 --> 00:05:46,236
+algorithm reveals it in episode fifteen.
+
+144
+00:05:47,086 --> 00:05:48,032
+Let's recap.
+
+145
+00:05:48,352 --> 00:05:51,116
+One: in the dual, constraints and variables
+
+146
+00:05:51,116 --> 00:05:53,879
+swap roles, a maximum becomes a minimum,
+
+147
+00:05:53,879 --> 00:05:55,853
+and the matrix is transposed.
+
+148
+00:05:56,173 --> 00:05:58,372
+Two: strong duality says the best
+
+149
+00:05:58,372 --> 00:06:00,205
+plan equals the cheapest offer.
+
+150
+00:06:00,525 --> 00:06:03,300
+Three: a shadow price is the value of
+
+151
+00:06:03,300 --> 00:06:06,075
+one more unit, but only inside its range.
+
+152
+00:06:06,925 --> 00:06:10,032
+Next episode: transportation and assignment, moving goods
+
+153
+00:06:10,032 --> 00:06:13,139
+and matching jobs at the lowest cost.
+
+154
+00:06:13,459 --> 00:06:14,974
+If this helped you, subscribe to
+
+155
+00:06:14,974 --> 00:06:16,489
+the channel and tap the bell,
+
+156
+00:06:16,489 --> 00:06:17,752
+so you don't miss it.
+
+157
+00:06:18,072 --> 00:06:19,607
+See you in episode fifteen.

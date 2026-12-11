@@ -1,0 +1,607 @@
+1
+00:00:00,350 --> 00:00:02,163
+Five exam problems, one for
+
+2
+00:00:02,163 --> 00:00:03,975
+each idea of unit three.
+
+3
+00:00:04,295 --> 00:00:07,326
+Modeling and drawing, the simplex tableau,
+
+4
+00:00:07,326 --> 00:00:09,852
+duality, special cases, and transportation.
+
+5
+00:00:10,172 --> 00:00:11,933
+Pause before each solution and
+
+6
+00:00:11,933 --> 00:00:13,341
+try it yourself first.
+
+7
+00:00:13,661 --> 00:00:15,446
+By the end, linear programming will
+
+8
+00:00:15,446 --> 00:00:16,934
+feel like an old friend.
+
+9
+00:00:17,784 --> 00:00:20,316
+Welcome to Optimization for Engineering,
+
+10
+00:00:20,316 --> 00:00:22,847
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:23,167 --> 00:00:25,864
+This is episode sixteen: solved problems
+
+12
+00:00:25,864 --> 00:00:28,111
+for unit three, linear programming.
+
+13
+00:00:28,961 --> 00:00:31,099
+First, last episode's challenge: three
+
+14
+00:00:31,099 --> 00:00:32,811
+workers and three jobs.
+
+15
+00:00:33,131 --> 00:00:35,821
+Subtract the row minimums, two, three, and one,
+
+16
+00:00:35,821 --> 00:00:38,511
+then the minimum of the first column, three.
+
+17
+00:00:38,831 --> 00:00:41,244
+Three independent zeros appear right away,
+
+18
+00:00:41,244 --> 00:00:43,256
+so no adjustment is needed.
+
+19
+00:00:43,576 --> 00:00:46,447
+Worker one takes job two, worker two takes
+
+20
+00:00:46,447 --> 00:00:49,319
+job one, and worker three takes job three.
+
+21
+00:00:49,639 --> 00:00:51,589
+The total cost is two plus
+
+22
+00:00:51,589 --> 00:00:53,538
+six plus one, which equals nine.
+
+23
+00:00:54,388 --> 00:00:57,147
+Problem one: modeling and the graphical method.
+
+24
+00:00:57,467 --> 00:00:59,863
+A workshop makes x units of product
+
+25
+00:00:59,863 --> 00:01:02,259
+A, earning three each, and y units
+
+26
+00:01:02,259 --> 00:01:04,313
+of product B, earning five each.
+
+27
+00:01:04,633 --> 00:01:06,903
+Machine one limits x to four, and
+
+28
+00:01:06,903 --> 00:01:09,173
+machine two limits two y to twelve.
+
+29
+00:01:09,493 --> 00:01:11,484
+Machine three needs three x plus
+
+30
+00:01:11,484 --> 00:01:13,476
+two y hours, at most eighteen.
+
+31
+00:01:13,796 --> 00:01:16,167
+We maximize three x plus five
+
+32
+00:01:16,167 --> 00:01:18,142
+y. The numbers are illustrative.
+
+33
+00:01:18,992 --> 00:01:20,611
+Draw the three lines. The
+
+34
+00:01:20,611 --> 00:01:21,905
+region has five corners.
+
+35
+00:01:22,225 --> 00:01:24,406
+The values are zero, twelve, twenty
+
+36
+00:01:24,406 --> 00:01:26,223
+seven, thirty six, and thirty.
+
+37
+00:01:26,543 --> 00:01:28,382
+The profit line leaves the region
+
+38
+00:01:28,382 --> 00:01:30,220
+last at the corner two, six.
+
+39
+00:01:30,540 --> 00:01:33,043
+So x equals two, y equals six,
+
+40
+00:01:33,043 --> 00:01:35,547
+and the maximum profit is thirty six.
+
+41
+00:01:36,397 --> 00:01:38,847
+Problem two: the simplex method. Maximize four
+
+42
+00:01:38,847 --> 00:01:41,297
+x plus three y, with two x
+
+43
+00:01:41,297 --> 00:01:43,746
+plus y at most eight, and x
+
+44
+00:01:43,746 --> 00:01:45,846
+plus two y at most ten.
+
+45
+00:01:46,166 --> 00:01:48,414
+Add the slacks, and write the starting tableau.
+
+46
+00:01:48,734 --> 00:01:50,378
+Minus four is the most
+
+47
+00:01:50,378 --> 00:01:51,693
+negative, so x enters.
+
+48
+00:01:52,013 --> 00:01:54,569
+Ratios: eight over two is four, and ten
+
+49
+00:01:54,569 --> 00:01:57,125
+over one is ten. So s one leaves.
+
+50
+00:01:57,975 --> 00:01:59,999
+After the first pivot, x equals
+
+51
+00:01:59,999 --> 00:02:02,024
+four, and the profit is sixteen.
+
+52
+00:02:02,344 --> 00:02:04,300
+Many students stop here. But look:
+
+53
+00:02:04,300 --> 00:02:06,255
+minus one is still under y.
+
+54
+00:02:06,575 --> 00:02:08,720
+So y enters. Ratios: four over
+
+55
+00:02:08,720 --> 00:02:10,865
+one half is eight, and six
+
+56
+00:02:10,865 --> 00:02:12,653
+over three halves is four.
+
+57
+00:02:12,973 --> 00:02:14,482
+The smaller ratio is four,
+
+58
+00:02:14,482 --> 00:02:15,689
+so s two leaves.
+
+59
+00:02:16,539 --> 00:02:18,381
+After the second pivot, the
+
+60
+00:02:18,381 --> 00:02:20,223
+objective row has no negatives.
+
+61
+00:02:20,543 --> 00:02:22,173
+Read the answer: x equals
+
+62
+00:02:22,173 --> 00:02:23,803
+two, and y equals four.
+
+63
+00:02:24,123 --> 00:02:26,441
+And the maximum is twenty, not sixteen.
+
+64
+00:02:26,761 --> 00:02:28,776
+Keep the numbers under the slacks,
+
+65
+00:02:28,776 --> 00:02:30,792
+five thirds and two thirds. We
+
+66
+00:02:30,792 --> 00:02:32,472
+need them in problem three.
+
+67
+00:02:33,322 --> 00:02:35,260
+Problem three: duality. Write the
+
+68
+00:02:35,260 --> 00:02:36,810
+dual of problem two.
+
+69
+00:02:37,130 --> 00:02:39,819
+Minimize eight u plus ten w, with two
+
+70
+00:02:39,819 --> 00:02:42,507
+u plus w at least four, and u
+
+71
+00:02:42,507 --> 00:02:44,523
+plus two w at least three.
+
+72
+00:02:44,843 --> 00:02:47,190
+No need to solve it again: the
+
+73
+00:02:47,190 --> 00:02:49,536
+shadow prices are in the final tableau,
+
+74
+00:02:49,536 --> 00:02:51,212
+five thirds and two thirds.
+
+75
+00:02:51,532 --> 00:02:53,697
+Check: eight times five thirds plus
+
+76
+00:02:53,697 --> 00:02:55,862
+ten times two thirds equals twenty,
+
+77
+00:02:55,862 --> 00:02:57,666
+the same as the primal.
+
+78
+00:02:57,986 --> 00:03:00,744
+And both dual constraints hold with equality,
+
+79
+00:03:00,744 --> 00:03:03,501
+because x and y are both positive.
+
+80
+00:03:04,351 --> 00:03:06,782
+Problem four: name the case, without solving.
+
+81
+00:03:07,102 --> 00:03:09,312
+First: x plus y at most two,
+
+82
+00:03:09,312 --> 00:03:11,521
+and at least four. No point can
+
+83
+00:03:11,521 --> 00:03:13,731
+do both, so the problem is infeasible.
+
+84
+00:03:14,051 --> 00:03:17,099
+Second: maximize x plus y, with only x
+
+85
+00:03:17,099 --> 00:03:20,147
+minus y at most one. Let x and
+
+86
+00:03:20,147 --> 00:03:22,433
+y grow together: it is unbounded.
+
+87
+00:03:22,753 --> 00:03:25,603
+Third: maximize two x plus four y, with
+
+88
+00:03:25,603 --> 00:03:28,453
+x plus two y at most eight. The
+
+89
+00:03:28,453 --> 00:03:31,303
+objective is parallel to the constraint, so a
+
+90
+00:03:31,303 --> 00:03:33,796
+whole edge is optimal, with value sixteen.
+
+91
+00:03:34,646 --> 00:03:37,266
+Problem five: transportation. Two sources with
+
+92
+00:03:37,266 --> 00:03:39,886
+twenty and thirty units, and two
+
+93
+00:03:39,886 --> 00:03:42,506
+destinations that need twenty five each.
+
+94
+00:03:42,826 --> 00:03:45,117
+Least cost rule: the cheapest route costs
+
+95
+00:03:45,117 --> 00:03:47,407
+one, so we ship twenty five there.
+
+96
+00:03:47,727 --> 00:03:49,923
+Next, cost two: twenty units. Then
+
+97
+00:03:49,923 --> 00:03:52,120
+cost three: the last five units.
+
+98
+00:03:52,440 --> 00:03:54,509
+The total is eighty, and an
+
+99
+00:03:54,509 --> 00:03:56,579
+LP solver confirms it is optimal.
+
+100
+00:03:57,429 --> 00:03:58,877
+The exam trap of this
+
+101
+00:03:58,877 --> 00:04:00,325
+unit is stopping too early.
+
+102
+00:04:00,645 --> 00:04:02,975
+In problem two, sixteen looked like a
+
+103
+00:04:02,975 --> 00:04:05,305
+fine answer, and the tableau looked clean.
+
+104
+00:04:05,625 --> 00:04:08,349
+But one negative number in the objective
+
+105
+00:04:08,349 --> 00:04:11,073
+row means a better corner exists: twenty.
+
+106
+00:04:11,393 --> 00:04:14,138
+Rule: check the objective row before you stop.
+
+107
+00:04:14,988 --> 00:04:16,728
+Engineer's corner: one day in
+
+108
+00:04:16,728 --> 00:04:18,468
+the life of linear programming.
+
+109
+00:04:18,788 --> 00:04:20,465
+In the morning, a refinery
+
+110
+00:04:20,465 --> 00:04:21,807
+chooses its fuel blend.
+
+111
+00:04:22,127 --> 00:04:23,894
+At noon, the grid operator
+
+112
+00:04:23,894 --> 00:04:25,661
+decides which power plants run.
+
+113
+00:04:25,981 --> 00:04:28,772
+And at night, an airline repairs tomorrow's crew
+
+114
+00:04:28,772 --> 00:04:31,563
+schedule. All with the tools of this unit.
+
+115
+00:04:32,413 --> 00:04:34,231
+Python checks problem one, and
+
+116
+00:04:34,231 --> 00:04:36,049
+gives its shadow prices too.
+
+117
+00:04:36,369 --> 00:04:38,625
+The three machine constraints go into the
+
+118
+00:04:38,625 --> 00:04:40,559
+matrix and the right hand side.
+
+119
+00:04:40,879 --> 00:04:42,499
+The answer is two and six,
+
+120
+00:04:42,499 --> 00:04:44,119
+with a profit of thirty six.
+
+121
+00:04:44,439 --> 00:04:46,599
+And machine one has a shadow price
+
+122
+00:04:46,599 --> 00:04:48,759
+of zero, because it has spare hours.
+
+123
+00:04:49,609 --> 00:04:51,796
+Your turn. The shadow prices are five
+
+124
+00:04:51,796 --> 00:04:53,983
+thirds and two thirds, and the right
+
+125
+00:04:53,983 --> 00:04:55,858
+hand sides are eight and ten.
+
+126
+00:04:56,178 --> 00:04:58,815
+Without any pivots, what is the optimal value?
+
+127
+00:04:59,135 --> 00:05:00,594
+Pause the video and decide.
+
+128
+00:05:00,914 --> 00:05:03,109
+The answer is A: by strong
+
+129
+00:05:03,109 --> 00:05:05,305
+duality, eight times five thirds plus
+
+130
+00:05:05,305 --> 00:05:07,500
+ten times two thirds is twenty.
+
+131
+00:05:08,350 --> 00:05:11,071
+Now your unit challenge: beat the algorithm,
+
+132
+00:05:11,071 --> 00:05:13,404
+one last time with linear programming.
+
+133
+00:05:13,724 --> 00:05:16,356
+Maximize five x plus four y, with six
+
+134
+00:05:16,356 --> 00:05:18,988
+x plus four y at most twenty four,
+
+135
+00:05:18,988 --> 00:05:21,620
+and x plus two y at most six.
+
+136
+00:05:21,940 --> 00:05:23,912
+Solve it twice: once by drawing,
+
+137
+00:05:23,912 --> 00:05:25,885
+and once with the simplex tableau.
+
+138
+00:05:26,205 --> 00:05:28,900
+Write your answer in the comments. The
+
+139
+00:05:28,900 --> 00:05:31,210
+algorithm reveals it in episode seventeen.
+
+140
+00:05:32,060 --> 00:05:33,576
+Let's recap unit three.
+
+141
+00:05:33,896 --> 00:05:36,036
+One: model the problem, draw it,
+
+142
+00:05:36,036 --> 00:05:38,176
+and test only the feasible corners.
+
+143
+00:05:38,496 --> 00:05:40,757
+Two: in simplex, stop only when
+
+144
+00:05:40,757 --> 00:05:43,018
+the objective row has no negatives.
+
+145
+00:05:43,338 --> 00:05:46,547
+Three: shadow prices, transportation, and assignment all
+
+146
+00:05:46,547 --> 00:05:49,757
+grow from the same linear programming idea.
+
+147
+00:05:50,607 --> 00:05:54,004
+Next episode: unit four begins with
+
+148
+00:05:54,004 --> 00:05:57,401
+Lagrange multipliers, optimization with curved constraints.
+
+149
+00:05:57,721 --> 00:05:59,236
+If this helped you, subscribe to
+
+150
+00:05:59,236 --> 00:06:00,751
+the channel and tap the bell,
+
+151
+00:06:00,751 --> 00:06:02,014
+so you don't miss it.
+
+152
+00:06:02,334 --> 00:06:04,060
+See you in episode seventeen.

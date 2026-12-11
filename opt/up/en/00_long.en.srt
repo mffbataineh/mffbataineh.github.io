@@ -1,0 +1,511 @@
+1
+00:00:00,350 --> 00:00:01,792
+Why is a soda can
+
+2
+00:00:01,792 --> 00:00:02,947
+shaped exactly like this?
+
+3
+00:00:03,267 --> 00:00:05,234
+Not taller, not wider, but this shape.
+
+4
+00:00:05,554 --> 00:00:08,078
+Behind that simple can is one of the
+
+5
+00:00:08,078 --> 00:00:10,287
+most powerful ideas in all of engineering.
+
+6
+00:00:10,607 --> 00:00:13,117
+It is called optimization, and by the end
+
+7
+00:00:13,117 --> 00:00:15,628
+of this video you will see it everywhere.
+
+8
+00:00:16,478 --> 00:00:19,010
+Welcome to Optimization for Engineering,
+
+9
+00:00:19,010 --> 00:00:21,541
+with Doctor Mohammad Al Bataineh.
+
+10
+00:00:21,861 --> 00:00:24,402
+This is episode zero, where we see the
+
+11
+00:00:24,402 --> 00:00:26,626
+big picture before we start the journey.
+
+12
+00:00:27,476 --> 00:00:29,468
+Let's start with the can. It
+
+13
+00:00:29,468 --> 00:00:31,460
+holds three hundred and thirty milliliters.
+
+14
+00:00:31,780 --> 00:00:34,740
+Companies make billions of cans, so every
+
+15
+00:00:34,740 --> 00:00:37,701
+square centimeter of metal costs real money.
+
+16
+00:00:38,021 --> 00:00:40,517
+So the question is simple: which radius and
+
+17
+00:00:40,517 --> 00:00:43,013
+height hold the drink with the least metal?
+
+18
+00:00:43,333 --> 00:00:45,395
+A very thin can is tall and wasteful.
+
+19
+00:00:45,715 --> 00:00:47,121
+A very wide can is
+
+20
+00:00:47,121 --> 00:00:48,245
+flat, and wasteful too.
+
+21
+00:00:48,565 --> 00:00:51,272
+Somewhere in between, the metal reaches a minimum.
+
+22
+00:00:52,122 --> 00:00:55,526
+Every optimization problem has exactly three parts.
+
+23
+00:00:55,846 --> 00:00:58,211
+First, the decision variables: the things you
+
+24
+00:00:58,211 --> 00:01:00,576
+are free to choose. Here, the radius
+
+25
+00:01:00,576 --> 00:01:02,265
+r and the height h.
+
+26
+00:01:02,585 --> 00:01:05,209
+Second, the objective: the quantity you want
+
+27
+00:01:05,209 --> 00:01:07,833
+as small or as large as possible.
+
+28
+00:01:07,833 --> 00:01:09,707
+Here, the surface area A.
+
+29
+00:01:10,027 --> 00:01:12,241
+Third, the constraints: the rules you
+
+30
+00:01:12,241 --> 00:01:14,455
+cannot break. Here, the volume must
+
+31
+00:01:14,455 --> 00:01:16,299
+equal three hundred and thirty.
+
+32
+00:01:16,619 --> 00:01:19,666
+Variables, objective, constraints. Learn to see these
+
+33
+00:01:19,666 --> 00:01:22,712
+three, and you can write any engineering
+
+34
+00:01:22,712 --> 00:01:24,888
+problem as an optimization problem.
+
+35
+00:01:25,738 --> 00:01:28,309
+The constraint gives the height: h equals
+
+36
+00:01:28,309 --> 00:01:30,513
+the volume over pi r squared.
+
+37
+00:01:30,833 --> 00:01:32,425
+Now the area depends on r
+
+38
+00:01:32,425 --> 00:01:34,017
+alone, so we can draw it.
+
+39
+00:01:34,337 --> 00:01:35,885
+Watch a ball roll on
+
+40
+00:01:35,885 --> 00:01:37,434
+this curve, always moving downhill.
+
+41
+00:01:37,754 --> 00:01:39,880
+It stops where the slope is
+
+42
+00:01:39,880 --> 00:01:42,007
+zero, at a radius of about
+
+43
+00:01:42,007 --> 00:01:43,779
+three point seven five centimeters.
+
+44
+00:01:44,099 --> 00:01:46,624
+And here is the beautiful result: at
+
+45
+00:01:46,624 --> 00:01:49,148
+the optimum, the height equals the diameter.
+
+46
+00:01:49,468 --> 00:01:51,748
+But real cans are taller than that. Why?
+
+47
+00:01:52,068 --> 00:01:54,368
+One big reason: the top and bottom are
+
+48
+00:01:54,368 --> 00:01:56,668
+made of thicker metal, so they cost more.
+
+49
+00:01:56,988 --> 00:01:59,255
+Make the ends cost more, and the
+
+50
+00:01:59,255 --> 00:02:01,522
+best can grows taller. The answer depends
+
+51
+00:02:01,522 --> 00:02:03,465
+on what you choose to minimize.
+
+52
+00:02:04,315 --> 00:02:05,762
+Now, here is the picture we
+
+53
+00:02:05,762 --> 00:02:07,208
+will use in the whole series.
+
+54
+00:02:07,528 --> 00:02:09,678
+Any objective is a landscape, where the
+
+55
+00:02:09,678 --> 00:02:11,828
+height of the ground is the cost.
+
+56
+00:02:12,148 --> 00:02:13,765
+The algorithm is a ball,
+
+57
+00:02:13,765 --> 00:02:15,382
+searching for the lowest valley.
+
+58
+00:02:15,702 --> 00:02:18,467
+With two variables, the landscape becomes a
+
+59
+00:02:18,467 --> 00:02:20,837
+surface, with hills, valleys and saddles.
+
+60
+00:02:21,157 --> 00:02:23,494
+And here is the danger: the ball
+
+61
+00:02:23,494 --> 00:02:25,831
+can get trapped in a small valley,
+
+62
+00:02:25,831 --> 00:02:28,167
+a local minimum, while the deepest valley,
+
+63
+00:02:28,167 --> 00:02:30,171
+the global minimum, is somewhere else.
+
+64
+00:02:30,491 --> 00:02:32,238
+Much of this series is about
+
+65
+00:02:32,238 --> 00:02:33,985
+clever ways to escape that trap.
+
+66
+00:02:34,835 --> 00:02:36,640
+And optimization is everywhere.
+
+67
+00:02:36,960 --> 00:02:39,046
+Civil engineers design bridges with the
+
+68
+00:02:39,046 --> 00:02:41,131
+least steel that is still safe.
+
+69
+00:02:41,451 --> 00:02:43,677
+Your phone shares its power between signals
+
+70
+00:02:43,677 --> 00:02:45,585
+to get the best data rate.
+
+71
+00:02:45,905 --> 00:02:47,810
+Navigation apps find the shortest
+
+72
+00:02:47,810 --> 00:02:49,715
+route through thousands of roads.
+
+73
+00:02:50,035 --> 00:02:52,997
+Every AI model is trained by rolling a
+
+74
+00:02:52,997 --> 00:02:55,959
+ball down a landscape with millions of dimensions.
+
+75
+00:02:56,279 --> 00:02:59,155
+And in future 6G networks, antennas steer their
+
+76
+00:02:59,155 --> 00:03:02,030
+beams to reach you with the strongest signal.
+
+77
+00:03:02,880 --> 00:03:04,545
+In this series, you will
+
+78
+00:03:04,545 --> 00:03:05,877
+also watch algorithms race.
+
+79
+00:03:06,197 --> 00:03:09,950
+Same landscape, same starting point, four different strategies.
+
+80
+00:03:10,270 --> 00:03:12,738
+Gradient descent takes careful steps downhill.
+
+81
+00:03:13,058 --> 00:03:15,733
+Momentum builds up speed, like a heavy ball.
+
+82
+00:03:16,053 --> 00:03:17,754
+Newton's method reads the curvature
+
+83
+00:03:17,754 --> 00:03:19,456
+of the ground, and jumps.
+
+84
+00:03:19,776 --> 00:03:21,517
+And a particle swarm searches with
+
+85
+00:03:21,517 --> 00:03:22,968
+a whole team at once.
+
+86
+00:03:23,288 --> 00:03:25,488
+Who wins? It depends on the landscape,
+
+87
+00:03:25,488 --> 00:03:27,374
+and you will learn exactly why.
+
+88
+00:03:28,224 --> 00:03:29,435
+Here is the road ahead.
+
+89
+00:03:29,755 --> 00:03:32,745
+Unit one builds the foundations:
+
+90
+00:03:32,745 --> 00:03:35,734
+formulation, convexity and optimality conditions.
+
+91
+00:03:36,054 --> 00:03:40,008
+Units two to four cover the classical methods:
+
+92
+00:03:40,008 --> 00:03:43,468
+unconstrained search, linear programming and constrained problems.
+
+93
+00:03:43,788 --> 00:03:46,800
+Unit five handles discrete choices, and
+
+94
+00:03:46,800 --> 00:03:49,812
+unit six brings nature inspired algorithms,
+
+95
+00:03:49,812 --> 00:03:52,823
+like genetic algorithms and particle swarms.
+
+96
+00:03:53,143 --> 00:03:55,844
+And unit seven puts it all to
+
+97
+00:03:55,844 --> 00:03:58,546
+work on real engineering design, from structures
+
+98
+00:03:58,546 --> 00:04:01,247
+and control to wireless networks and AI.
+
+99
+00:04:01,567 --> 00:04:04,015
+Every episode has worked examples, an exam
+
+100
+00:04:04,015 --> 00:04:06,463
+trap, a Python check in thirty seconds,
+
+101
+00:04:06,463 --> 00:04:08,212
+and a challenge for you.
+
+102
+00:04:09,062 --> 00:04:10,703
+So here is your first
+
+103
+00:04:10,703 --> 00:04:12,017
+challenge: beat the algorithm.
+
+104
+00:04:12,337 --> 00:04:14,885
+A farmer has one hundred meters of fence
+
+105
+00:04:14,885 --> 00:04:17,433
+to make a rectangle along a straight river,
+
+106
+00:04:17,433 --> 00:04:19,662
+and the river side needs no fence.
+
+107
+00:04:19,982 --> 00:04:22,043
+What dimensions give the largest area?
+
+108
+00:04:22,363 --> 00:04:23,797
+Pause the video, and write
+
+109
+00:04:23,797 --> 00:04:25,232
+your answer in the comments.
+
+110
+00:04:25,552 --> 00:04:27,286
+The algorithm will reveal the
+
+111
+00:04:27,286 --> 00:04:28,674
+answer in episode one.
+
+112
+00:04:29,524 --> 00:04:30,470
+Let's recap.
+
+113
+00:04:30,790 --> 00:04:33,269
+One: every optimization problem has
+
+114
+00:04:33,269 --> 00:04:35,748
+variables, an objective and constraints.
+
+115
+00:04:36,068 --> 00:04:38,298
+Two: think of the objective as a
+
+116
+00:04:38,298 --> 00:04:40,527
+landscape, and the algorithm as a ball
+
+117
+00:04:40,527 --> 00:04:42,120
+looking for the lowest valley.
+
+118
+00:04:42,440 --> 00:04:44,290
+Three: the best design depends on
+
+119
+00:04:44,290 --> 00:04:46,140
+what you choose to optimize, and
+
+120
+00:04:46,140 --> 00:04:47,990
+on the traps along the way.
+
+121
+00:04:48,840 --> 00:04:50,827
+In the next episode, we learn
+
+122
+00:04:50,827 --> 00:04:52,813
+how to turn any word problem
+
+123
+00:04:52,813 --> 00:04:54,468
+into a clean mathematical model.
+
+124
+00:04:54,788 --> 00:04:56,926
+If you want to think like an
+
+125
+00:04:56,926 --> 00:04:59,063
+engineer who designs the best, subscribe to
+
+126
+00:04:59,063 --> 00:05:01,200
+the channel and tap the bell, so
+
+127
+00:05:01,200 --> 00:05:02,727
+you don't miss any episode.
+
+128
+00:05:03,047 --> 00:05:04,391
+See you in episode one.

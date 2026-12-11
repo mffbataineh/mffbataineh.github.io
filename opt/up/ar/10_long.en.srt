@@ -1,0 +1,651 @@
+1
+00:00:00,350 --> 00:00:03,146
+Five problems, the kind you will meet
+
+2
+00:00:03,146 --> 00:00:05,941
+in a real exam on unconstrained optimization.
+
+3
+00:00:06,261 --> 00:00:09,799
+Gradient descent, line search, Newton,
+
+4
+00:00:09,799 --> 00:00:13,337
+conjugate gradient, and least squares.
+
+5
+00:00:13,657 --> 00:00:16,361
+Each one solved by hand, step
+
+6
+00:00:16,361 --> 00:00:19,065
+by step, then checked in Python.
+
+7
+00:00:19,385 --> 00:00:24,114
+Grab a pen. This is unit two, solved.
+
+8
+00:00:24,964 --> 00:00:27,749
+Welcome to Optimization for Engineering,
+
+9
+00:00:27,749 --> 00:00:30,534
+with Doctor Mohammad Al Bataineh.
+
+10
+00:00:30,854 --> 00:00:33,455
+This is episode ten: solved
+
+11
+00:00:33,455 --> 00:00:35,536
+problems for unit two.
+
+12
+00:00:36,386 --> 00:00:40,612
+First, last episode's challenge: fit y equals a
+
+13
+00:00:40,612 --> 00:00:44,839
+x through the origin, to the points one
+
+14
+00:00:44,839 --> 00:00:48,009
+two, two three, and three seven.
+
+15
+00:00:48,329 --> 00:00:50,755
+Setting the derivative of the sum of squares
+
+16
+00:00:50,755 --> 00:00:53,181
+to zero gives a equals the sum of
+
+17
+00:00:53,181 --> 00:00:55,607
+x y over the sum of x squared.
+
+18
+00:00:55,927 --> 00:00:59,240
+The top is two plus six plus twenty
+
+19
+00:00:59,240 --> 00:01:02,553
+one, which is twenty nine. The bottom is
+
+20
+00:01:02,553 --> 00:01:05,866
+one plus four plus nine, which is fourteen.
+
+21
+00:01:06,186 --> 00:01:09,646
+So a equals twenty nine over fourteen,
+
+22
+00:01:09,646 --> 00:01:12,612
+about two point zero seven one.
+
+23
+00:01:13,462 --> 00:01:14,581
+Here is the plan.
+
+24
+00:01:14,901 --> 00:01:17,794
+Problem one: two steps of gradient descent,
+
+25
+00:01:17,794 --> 00:01:20,274
+and the largest safe step size.
+
+26
+00:01:20,594 --> 00:01:24,008
+Problem two: the exact line search formula.
+
+27
+00:01:24,328 --> 00:01:28,389
+Problem three: Newton's method in one variable.
+
+28
+00:01:28,709 --> 00:01:33,074
+Problem four: conjugate gradient, with a surprise.
+
+29
+00:01:33,394 --> 00:01:35,608
+And problem five: a least
+
+30
+00:01:35,608 --> 00:01:37,821
+squares line through four points.
+
+31
+00:01:38,671 --> 00:01:42,360
+Problem one. Minimize x squared plus four y
+
+32
+00:01:42,360 --> 00:01:46,048
+squared, by gradient descent with step size zero
+
+33
+00:01:46,048 --> 00:01:49,275
+point one, from the point two, one.
+
+34
+00:01:49,595 --> 00:01:52,638
+The gradient is two x and eight y,
+
+35
+00:01:52,638 --> 00:01:55,681
+so each step multiplies x by zero point
+
+36
+00:01:55,681 --> 00:01:58,343
+eight and y by zero point two.
+
+37
+00:01:58,663 --> 00:02:02,580
+Two steps give one point six, zero
+
+38
+00:02:02,580 --> 00:02:06,497
+point two, and then one point two
+
+39
+00:02:06,497 --> 00:02:09,295
+eight, zero point zero four.
+
+40
+00:02:09,615 --> 00:02:12,559
+The function drops from eight to
+
+41
+00:02:12,559 --> 00:02:15,502
+two point seven two, then to
+
+42
+00:02:15,502 --> 00:02:17,955
+one point six four five.
+
+43
+00:02:18,275 --> 00:02:21,668
+And the largest safe step: the steepest curvature
+
+44
+00:02:21,668 --> 00:02:25,060
+is eight, so alpha must stay below two
+
+45
+00:02:25,060 --> 00:02:28,453
+over eight, which is zero point two five.
+
+46
+00:02:28,773 --> 00:02:32,115
+Notice how slowly x shrinks compared to y.
+
+47
+00:02:32,115 --> 00:02:35,040
+That is the zig-zag problem in disguise.
+
+48
+00:02:35,890 --> 00:02:38,833
+Problem two. Same function, same start,
+
+49
+00:02:38,833 --> 00:02:41,776
+but now we choose the best
+
+50
+00:02:41,776 --> 00:02:44,228
+step along the negative gradient.
+
+51
+00:02:44,548 --> 00:02:47,243
+At two, one, the gradient
+
+52
+00:02:47,243 --> 00:02:49,399
+is four and eight.
+
+53
+00:02:49,719 --> 00:02:52,983
+For a quadratic, the exact step is
+
+54
+00:02:52,983 --> 00:02:56,247
+g transpose g over g transpose H
+
+55
+00:02:56,247 --> 00:02:59,512
+g: eighty over five hundred forty four,
+
+56
+00:02:59,512 --> 00:03:02,776
+which is five over thirty four, about
+
+57
+00:03:02,776 --> 00:03:05,108
+zero point one four seven.
+
+58
+00:03:05,428 --> 00:03:09,521
+The new point is one point four one
+
+59
+00:03:09,521 --> 00:03:13,103
+two, minus zero point one seven six.
+
+60
+00:03:13,423 --> 00:03:16,800
+And f falls from eight to two point
+
+61
+00:03:16,800 --> 00:03:20,177
+one one eight in a single step, better
+
+62
+00:03:20,177 --> 00:03:22,710
+than the fixed step gave us.
+
+63
+00:03:23,560 --> 00:03:26,165
+Problem three. Minimize x squared plus
+
+64
+00:03:26,165 --> 00:03:28,770
+e to the x with Newton's
+
+65
+00:03:28,770 --> 00:03:30,941
+method, from x equals zero.
+
+66
+00:03:31,261 --> 00:03:33,529
+The first derivative is two x plus
+
+67
+00:03:33,529 --> 00:03:35,796
+e to the x, and the second
+
+68
+00:03:35,796 --> 00:03:38,064
+is two plus e to the x.
+
+69
+00:03:38,064 --> 00:03:40,331
+The first step gives minus one third.
+
+70
+00:03:40,651 --> 00:03:44,641
+The second step gives minus zero point
+
+71
+00:03:44,641 --> 00:03:48,060
+three five one six eight nine.
+
+72
+00:03:48,380 --> 00:03:51,825
+Look at the derivative column: one, then
+
+73
+00:03:51,825 --> 00:03:55,270
+five hundredths, then about one ten thousandth,
+
+74
+00:03:55,270 --> 00:03:57,731
+then less than one billionth.
+
+75
+00:03:58,051 --> 00:04:01,646
+That is quadratic convergence. The minimum is
+
+76
+00:04:01,646 --> 00:04:05,240
+at minus zero point three five one
+
+77
+00:04:05,240 --> 00:04:08,834
+seven, with f equal to zero point
+
+78
+00:04:08,834 --> 00:04:10,888
+eight two seven two.
+
+79
+00:04:11,738 --> 00:04:15,535
+Problem four. Solve two, one, one,
+
+80
+00:04:15,535 --> 00:04:19,331
+two, times x, equals three, three,
+
+81
+00:04:19,331 --> 00:04:22,494
+with conjugate gradient from zero.
+
+82
+00:04:22,814 --> 00:04:25,562
+The first residual is three, three,
+
+83
+00:04:25,562 --> 00:04:28,310
+and A times it is nine,
+
+84
+00:04:28,310 --> 00:04:31,057
+nine, exactly three times the residual.
+
+85
+00:04:31,377 --> 00:04:35,771
+Alpha is eighteen over fifty four, one third.
+
+86
+00:04:36,091 --> 00:04:39,117
+One step lands on one, one,
+
+87
+00:04:39,117 --> 00:04:42,143
+and the residual is zero. Done.
+
+88
+00:04:42,463 --> 00:04:45,697
+The surprise: the first residual was an
+
+89
+00:04:45,697 --> 00:04:48,932
+eigenvector of A, so the first direction
+
+90
+00:04:48,932 --> 00:04:52,167
+already pointed at the answer. Two unknowns,
+
+91
+00:04:52,167 --> 00:04:54,015
+but only one step.
+
+92
+00:04:54,865 --> 00:04:58,356
+Problem five. Fit y equals a plus
+
+93
+00:04:58,356 --> 00:05:01,847
+b x to the points one two,
+
+94
+00:05:01,847 --> 00:05:05,337
+two three, three five, and four six.
+
+95
+00:05:05,657 --> 00:05:08,972
+The sums are ten, thirty,
+
+96
+00:05:08,972 --> 00:05:11,623
+sixteen, and forty seven.
+
+97
+00:05:11,943 --> 00:05:15,355
+So the normal equations are four,
+
+98
+00:05:15,355 --> 00:05:18,766
+ten, ten, thirty, times a and
+
+99
+00:05:18,766 --> 00:05:22,177
+b, equals sixteen and forty seven.
+
+100
+00:05:22,497 --> 00:05:25,292
+The determinant is twenty, which gives
+
+101
+00:05:25,292 --> 00:05:28,087
+a equals zero point five and
+
+102
+00:05:28,087 --> 00:05:30,415
+b equals one point four.
+
+103
+00:05:30,735 --> 00:05:33,264
+The residuals are small, and the minimum
+
+104
+00:05:33,264 --> 00:05:35,793
+sum of squares is zero point two.
+
+105
+00:05:36,643 --> 00:05:39,505
+Now the exam trap from problem one.
+
+106
+00:05:39,505 --> 00:05:42,368
+A student says: the curvatures are two
+
+107
+00:05:42,368 --> 00:05:45,230
+and eight, so any step below two
+
+108
+00:05:45,230 --> 00:05:48,093
+over two, which is one, is safe.
+
+109
+00:05:48,413 --> 00:05:52,110
+Try alpha equals zero point three. The y
+
+110
+00:05:52,110 --> 00:05:55,807
+factor is one minus two point four, which
+
+111
+00:05:55,807 --> 00:05:59,505
+is minus one point four, and y explodes.
+
+112
+00:05:59,825 --> 00:06:03,055
+The correct limit uses the largest curvature:
+
+113
+00:06:03,055 --> 00:06:06,286
+two over eight, zero point two five.
+
+114
+00:06:06,606 --> 00:06:08,931
+Remember: the steepest direction sets
+
+115
+00:06:08,931 --> 00:06:11,257
+the speed limit for everyone.
+
+116
+00:06:12,107 --> 00:06:13,847
+So in practice, which method
+
+117
+00:06:13,847 --> 00:06:15,239
+should an engineer pick?
+
+118
+00:06:15,559 --> 00:06:18,310
+For a small smooth problem, BFGS
+
+119
+00:06:18,310 --> 00:06:21,061
+is the safe default, and Newton
+
+120
+00:06:21,061 --> 00:06:23,354
+if the Hessian is cheap.
+
+121
+00:06:23,674 --> 00:06:27,344
+For a huge sparse system from a structure
+
+122
+00:06:27,344 --> 00:06:31,014
+or a circuit, conjugate gradient with a preconditioner.
+
+123
+00:06:31,334 --> 00:06:34,916
+For fitting measurements, least squares. And for
+
+124
+00:06:34,916 --> 00:06:38,498
+millions of parameters, as in neural networks,
+
+125
+00:06:38,498 --> 00:06:41,569
+gradient descent and its stochastic cousins.
+
+126
+00:06:42,419 --> 00:06:45,000
+Let's check three answers in
+
+127
+00:06:45,000 --> 00:06:47,066
+Python, in thirty seconds.
+
+128
+00:06:47,386 --> 00:06:50,931
+A one variable minimizer for problem
+
+129
+00:06:50,931 --> 00:06:54,477
+three, and lstsq for problem five.
+
+130
+00:06:54,797 --> 00:06:57,977
+And a direct linear solve for problem four.
+
+131
+00:06:58,297 --> 00:07:01,853
+Minus zero point three five one seven,
+
+132
+00:07:01,853 --> 00:07:05,409
+then zero point five and one point
+
+133
+00:07:05,409 --> 00:07:08,965
+four, then one and one. All three
+
+134
+00:07:08,965 --> 00:07:10,997
+match our hand work.
+
+135
+00:07:11,847 --> 00:07:15,798
+Your turn. Gradient descent with a fixed step
+
+136
+00:07:15,798 --> 00:07:19,256
+on three x squared plus y squared.
+
+137
+00:07:19,576 --> 00:07:21,667
+Which step size is guaranteed to converge?
+
+138
+00:07:21,987 --> 00:07:23,495
+Pause the video and decide.
+
+139
+00:07:23,815 --> 00:07:27,326
+The answer is A. The curvatures are six
+
+140
+00:07:27,326 --> 00:07:30,837
+and two, so alpha must stay below two
+
+141
+00:07:30,837 --> 00:07:34,349
+over six, about zero point three three three.
+
+142
+00:07:35,199 --> 00:07:37,695
+Now your challenge for this
+
+143
+00:07:37,695 --> 00:07:39,692
+episode: beat the algorithm.
+
+144
+00:07:40,012 --> 00:07:42,650
+Minimize f of x and y
+
+145
+00:07:42,650 --> 00:07:45,289
+equals x squared plus x y
+
+146
+00:07:45,289 --> 00:07:47,928
+plus y squared minus three x.
+
+147
+00:07:48,248 --> 00:07:51,516
+Find the minimizer and the minimum value.
+
+148
+00:07:51,516 --> 00:07:54,317
+One Newton step is enough. Why?
+
+149
+00:07:54,637 --> 00:07:57,507
+Write your answer in the comments. The
+
+150
+00:07:57,507 --> 00:07:59,966
+algorithm reveals it in episode eleven.
+
+151
+00:08:00,816 --> 00:08:02,715
+Let's recap unit two.
+
+152
+00:08:03,035 --> 00:08:06,438
+One: a fixed step must stay below two
+
+153
+00:08:06,438 --> 00:08:09,842
+over the largest curvature, and for a quadratic
+
+154
+00:08:09,842 --> 00:08:12,394
+the exact step has a formula.
+
+155
+00:08:12,714 --> 00:08:17,576
+Two: Newton doubles the digits, and conjugate gradient
+
+156
+00:08:17,576 --> 00:08:21,829
+needs at most n steps, sometimes fewer.
+
+157
+00:08:22,149 --> 00:08:26,231
+Three: least squares means solving the normal equations.
+
+158
+00:08:27,081 --> 00:08:31,072
+Next episode starts unit three: linear programming, and
+
+159
+00:08:31,072 --> 00:08:35,063
+how to model production, diet and transport problems.
+
+160
+00:08:35,383 --> 00:08:37,248
+If this helped you, subscribe to
+
+161
+00:08:37,248 --> 00:08:39,114
+the channel and tap the bell,
+
+162
+00:08:39,114 --> 00:08:40,668
+so you don't miss it.
+
+163
+00:08:40,988 --> 00:08:43,290
+See you in episode eleven.

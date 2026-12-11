@@ -1,0 +1,775 @@
+1
+00:00:00,350 --> 00:00:02,444
+Roll a ball down a hilly landscape, and
+
+2
+00:00:02,444 --> 00:00:04,538
+it may get stuck in the wrong valley.
+
+3
+00:00:04,858 --> 00:00:07,405
+The deepest valley may be right next
+
+4
+00:00:07,405 --> 00:00:09,951
+door, and the ball will never know.
+
+5
+00:00:10,271 --> 00:00:12,451
+But on some landscapes, every ball
+
+6
+00:00:12,451 --> 00:00:14,631
+ends at the same lowest point.
+
+7
+00:00:14,951 --> 00:00:17,334
+These landscapes are called convex, and today
+
+8
+00:00:17,334 --> 00:00:19,376
+you will learn to spot them.
+
+9
+00:00:20,226 --> 00:00:23,011
+Welcome to Optimization for Engineering,
+
+10
+00:00:23,011 --> 00:00:25,796
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:26,116 --> 00:00:29,446
+This is episode two: convex sets and
+
+12
+00:00:29,446 --> 00:00:32,776
+functions, the shapes that make optimization easy.
+
+13
+00:00:33,626 --> 00:00:36,419
+First, the answer to last episode's challenge: the
+
+14
+00:00:36,419 --> 00:00:39,212
+wire cut into a square and a circle.
+
+15
+00:00:39,532 --> 00:00:42,341
+Let s be the piece for the square.
+
+16
+00:00:42,341 --> 00:00:45,151
+Its side is s over four, so its
+
+17
+00:00:45,151 --> 00:00:47,258
+area is s squared over sixteen.
+
+18
+00:00:47,578 --> 00:00:50,508
+The rest, one minus s, makes
+
+19
+00:00:50,508 --> 00:00:53,438
+a circle whose area is one
+
+20
+00:00:53,438 --> 00:00:56,369
+minus s, squared, over four pi.
+
+21
+00:00:56,689 --> 00:00:59,281
+Add the two areas, and let the ball
+
+22
+00:00:59,281 --> 00:01:01,550
+roll to the bottom of this valley.
+
+23
+00:01:01,870 --> 00:01:05,220
+The best cut gives the square four over
+
+24
+00:01:05,220 --> 00:01:08,570
+four plus pi of the wire, about fifty
+
+25
+00:01:08,570 --> 00:01:11,920
+six centimeters, and the circle about forty four.
+
+26
+00:01:12,240 --> 00:01:14,793
+The smallest total area is about three
+
+27
+00:01:14,793 --> 00:01:17,345
+hundred and fifty square centimeters. And notice
+
+28
+00:01:17,345 --> 00:01:19,897
+that this curve is a bowl: that
+
+29
+00:01:19,897 --> 00:01:21,356
+shape is today's lesson.
+
+30
+00:01:22,206 --> 00:01:24,441
+Think of the objective as a
+
+31
+00:01:24,441 --> 00:01:26,677
+landscape, and the algorithm as a
+
+32
+00:01:26,677 --> 00:01:28,912
+gold ball that always rolls downhill.
+
+33
+00:01:29,232 --> 00:01:32,365
+On this hilly curve, a ball that starts
+
+34
+00:01:32,365 --> 00:01:35,106
+on the left finds the deepest valley.
+
+35
+00:01:35,426 --> 00:01:37,827
+But a ball that starts on the
+
+36
+00:01:37,827 --> 00:01:40,228
+right stops in a shallow valley, a
+
+37
+00:01:40,228 --> 00:01:42,629
+local minimum, and it has no idea
+
+38
+00:01:42,629 --> 00:01:44,001
+a better one exists.
+
+39
+00:01:44,321 --> 00:01:47,279
+Now look at a bowl shaped curve.
+
+40
+00:01:47,599 --> 00:01:50,980
+Wherever the ball starts, it rolls to the
+
+41
+00:01:50,980 --> 00:01:54,360
+same bottom. That is the power of convexity.
+
+42
+00:01:55,210 --> 00:01:59,229
+Let's start with sets. Roughly speaking, a convex
+
+43
+00:01:59,229 --> 00:02:02,746
+set has no dents and no holes.
+
+44
+00:02:03,066 --> 00:02:05,328
+Pick any two points inside it, and
+
+45
+00:02:05,328 --> 00:02:07,267
+join them with a straight segment.
+
+46
+00:02:07,587 --> 00:02:10,061
+If the whole segment stays inside,
+
+47
+00:02:10,061 --> 00:02:12,534
+for every pair of points, the
+
+48
+00:02:12,534 --> 00:02:15,007
+set is convex, like this disk.
+
+49
+00:02:15,327 --> 00:02:18,517
+This crescent is not convex: the segment
+
+50
+00:02:18,517 --> 00:02:21,706
+between these two points leaves the set.
+
+51
+00:02:22,026 --> 00:02:25,999
+Regions cut out by straight lines, like the
+
+52
+00:02:25,999 --> 00:02:29,972
+feasible regions of linear programs, are always convex.
+
+53
+00:02:30,822 --> 00:02:33,965
+Now functions. A convex function is shaped
+
+54
+00:02:33,965 --> 00:02:37,109
+like a bowl, never like a cap.
+
+55
+00:02:37,429 --> 00:02:39,921
+Take any two points on the graph and
+
+56
+00:02:39,921 --> 00:02:42,413
+join them with a chord. For a convex
+
+57
+00:02:42,413 --> 00:02:44,906
+function, the chord never goes below the graph.
+
+58
+00:02:45,226 --> 00:02:47,784
+In symbols: f at a mix of
+
+59
+00:02:47,784 --> 00:02:50,342
+two points is at most the same
+
+60
+00:02:50,342 --> 00:02:52,170
+mix of the two values.
+
+61
+00:02:52,490 --> 00:02:54,642
+For x squared, between minus one and
+
+62
+00:02:54,642 --> 00:02:56,795
+two, the midpoint of the graph is
+
+63
+00:02:56,795 --> 00:02:58,948
+at a quarter, while the chord is
+
+64
+00:02:58,948 --> 00:03:00,486
+at two and a half.
+
+65
+00:03:00,806 --> 00:03:03,873
+And the region above the graph, called the
+
+66
+00:03:03,873 --> 00:03:06,939
+epigraph, is a convex set. Sets and functions
+
+67
+00:03:06,939 --> 00:03:09,240
+are two faces of one idea.
+
+68
+00:03:10,090 --> 00:03:12,853
+Checking chords everywhere is slow,
+
+69
+00:03:12,853 --> 00:03:15,617
+so engineers use derivative tests.
+
+70
+00:03:15,937 --> 00:03:19,045
+In one variable: if the second derivative
+
+71
+00:03:19,045 --> 00:03:22,154
+is never negative, the function is convex.
+
+72
+00:03:22,474 --> 00:03:25,337
+In many variables, the second derivative
+
+73
+00:03:25,337 --> 00:03:28,200
+becomes the Hessian matrix, and it
+
+74
+00:03:28,200 --> 00:03:30,586
+must be positive semidefinite everywhere.
+
+75
+00:03:30,906 --> 00:03:33,853
+Positive semidefinite means that all its
+
+76
+00:03:33,853 --> 00:03:36,308
+eigenvalues are zero or positive.
+
+77
+00:03:36,628 --> 00:03:39,370
+For a two by two Hessian there
+
+78
+00:03:39,370 --> 00:03:42,111
+is a quick test: both diagonal entries
+
+79
+00:03:42,111 --> 00:03:44,853
+and the determinant must be non negative.
+
+80
+00:03:45,703 --> 00:03:48,235
+Why do we care so much?
+
+81
+00:03:48,235 --> 00:03:50,768
+Because for a convex function, every
+
+82
+00:03:50,768 --> 00:03:53,301
+local minimum is a global minimum.
+
+83
+00:03:53,621 --> 00:03:56,349
+Here is a convex bowl in two
+
+84
+00:03:56,349 --> 00:03:59,078
+variables, seen from above as contour lines.
+
+85
+00:03:59,398 --> 00:04:02,639
+Start the ball here, here, or here.
+
+86
+00:04:02,959 --> 00:04:06,182
+Every path ends at the same point,
+
+87
+00:04:06,182 --> 00:04:08,945
+the global minimum at the origin.
+
+88
+00:04:09,265 --> 00:04:12,287
+So if a convex problem gives you
+
+89
+00:04:12,287 --> 00:04:15,309
+a stationary point, you can stop. Nothing
+
+90
+00:04:15,309 --> 00:04:17,468
+better is hiding anywhere else.
+
+91
+00:04:18,318 --> 00:04:20,465
+Let's test some famous functions.
+
+92
+00:04:20,785 --> 00:04:23,864
+x squared: its second derivative is two,
+
+93
+00:04:23,864 --> 00:04:26,504
+always positive, so it is convex.
+
+94
+00:04:26,824 --> 00:04:30,062
+e to the x: its second derivative is
+
+95
+00:04:30,062 --> 00:04:32,895
+itself, always positive, so it is convex.
+
+96
+00:04:33,215 --> 00:04:35,755
+Minus log x, for positive x:
+
+97
+00:04:35,755 --> 00:04:38,296
+the second derivative is one over
+
+98
+00:04:38,296 --> 00:04:40,837
+x squared, so it is convex.
+
+99
+00:04:41,157 --> 00:04:44,112
+The absolute value has a corner at
+
+100
+00:04:44,112 --> 00:04:47,068
+zero, so no second derivative there, but
+
+101
+00:04:47,068 --> 00:04:50,024
+the chord test shows it is convex.
+
+102
+00:04:50,344 --> 00:04:53,776
+But x cubed and sine x are
+
+103
+00:04:53,776 --> 00:04:57,209
+not convex: their second derivatives change sign.
+
+104
+00:04:58,059 --> 00:05:01,033
+You rarely test from scratch, because
+
+105
+00:05:01,033 --> 00:05:03,511
+convexity survives some simple operations.
+
+106
+00:05:03,831 --> 00:05:06,399
+Add convex functions with non negative
+
+107
+00:05:06,399 --> 00:05:08,967
+weights, and the result is convex.
+
+108
+00:05:09,287 --> 00:05:11,446
+Take the maximum of convex functions,
+
+109
+00:05:11,446 --> 00:05:13,246
+and it is still convex.
+
+110
+00:05:13,566 --> 00:05:16,186
+Put a linear expression inside a convex
+
+111
+00:05:16,186 --> 00:05:18,431
+function, and it is still convex.
+
+112
+00:05:18,751 --> 00:05:21,440
+And the intersection of convex sets is
+
+113
+00:05:21,440 --> 00:05:24,130
+convex, which is why many constraints together
+
+114
+00:05:24,130 --> 00:05:26,051
+still give a convex region.
+
+115
+00:05:26,901 --> 00:05:31,011
+Worked example one: is f equals x squared
+
+116
+00:05:31,011 --> 00:05:34,608
+plus x y plus y squared convex?
+
+117
+00:05:34,928 --> 00:05:38,323
+Differentiate twice. The Hessian has two on
+
+118
+00:05:38,323 --> 00:05:41,718
+the diagonal, and one off the diagonal.
+
+119
+00:05:42,038 --> 00:05:44,635
+The diagonal entries are positive, and the determinant
+
+120
+00:05:44,635 --> 00:05:46,907
+is four minus one, which is three.
+
+121
+00:05:47,227 --> 00:05:49,525
+So both eigenvalues are positive:
+
+122
+00:05:49,525 --> 00:05:51,822
+they are one and three.
+
+123
+00:05:52,142 --> 00:05:55,685
+The function is strictly convex, and its only
+
+124
+00:05:55,685 --> 00:05:59,229
+minimum, at the origin, is the global one.
+
+125
+00:06:00,079 --> 00:06:03,309
+Worked example two: a pumping cost
+
+126
+00:06:03,309 --> 00:06:06,539
+made of three straight lines, where
+
+127
+00:06:06,539 --> 00:06:09,769
+you always pay the largest one.
+
+128
+00:06:10,089 --> 00:06:13,136
+Each line is convex, because a straight
+
+129
+00:06:13,136 --> 00:06:15,747
+line is both convex and concave.
+
+130
+00:06:16,067 --> 00:06:18,755
+The cost is the upper envelope of
+
+131
+00:06:18,755 --> 00:06:21,059
+the three lines, drawn in gold.
+
+132
+00:06:21,379 --> 00:06:25,058
+By our rule, the maximum of convex
+
+133
+00:06:25,058 --> 00:06:28,736
+functions is convex, even with sharp corners.
+
+134
+00:06:29,056 --> 00:06:32,193
+So the ball rolls straight to the corner
+
+135
+00:06:32,193 --> 00:06:35,329
+at x equals one, where the cost is
+
+136
+00:06:35,329 --> 00:06:38,073
+one, and that is the global minimum.
+
+137
+00:06:38,923 --> 00:06:43,990
+Now the exam trap. Take f equals x
+
+138
+00:06:43,990 --> 00:06:49,058
+squared plus four x y plus y squared.
+
+139
+00:06:49,378 --> 00:06:52,848
+Many students see positive numbers on the
+
+140
+00:06:52,848 --> 00:06:56,318
+Hessian diagonal, and they declare it convex.
+
+141
+00:06:56,638 --> 00:06:59,392
+But the determinant is four minus sixteen,
+
+142
+00:06:59,392 --> 00:07:02,146
+which is negative twelve. The eigenvalues are
+
+143
+00:07:02,146 --> 00:07:04,900
+six and negative two, and along the
+
+144
+00:07:04,900 --> 00:07:07,654
+line y equals minus x, f becomes
+
+145
+00:07:07,654 --> 00:07:10,014
+minus two x squared, a cap.
+
+146
+00:07:10,334 --> 00:07:13,244
+The rule: check the determinant or
+
+147
+00:07:13,244 --> 00:07:16,153
+the eigenvalues, never only the diagonal.
+
+148
+00:07:17,003 --> 00:07:19,471
+In engineering, convexity is the line
+
+149
+00:07:19,471 --> 00:07:21,939
+between easy problems and hard ones.
+
+150
+00:07:22,259 --> 00:07:26,429
+Least squares fitting, linear programs, and many power
+
+151
+00:07:26,429 --> 00:07:30,599
+control problems in wireless networks are convex, so
+
+152
+00:07:30,599 --> 00:07:33,727
+solvers reach the true global best.
+
+153
+00:07:34,047 --> 00:07:36,676
+Modern modelling tools even verify convexity for
+
+154
+00:07:36,676 --> 00:07:39,305
+you, by building your model only from
+
+155
+00:07:39,305 --> 00:07:41,934
+rules like the ones we just saw.
+
+156
+00:07:42,254 --> 00:07:44,917
+And when a problem is not
+
+157
+00:07:44,917 --> 00:07:47,580
+convex, engineers often solve a convex
+
+158
+00:07:47,580 --> 00:07:49,800
+approximation first, then refine it.
+
+159
+00:07:50,650 --> 00:07:53,730
+Python runs this check in a second.
+
+160
+00:07:54,050 --> 00:07:56,504
+We write the Hessian of the
+
+161
+00:07:56,504 --> 00:07:58,958
+trap function as a NumPy array.
+
+162
+00:07:59,278 --> 00:08:01,758
+Then we ask for its eigenvalues with
+
+163
+00:08:01,758 --> 00:08:03,883
+the function made for symmetric matrices.
+
+164
+00:08:04,203 --> 00:08:08,298
+Negative two appears. One negative eigenvalue is
+
+165
+00:08:08,298 --> 00:08:11,808
+enough: the function is not convex.
+
+166
+00:08:12,658 --> 00:08:15,156
+Your turn. Which of these functions is
+
+167
+00:08:15,156 --> 00:08:17,297
+convex on the whole real line?
+
+168
+00:08:17,617 --> 00:08:21,181
+x cubed, sine x, e to the x
+
+169
+00:08:21,181 --> 00:08:24,299
+plus x squared, or minus x squared?
+
+170
+00:08:24,619 --> 00:08:26,128
+Pause the video and decide.
+
+171
+00:08:26,448 --> 00:08:29,818
+The answer is C. Its second derivative, e
+
+172
+00:08:29,818 --> 00:08:33,189
+to the x plus two, is always positive.
+
+173
+00:08:34,039 --> 00:08:36,535
+Now your challenge for this
+
+174
+00:08:36,535 --> 00:08:38,532
+episode: beat the algorithm.
+
+175
+00:08:38,852 --> 00:08:41,366
+Is the function f equals x to
+
+176
+00:08:41,366 --> 00:08:43,880
+the fourth minus two x squared convex?
+
+177
+00:08:44,200 --> 00:08:46,315
+If it is not, find
+
+178
+00:08:46,315 --> 00:08:48,431
+exactly where it is convex.
+
+179
+00:08:48,751 --> 00:08:51,261
+Write your answer in the comments. The
+
+180
+00:08:51,261 --> 00:08:53,412
+algorithm reveals it in episode three.
+
+181
+00:08:54,262 --> 00:08:55,210
+Let's recap.
+
+182
+00:08:55,530 --> 00:08:58,800
+One: a set is convex when every segment
+
+183
+00:08:58,800 --> 00:09:01,661
+between two of its points stays inside.
+
+184
+00:09:01,981 --> 00:09:05,231
+Two: a function is convex when the chord
+
+185
+00:09:05,231 --> 00:09:08,482
+lies above the graph, which you test with
+
+186
+00:09:08,482 --> 00:09:10,920
+the second derivative or the Hessian.
+
+187
+00:09:11,240 --> 00:09:14,816
+Three: for convex problems, every local
+
+188
+00:09:14,816 --> 00:09:17,796
+minimum is the global minimum.
+
+189
+00:09:18,646 --> 00:09:22,503
+Next episode: gradients, Hessians, and the conditions
+
+190
+00:09:22,503 --> 00:09:26,360
+that tell you a point is optimal.
+
+191
+00:09:26,680 --> 00:09:28,545
+If this helped you, subscribe to
+
+192
+00:09:28,545 --> 00:09:30,411
+the channel and tap the bell,
+
+193
+00:09:30,411 --> 00:09:31,965
+so you don't miss it.
+
+194
+00:09:32,285 --> 00:09:34,086
+See you in episode three.

@@ -1,0 +1,507 @@
+1
+00:00:00,350 --> 00:00:02,449
+Most optimization mistakes happen before
+
+2
+00:00:02,449 --> 00:00:04,128
+any math is done.
+
+3
+00:00:04,448 --> 00:00:06,534
+They happen when we turn the
+
+4
+00:00:06,534 --> 00:00:08,620
+words of a problem into equations.
+
+5
+00:00:08,940 --> 00:00:10,775
+Get this step right, and
+
+6
+00:00:10,775 --> 00:00:12,610
+the rest is often easy.
+
+7
+00:00:12,931 --> 00:00:14,774
+This step is called formulation,
+
+8
+00:00:14,774 --> 00:00:16,617
+and it is today's lesson.
+
+9
+00:00:17,467 --> 00:00:20,252
+Welcome to Optimization for Engineering,
+
+10
+00:00:20,252 --> 00:00:23,036
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:23,356 --> 00:00:26,114
+This is episode one: how to write
+
+12
+00:00:26,114 --> 00:00:28,477
+any problem as an optimization problem.
+
+13
+00:00:29,327 --> 00:00:31,687
+First, the answer to last episode's
+
+14
+00:00:31,687 --> 00:00:34,047
+challenge: the fence along the river.
+
+15
+00:00:34,367 --> 00:00:37,822
+Call the side parallel to the river x,
+
+16
+00:00:37,822 --> 00:00:41,276
+and the two other sides y. The fence
+
+17
+00:00:41,276 --> 00:00:44,730
+gives x plus two y equals one hundred.
+
+18
+00:00:45,050 --> 00:00:47,070
+The area is x times y.
+
+19
+00:00:47,390 --> 00:00:50,188
+Replace x using the fence, and
+
+20
+00:00:50,188 --> 00:00:52,987
+the area depends on y alone.
+
+21
+00:00:53,307 --> 00:00:55,207
+Now let the ball climb to
+
+22
+00:00:55,207 --> 00:00:56,791
+the top of this hill.
+
+23
+00:00:57,111 --> 00:01:00,443
+It stops at y equals twenty five, so
+
+24
+00:01:00,443 --> 00:01:03,775
+x equals fifty, and the largest area is
+
+25
+00:01:03,775 --> 00:01:07,107
+one thousand two hundred and fifty square meters.
+
+26
+00:01:07,957 --> 00:01:09,919
+Here is a recipe that works
+
+27
+00:01:09,919 --> 00:01:11,554
+for almost every engineering problem.
+
+28
+00:01:11,874 --> 00:01:15,001
+Step one: name the decision variables, the
+
+29
+00:01:15,001 --> 00:01:17,681
+things you are free to choose.
+
+30
+00:01:18,001 --> 00:01:20,501
+Step two: write the objective, the single
+
+31
+00:01:20,501 --> 00:01:23,002
+number you want to make as small
+
+32
+00:01:23,002 --> 00:01:24,788
+or as large as possible.
+
+33
+00:01:25,108 --> 00:01:29,139
+Step three: list every constraint, including hidden
+
+34
+00:01:29,139 --> 00:01:33,171
+ones, like lengths that cannot be negative.
+
+35
+00:01:33,491 --> 00:01:36,388
+Step four: check the units, and test
+
+36
+00:01:36,388 --> 00:01:38,872
+your model with a simple guess.
+
+37
+00:01:39,722 --> 00:01:42,625
+Every solver in the world expects the
+
+38
+00:01:42,625 --> 00:01:45,113
+same shape, called the standard form.
+
+39
+00:01:45,433 --> 00:01:46,899
+We minimize a function f
+
+40
+00:01:46,899 --> 00:01:48,073
+of the vector x.
+
+41
+00:01:48,393 --> 00:01:51,357
+Subject to inequality constraints, written as g of
+
+42
+00:01:51,357 --> 00:01:53,951
+x less than or equal to zero.
+
+43
+00:01:54,271 --> 00:01:56,367
+And equality constraints, written as
+
+44
+00:01:56,367 --> 00:01:58,464
+h of x equals zero.
+
+45
+00:01:58,784 --> 00:02:01,233
+And if you want a maximum, simply
+
+46
+00:02:01,233 --> 00:02:03,332
+minimize the negative of the function.
+
+47
+00:02:04,182 --> 00:02:06,845
+Let's apply the recipe to a small
+
+48
+00:02:06,845 --> 00:02:09,128
+workshop that makes chairs and tables.
+
+49
+00:02:09,448 --> 00:02:11,804
+The variables: x chairs and
+
+50
+00:02:11,804 --> 00:02:13,688
+y tables per day.
+
+51
+00:02:14,008 --> 00:02:17,076
+The objective: maximize the profit, three hundred
+
+52
+00:02:17,076 --> 00:02:19,706
+x plus five hundred y dirhams.
+
+53
+00:02:20,026 --> 00:02:22,490
+Machine time: x plus two
+
+54
+00:02:22,490 --> 00:02:24,954
+y cannot exceed twenty hours.
+
+55
+00:02:25,274 --> 00:02:28,806
+Labor: three x plus two y
+
+56
+00:02:28,806 --> 00:02:31,749
+cannot exceed thirty six hours.
+
+57
+00:02:32,069 --> 00:02:34,865
+And the hidden constraint that students forget: you
+
+58
+00:02:34,865 --> 00:02:37,313
+cannot make a negative number of chairs.
+
+59
+00:02:38,163 --> 00:02:40,478
+Now draw what the constraints allow.
+
+60
+00:02:40,798 --> 00:02:43,052
+Each constraint is a line, and it
+
+61
+00:02:43,052 --> 00:02:44,984
+keeps one side of that line.
+
+62
+00:02:45,304 --> 00:02:47,775
+Together they cut out the feasible region:
+
+63
+00:02:47,775 --> 00:02:50,246
+every point inside it is a plan
+
+64
+00:02:50,246 --> 00:02:52,011
+the workshop can actually run.
+
+65
+00:02:52,331 --> 00:02:55,098
+Lines of equal profit are parallel. Slide
+
+66
+00:02:55,098 --> 00:02:57,866
+them upward, and the last point they
+
+67
+00:02:57,866 --> 00:02:59,842
+touch is the best plan.
+
+68
+00:03:00,162 --> 00:03:03,219
+Eight chairs and six tables, for five
+
+69
+00:03:03,219 --> 00:03:06,276
+thousand four hundred dirhams a day. In
+
+70
+00:03:06,276 --> 00:03:09,333
+unit three you will see why the
+
+71
+00:03:09,333 --> 00:03:11,517
+answer sits at a corner.
+
+72
+00:03:12,367 --> 00:03:15,057
+Now an exam trap that catches
+
+73
+00:03:15,057 --> 00:03:17,748
+many students, and many engineers too.
+
+74
+00:03:18,068 --> 00:03:20,274
+You want the largest area, so you
+
+75
+00:03:20,274 --> 00:03:22,479
+type the area into a solver, and
+
+76
+00:03:22,479 --> 00:03:24,685
+it proudly returns an area of zero.
+
+77
+00:03:25,005 --> 00:03:27,889
+The solver minimized, exactly as told. The
+
+78
+00:03:27,889 --> 00:03:30,773
+fix is to minimize the negative area.
+
+79
+00:03:31,093 --> 00:03:36,271
+Remember: solvers minimize. To maximize, flip the sign.
+
+80
+00:03:37,121 --> 00:03:40,447
+In real engineering, the same recipe scales up.
+
+81
+00:03:40,767 --> 00:03:43,821
+A bridge or a cellular network can
+
+82
+00:03:43,821 --> 00:03:46,874
+have thousands of variables, one for every
+
+83
+00:03:46,874 --> 00:03:49,491
+beam size or every power level.
+
+84
+00:03:49,811 --> 00:03:53,921
+Safety codes become constraints. They are not wishes,
+
+85
+00:03:53,921 --> 00:03:57,517
+they are rules the answer must obey.
+
+86
+00:03:57,837 --> 00:04:00,808
+And when there are several goals, like
+
+87
+00:04:00,808 --> 00:04:03,780
+cost and weight, we often combine them
+
+88
+00:04:03,780 --> 00:04:06,327
+with weights. Unit six goes deeper.
+
+89
+00:04:07,177 --> 00:04:09,410
+Let's check the fence problem
+
+90
+00:04:09,410 --> 00:04:11,642
+in Python, in thirty seconds.
+
+91
+00:04:11,962 --> 00:04:14,783
+We import a one variable minimizer from
+
+92
+00:04:14,783 --> 00:04:17,605
+SciPy, and write the area with a
+
+93
+00:04:17,605 --> 00:04:20,427
+minus sign, because we want a maximum.
+
+94
+00:04:20,747 --> 00:04:22,817
+We give the bounds zero to
+
+95
+00:04:22,817 --> 00:04:24,887
+fifty, which are the hidden constraints.
+
+96
+00:04:25,207 --> 00:04:28,238
+And Python agrees: y equals twenty five,
+
+97
+00:04:28,238 --> 00:04:31,268
+area one thousand two hundred and fifty.
+
+98
+00:04:32,118 --> 00:04:35,733
+Your turn. We cut equal squares of side
+
+99
+00:04:35,733 --> 00:04:39,347
+x from the corners of a thirty centimeter
+
+100
+00:04:39,347 --> 00:04:42,510
+sheet, and fold up an open box.
+
+101
+00:04:42,830 --> 00:04:44,374
+Which constraint on x is correct?
+
+102
+00:04:44,694 --> 00:04:46,202
+Pause the video and decide.
+
+103
+00:04:46,522 --> 00:04:50,202
+The answer is B. Each side loses two
+
+104
+00:04:50,202 --> 00:04:53,421
+x, so x cannot pass fifteen centimeters.
+
+105
+00:04:54,271 --> 00:04:56,767
+Now your challenge for this
+
+106
+00:04:56,767 --> 00:04:58,764
+episode: beat the algorithm.
+
+107
+00:04:59,084 --> 00:05:01,881
+A wire one meter long is cut in
+
+108
+00:05:01,881 --> 00:05:04,677
+two. One piece is bent into a square,
+
+109
+00:05:04,677 --> 00:05:06,775
+and the other into a circle.
+
+110
+00:05:07,095 --> 00:05:09,086
+Formulate the problem, and find where
+
+111
+00:05:09,086 --> 00:05:11,077
+to cut so the total area
+
+112
+00:05:11,077 --> 00:05:12,737
+is as small as possible.
+
+113
+00:05:13,057 --> 00:05:15,911
+Write your answer in the comments. The
+
+114
+00:05:15,911 --> 00:05:18,357
+algorithm reveals it in episode two.
+
+115
+00:05:19,207 --> 00:05:20,155
+Let's recap.
+
+116
+00:05:20,475 --> 00:05:23,354
+One: the recipe is variables,
+
+117
+00:05:23,354 --> 00:05:26,232
+objective, constraints, and a check.
+
+118
+00:05:26,552 --> 00:05:30,027
+Two: write every problem in standard form, minimize
+
+119
+00:05:30,027 --> 00:05:33,501
+f with g less than or equal to
+
+120
+00:05:33,501 --> 00:05:36,107
+zero and h equal to zero.
+
+121
+00:05:36,427 --> 00:05:39,635
+Three: to maximize, minimize the negative.
+
+122
+00:05:40,485 --> 00:05:43,941
+Next episode: convex sets and functions,
+
+123
+00:05:43,941 --> 00:05:47,397
+the shapes that make optimization easy.
+
+124
+00:05:47,717 --> 00:05:49,583
+If this helped you, subscribe to
+
+125
+00:05:49,583 --> 00:05:51,448
+the channel and tap the bell,
+
+126
+00:05:51,448 --> 00:05:53,003
+so you don't miss it.
+
+127
+00:05:53,323 --> 00:05:55,153
+See you in episode two.

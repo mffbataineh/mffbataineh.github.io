@@ -1,0 +1,615 @@
+1
+00:00:00,350 --> 00:00:02,167
+A ball rolls downhill toward the
+
+2
+00:00:02,167 --> 00:00:03,984
+bottom of a valley, but a
+
+3
+00:00:03,984 --> 00:00:05,499
+wall stands in its way.
+
+4
+00:00:05,819 --> 00:00:07,082
+It stops at the wall
+
+5
+00:00:07,082 --> 00:00:08,093
+and presses against it.
+
+6
+00:00:08,413 --> 00:00:10,005
+How hard does it press? And
+
+7
+00:00:10,005 --> 00:00:11,597
+what if the wall were somewhere
+
+8
+00:00:11,597 --> 00:00:12,923
+else, far from the bottom?
+
+9
+00:00:13,243 --> 00:00:15,982
+Four short conditions answer both questions.
+
+10
+00:00:15,982 --> 00:00:18,721
+They are called the KKT conditions.
+
+11
+00:00:19,571 --> 00:00:22,102
+Welcome to Optimization for Engineering,
+
+12
+00:00:22,102 --> 00:00:24,634
+with Doctor Mohammad Al Bataineh.
+
+13
+00:00:24,954 --> 00:00:28,578
+This is episode eighteen: the KKT conditions,
+
+14
+00:00:28,578 --> 00:00:32,202
+the rules of optimization with inequality constraints.
+
+15
+00:00:33,052 --> 00:00:35,642
+First, the answer to last episode's
+
+16
+00:00:35,642 --> 00:00:38,232
+challenge: maximize x times y, subject
+
+17
+00:00:38,232 --> 00:00:40,823
+to x plus y equals ten.
+
+18
+00:00:41,143 --> 00:00:43,633
+The Lagrange equations give y equals
+
+19
+00:00:43,633 --> 00:00:45,708
+lambda and x equals lambda.
+
+20
+00:00:46,028 --> 00:00:47,937
+So x equals y, and the
+
+21
+00:00:47,937 --> 00:00:49,847
+constraint makes both of them five.
+
+22
+00:00:50,167 --> 00:00:52,677
+The maximum is twenty five, where the
+
+23
+00:00:52,677 --> 00:00:55,188
+line touches the curve x y equals
+
+24
+00:00:55,188 --> 00:00:57,341
+twenty five, and lambda equals five.
+
+25
+00:00:58,191 --> 00:01:01,221
+With an equality constraint, you must stay on
+
+26
+00:01:01,221 --> 00:01:03,873
+the curve. Lagrange handled that last time.
+
+27
+00:01:04,193 --> 00:01:06,711
+Equality constraints are always active: the
+
+28
+00:01:06,711 --> 00:01:08,810
+solution sits right on them.
+
+29
+00:01:09,130 --> 00:01:11,559
+An inequality like g less than or
+
+30
+00:01:11,559 --> 00:01:13,988
+equal to zero is different. If the
+
+31
+00:01:13,988 --> 00:01:16,417
+best point is strictly inside, the constraint
+
+32
+00:01:16,417 --> 00:01:18,846
+is inactive, and you can ignore it.
+
+33
+00:01:19,166 --> 00:01:21,130
+If the best point sits on
+
+34
+00:01:21,130 --> 00:01:23,094
+the boundary, the constraint is active,
+
+35
+00:01:23,094 --> 00:01:25,058
+and it behaves like an equality.
+
+36
+00:01:25,908 --> 00:01:28,074
+Take the valley f equals x
+
+37
+00:01:28,074 --> 00:01:30,239
+minus two, squared. Its free minimum
+
+38
+00:01:30,239 --> 00:01:32,043
+is at x equals two.
+
+39
+00:01:32,363 --> 00:01:34,431
+First put the wall at x less
+
+40
+00:01:34,431 --> 00:01:36,499
+than or equal to three. The ball
+
+41
+00:01:36,499 --> 00:01:38,567
+rolls to two and never touches it.
+
+42
+00:01:38,887 --> 00:01:40,950
+The wall is inactive, so its
+
+43
+00:01:40,950 --> 00:01:42,669
+multiplier, called mu, is zero.
+
+44
+00:01:42,989 --> 00:01:45,296
+Now move the wall to x less than
+
+45
+00:01:45,296 --> 00:01:47,604
+or equal to one. The ball stops at
+
+46
+00:01:47,604 --> 00:01:49,335
+one and presses on the wall.
+
+47
+00:01:49,655 --> 00:01:51,713
+At x equals one, the slope of
+
+48
+00:01:51,713 --> 00:01:53,772
+f is minus two: the valley still
+
+49
+00:01:53,772 --> 00:01:55,536
+pulls the ball to the right.
+
+50
+00:01:55,856 --> 00:01:57,768
+The wall must push back with
+
+51
+00:01:57,768 --> 00:01:59,679
+a force of two. That force
+
+52
+00:01:59,679 --> 00:02:01,591
+is the multiplier: mu equals two.
+
+53
+00:02:02,441 --> 00:02:04,549
+Now the general rules for minimizing
+
+54
+00:02:04,549 --> 00:02:06,657
+f subject to g i less
+
+55
+00:02:06,657 --> 00:02:08,414
+than or equal to zero.
+
+56
+00:02:08,734 --> 00:02:11,816
+One, stationarity: the gradient of f plus the
+
+57
+00:02:11,816 --> 00:02:14,898
+sum of mu times the gradients of the
+
+58
+00:02:14,898 --> 00:02:17,209
+constraints is zero. The forces balance.
+
+59
+00:02:17,529 --> 00:02:21,187
+Two, primal feasibility: every constraint is satisfied.
+
+60
+00:02:21,507 --> 00:02:23,763
+Three, dual feasibility: every mu is
+
+61
+00:02:23,763 --> 00:02:26,019
+zero or positive. A wall can
+
+62
+00:02:26,019 --> 00:02:27,899
+push, it can never pull.
+
+63
+00:02:28,219 --> 00:02:30,766
+Four, complementary slackness: mu times g
+
+64
+00:02:30,766 --> 00:02:33,313
+equals zero. Either the wall is
+
+65
+00:02:33,313 --> 00:02:35,859
+touched, or its force is zero.
+
+66
+00:02:36,179 --> 00:02:38,862
+For convex problems, these four conditions are
+
+67
+00:02:38,862 --> 00:02:41,546
+not only necessary, they are enough to
+
+68
+00:02:41,546 --> 00:02:43,845
+prove you found the global optimum.
+
+69
+00:02:44,695 --> 00:02:46,642
+Here is the geometric picture with
+
+70
+00:02:46,642 --> 00:02:48,588
+two walls: x at most one,
+
+71
+00:02:48,588 --> 00:02:50,210
+and y at most one.
+
+72
+00:02:50,530 --> 00:02:52,438
+The free minimum at two, two
+
+73
+00:02:52,438 --> 00:02:54,346
+is outside, so the best feasible
+
+74
+00:02:54,346 --> 00:02:56,254
+point is the corner one, one.
+
+75
+00:02:56,574 --> 00:02:58,764
+The gradients of the two active walls
+
+76
+00:02:58,764 --> 00:03:00,954
+point outward, and they open a cone.
+
+77
+00:03:01,274 --> 00:03:03,793
+At the optimum, the downhill direction, minus
+
+78
+00:03:03,793 --> 00:03:06,311
+the gradient of f, must lie inside
+
+79
+00:03:06,311 --> 00:03:08,830
+that cone. Otherwise you could slide along
+
+80
+00:03:08,830 --> 00:03:10,629
+a wall and go lower.
+
+81
+00:03:10,949 --> 00:03:14,117
+Here minus the gradient is two, two, which
+
+82
+00:03:14,117 --> 00:03:17,286
+is two times each wall gradient. Both multipliers
+
+83
+00:03:17,286 --> 00:03:19,662
+equal two, and both are positive.
+
+84
+00:03:20,512 --> 00:03:22,770
+Here is how you solve KKT
+
+85
+00:03:22,770 --> 00:03:25,028
+problems by hand: try the cases.
+
+86
+00:03:25,348 --> 00:03:26,954
+Write the Lagrangian with a
+
+87
+00:03:26,954 --> 00:03:28,559
+plus mu times the constraint.
+
+88
+00:03:28,879 --> 00:03:31,494
+Case one, the constraint is inactive and mu
+
+89
+00:03:31,494 --> 00:03:34,109
+is zero. Then the answer would be two,
+
+90
+00:03:34,109 --> 00:03:36,724
+two, but two plus two is four, which
+
+91
+00:03:36,724 --> 00:03:38,358
+breaks the constraint. Reject it.
+
+92
+00:03:38,678 --> 00:03:41,856
+Case two, the constraint is active: x plus
+
+93
+00:03:41,856 --> 00:03:45,035
+y equals two, with the two stationarity equations.
+
+94
+00:03:45,355 --> 00:03:47,643
+They give x equals y equals
+
+95
+00:03:47,643 --> 00:03:49,931
+one, and mu equals two, which
+
+96
+00:03:49,931 --> 00:03:51,838
+is positive. Every condition holds.
+
+97
+00:03:52,158 --> 00:03:53,794
+So the optimum is one, one,
+
+98
+00:03:53,794 --> 00:03:55,158
+with f equal to two.
+
+99
+00:03:56,008 --> 00:03:57,194
+Now the exam trap.
+
+100
+00:03:57,514 --> 00:04:00,521
+Minimize x minus two squared with x at
+
+101
+00:04:00,521 --> 00:04:03,529
+most three. A student assumes the wall is
+
+102
+00:04:03,529 --> 00:04:06,536
+active, solves, and gets mu equals minus two,
+
+103
+00:04:06,536 --> 00:04:08,415
+then writes x equals three.
+
+104
+00:04:08,735 --> 00:04:10,998
+But a negative mu means the wall
+
+105
+00:04:10,998 --> 00:04:13,261
+would have to pull the ball. Walls
+
+106
+00:04:13,261 --> 00:04:15,524
+cannot pull, so the constraint is inactive,
+
+107
+00:04:15,524 --> 00:04:17,787
+and the answer is x equals two.
+
+108
+00:04:18,107 --> 00:04:19,829
+Rule: a negative multiplier means
+
+109
+00:04:19,829 --> 00:04:21,552
+you picked the wrong case.
+
+110
+00:04:22,402 --> 00:04:26,382
+In the engineer's corner: KKT multipliers are everywhere.
+
+111
+00:04:26,702 --> 00:04:29,473
+In a power grid, a transmission line
+
+112
+00:04:29,473 --> 00:04:32,245
+at its limit gets a positive multiplier.
+
+113
+00:04:32,245 --> 00:04:34,621
+Operators call it the congestion price.
+
+114
+00:04:34,941 --> 00:04:37,634
+In a support vector machine, only the
+
+115
+00:04:37,634 --> 00:04:40,328
+training points with a positive multiplier matter.
+
+116
+00:04:40,328 --> 00:04:42,252
+They are the support vectors.
+
+117
+00:04:42,572 --> 00:04:45,366
+And in robotics, a motor running at its
+
+118
+00:04:45,366 --> 00:04:47,810
+torque limit is simply an active constraint.
+
+119
+00:04:48,660 --> 00:04:50,785
+Let's check the worked example in Python.
+
+120
+00:04:51,105 --> 00:04:53,750
+Careful: in SciPy, an inequality constraint means
+
+121
+00:04:53,750 --> 00:04:56,394
+the function must be greater than or
+
+122
+00:04:56,394 --> 00:04:59,039
+equal to zero, so we write two
+
+123
+00:04:59,039 --> 00:05:00,550
+minus x minus y.
+
+124
+00:05:00,870 --> 00:05:02,934
+Then SLSQP finds the point.
+
+125
+00:05:03,254 --> 00:05:05,307
+One, one, with f equal to two,
+
+126
+00:05:05,307 --> 00:05:07,067
+the same as our hand solution.
+
+127
+00:05:07,917 --> 00:05:10,132
+Your turn. At the optimum, a
+
+128
+00:05:10,132 --> 00:05:12,348
+constraint has g equal to minus
+
+129
+00:05:12,348 --> 00:05:14,194
+three. What is its multiplier?
+
+130
+00:05:14,514 --> 00:05:15,974
+Pause the video and decide.
+
+131
+00:05:16,294 --> 00:05:18,826
+The answer is B. Mu times g must
+
+132
+00:05:18,826 --> 00:05:21,359
+be zero, and g is not zero, so
+
+133
+00:05:21,359 --> 00:05:23,892
+mu is zero. The wall is not touched.
+
+134
+00:05:24,742 --> 00:05:26,520
+Now your challenge for this
+
+135
+00:05:26,520 --> 00:05:27,941
+episode: beat the algorithm.
+
+136
+00:05:28,261 --> 00:05:30,829
+Minimize x minus three, squared, subject to
+
+137
+00:05:30,829 --> 00:05:33,397
+x less than or equal to one.
+
+138
+00:05:33,717 --> 00:05:36,087
+Find the optimal x, and the multiplier
+
+139
+00:05:36,087 --> 00:05:38,457
+mu. How hard does the wall push?
+
+140
+00:05:38,777 --> 00:05:41,380
+Write your answer in the comments. The
+
+141
+00:05:41,380 --> 00:05:43,612
+algorithm reveals it in episode nineteen.
+
+142
+00:05:44,462 --> 00:05:45,408
+Let's recap.
+
+143
+00:05:45,728 --> 00:05:49,106
+One: an inactive constraint has zero multiplier, and
+
+144
+00:05:49,106 --> 00:05:52,061
+an active one behaves like an equality.
+
+145
+00:05:52,381 --> 00:05:56,614
+Two: the KKT conditions are stationarity, feasibility,
+
+146
+00:05:56,614 --> 00:06:00,243
+non negative multipliers, and complementary slackness.
+
+147
+00:06:00,563 --> 00:06:02,973
+Three: if a multiplier comes out negative,
+
+148
+00:06:02,973 --> 00:06:05,039
+you guessed the wrong active set.
+
+149
+00:06:05,889 --> 00:06:08,863
+Next episode: penalty and barrier methods,
+
+150
+00:06:08,863 --> 00:06:11,341
+how computers actually handle constraints.
+
+151
+00:06:11,661 --> 00:06:13,176
+If this helped you, subscribe to
+
+152
+00:06:13,176 --> 00:06:14,691
+the channel and tap the bell,
+
+153
+00:06:14,691 --> 00:06:15,953
+so you don't miss it.
+
+154
+00:06:16,273 --> 00:06:17,766
+See you in episode nineteen.

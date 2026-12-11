@@ -1,0 +1,703 @@
+1
+00:00:00,350 --> 00:00:02,580
+Six measurements from a spring test, and a
+
+2
+00:00:02,580 --> 00:00:04,531
+little noise in every one of them.
+
+3
+00:00:04,851 --> 00:00:06,280
+This line looks too steep.
+
+4
+00:00:06,280 --> 00:00:07,708
+This one looks too flat.
+
+5
+00:00:08,028 --> 00:00:10,561
+And this one is the best line
+
+6
+00:00:10,561 --> 00:00:12,733
+possible, in a precise mathematical sense.
+
+7
+00:00:13,053 --> 00:00:14,577
+How do we find it?
+
+8
+00:00:14,577 --> 00:00:16,101
+With least squares, today's lesson.
+
+9
+00:00:16,951 --> 00:00:19,482
+Welcome to Optimization for Engineering,
+
+10
+00:00:19,482 --> 00:00:22,014
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:22,334 --> 00:00:24,049
+This is episode nine: least
+
+12
+00:00:24,049 --> 00:00:25,421
+squares and curve fitting.
+
+13
+00:00:26,271 --> 00:00:30,441
+First, last episode's challenge: conjugate gradient on the
+
+14
+00:00:30,441 --> 00:00:34,089
+diagonal matrix one, one, one, ten, ten.
+
+15
+00:00:34,409 --> 00:00:37,118
+A diagonal matrix shows its eigenvalues
+
+16
+00:00:37,118 --> 00:00:39,827
+directly: three ones and two tens.
+
+17
+00:00:40,147 --> 00:00:42,643
+So there are only two distinct eigenvalues.
+
+18
+00:00:42,963 --> 00:00:45,816
+CG needs at most one step per
+
+19
+00:00:45,816 --> 00:00:48,668
+distinct eigenvalue, so at most two iterations,
+
+20
+00:00:48,668 --> 00:00:51,113
+even though there are five unknowns.
+
+21
+00:00:51,433 --> 00:00:54,037
+And indeed, after the second iteration, the
+
+22
+00:00:54,037 --> 00:00:56,269
+residual is zero up to rounding.
+
+23
+00:00:57,119 --> 00:00:59,373
+Let's make best precise. Call the load
+
+24
+00:00:59,373 --> 00:01:01,627
+x and the extension y, and try
+
+25
+00:01:01,627 --> 00:01:03,559
+a line, a plus b x.
+
+26
+00:01:03,879 --> 00:01:06,460
+Here is one guess: a equals zero point
+
+27
+00:01:06,460 --> 00:01:08,719
+five and b equals one point eight.
+
+28
+00:01:09,039 --> 00:01:11,262
+The vertical gap between each point and
+
+29
+00:01:11,262 --> 00:01:13,168
+the line is called the residual.
+
+30
+00:01:13,488 --> 00:01:16,158
+We square every residual and add them up.
+
+31
+00:01:16,158 --> 00:01:18,829
+That sum is our objective function, and we
+
+32
+00:01:18,829 --> 00:01:20,831
+want it as small as possible.
+
+33
+00:01:21,151 --> 00:01:23,491
+For this guess the sum of squares is
+
+34
+00:01:23,491 --> 00:01:25,831
+zero point six six. Can we do better?
+
+35
+00:01:26,681 --> 00:01:28,148
+Why square the residuals, and
+
+36
+00:01:28,148 --> 00:01:29,321
+not just add them?
+
+37
+00:01:29,641 --> 00:01:32,593
+First, positive and negative residuals would cancel,
+
+38
+00:01:32,593 --> 00:01:35,545
+and a terrible line could score zero.
+
+39
+00:01:35,865 --> 00:01:37,524
+Second, squares punish big errors
+
+40
+00:01:37,524 --> 00:01:38,850
+more than small ones.
+
+41
+00:01:39,170 --> 00:01:42,069
+And third, the sum of squares is a
+
+42
+00:01:42,069 --> 00:01:44,968
+smooth convex bowl, so its minimum comes from
+
+43
+00:01:44,968 --> 00:01:47,504
+linear equations. That is the real magic.
+
+44
+00:01:48,354 --> 00:01:50,558
+Now the general method. Put a column
+
+45
+00:01:50,558 --> 00:01:52,762
+of ones and a column of x
+
+46
+00:01:52,762 --> 00:01:54,336
+values into a matrix A.
+
+47
+00:01:54,656 --> 00:01:57,100
+Then the sum of squared residuals is the
+
+48
+00:01:57,100 --> 00:01:59,238
+squared length of A c minus y.
+
+49
+00:01:59,558 --> 00:02:01,976
+Its gradient is two A transpose times
+
+50
+00:02:01,976 --> 00:02:04,048
+the residual. Set it to zero.
+
+51
+00:02:04,368 --> 00:02:06,965
+And we get the normal equations: A
+
+52
+00:02:06,965 --> 00:02:09,563
+transpose A c equals A transpose y.
+
+53
+00:02:09,883 --> 00:02:11,968
+For a straight line this is just
+
+54
+00:02:11,968 --> 00:02:14,054
+a two by two linear system, no
+
+55
+00:02:14,054 --> 00:02:16,140
+matter how many data points we have.
+
+56
+00:02:16,990 --> 00:02:19,611
+Let's do one by hand: four points, zero
+
+57
+00:02:19,611 --> 00:02:22,233
+one, one three, two four, and three four.
+
+58
+00:02:22,553 --> 00:02:24,843
+We need four sums: the x values
+
+59
+00:02:24,843 --> 00:02:27,133
+add to six, their squares to fourteen,
+
+60
+00:02:27,133 --> 00:02:29,423
+the y values to twelve, and the
+
+61
+00:02:29,423 --> 00:02:30,732
+products to twenty three.
+
+62
+00:02:31,052 --> 00:02:33,331
+The normal equations are four, six,
+
+63
+00:02:33,331 --> 00:02:35,610
+six, fourteen, times a and b,
+
+64
+00:02:35,610 --> 00:02:37,509
+equals twelve and twenty three.
+
+65
+00:02:37,829 --> 00:02:40,191
+The determinant is twenty, so a equals
+
+66
+00:02:40,191 --> 00:02:42,553
+one point five and b equals one.
+
+67
+00:02:42,873 --> 00:02:44,729
+The best line is y equals
+
+68
+00:02:44,729 --> 00:02:46,276
+one point five plus x.
+
+69
+00:02:46,596 --> 00:02:48,711
+The residuals are plus and minus
+
+70
+00:02:48,711 --> 00:02:50,827
+one half, and the smallest possible
+
+71
+00:02:50,827 --> 00:02:52,943
+sum of squares is exactly one.
+
+72
+00:02:53,793 --> 00:02:56,069
+Back to the spring data, with six points.
+
+73
+00:02:56,389 --> 00:02:58,708
+Our three guesses scored thirteen point
+
+74
+00:02:58,708 --> 00:03:01,027
+five five, four point five five,
+
+75
+00:03:01,027 --> 00:03:02,959
+and zero point six six.
+
+76
+00:03:03,279 --> 00:03:05,384
+The normal equations give the winner
+
+77
+00:03:05,384 --> 00:03:07,489
+directly, with no guessing at all.
+
+78
+00:03:07,809 --> 00:03:10,291
+y equals zero point one five two
+
+79
+00:03:10,291 --> 00:03:12,772
+plus one point nine six six x.
+
+80
+00:03:13,092 --> 00:03:14,873
+Its sum of squares is zero
+
+81
+00:03:14,873 --> 00:03:16,654
+point one five three, and no
+
+82
+00:03:16,654 --> 00:03:18,137
+other line can beat it.
+
+83
+00:03:18,987 --> 00:03:21,373
+The same normal equations fit polynomials:
+
+84
+00:03:21,373 --> 00:03:23,758
+just add columns of x squared,
+
+85
+00:03:23,758 --> 00:03:25,746
+x cubed, and so on.
+
+86
+00:03:26,066 --> 00:03:28,891
+Here are eight noisy points from a smooth
+
+87
+00:03:28,891 --> 00:03:31,716
+curve. A straight line is too simple: its
+
+88
+00:03:31,716 --> 00:03:34,541
+test error is zero point one eight one.
+
+89
+00:03:34,861 --> 00:03:37,593
+A cubic follows the trend, and its test
+
+90
+00:03:37,593 --> 00:03:40,325
+error drops to zero point zero one one.
+
+91
+00:03:40,645 --> 00:03:43,798
+A degree seven polynomial passes through all
+
+92
+00:03:43,798 --> 00:03:46,500
+eight points exactly. Training error: zero.
+
+93
+00:03:46,820 --> 00:03:49,276
+But look how it wiggles between the
+
+94
+00:03:49,276 --> 00:03:51,731
+points. On new data its error jumps
+
+95
+00:03:51,731 --> 00:03:54,186
+to zero point one four five, thirteen
+
+96
+00:03:54,186 --> 00:03:55,940
+times worse than the cubic.
+
+97
+00:03:56,260 --> 00:03:58,235
+This is overfitting: the model learned
+
+98
+00:03:58,235 --> 00:03:59,881
+the noise, not the physics.
+
+99
+00:04:00,731 --> 00:04:03,433
+Sometimes the model is not linear in
+
+100
+00:04:03,433 --> 00:04:06,135
+its parameters. Here a capacitor discharges, and
+
+101
+00:04:06,135 --> 00:04:08,837
+the voltage follows c times e to
+
+102
+00:04:08,837 --> 00:04:10,382
+the minus k t.
+
+103
+00:04:10,702 --> 00:04:13,538
+The Gauss Newton method linearizes the residuals
+
+104
+00:04:13,538 --> 00:04:16,374
+with their Jacobian J, and solves a
+
+105
+00:04:16,374 --> 00:04:19,210
+small least squares problem for the update.
+
+106
+00:04:19,530 --> 00:04:21,967
+We start from a rough guess: c
+
+107
+00:04:21,967 --> 00:04:24,404
+equals four and k equals zero point
+
+108
+00:04:24,404 --> 00:04:26,841
+three. The sum of squares is one
+
+109
+00:04:26,841 --> 00:04:28,234
+point nine four nine.
+
+110
+00:04:28,554 --> 00:04:30,914
+One Gauss Newton step brings it down
+
+111
+00:04:30,914 --> 00:04:33,274
+to zero point zero two two seven.
+
+112
+00:04:33,594 --> 00:04:36,444
+After two steps it settles at c equal
+
+113
+00:04:36,444 --> 00:04:39,293
+to five point zero one eight and k
+
+114
+00:04:39,293 --> 00:04:41,786
+equal to zero point five zero one.
+
+115
+00:04:42,106 --> 00:04:45,740
+Gauss Newton is Newton's method from episode seven,
+
+116
+00:04:45,740 --> 00:04:49,373
+with the expensive second derivative terms simply dropped.
+
+117
+00:04:50,223 --> 00:04:52,611
+Now the exam trap. A student fits
+
+118
+00:04:52,611 --> 00:04:54,999
+the same four points, but writes only
+
+119
+00:04:54,999 --> 00:04:56,705
+a column of x values.
+
+120
+00:04:57,025 --> 00:04:59,708
+Without the column of ones, the line must
+
+121
+00:04:59,708 --> 00:05:02,391
+pass through the origin. The slope becomes twenty
+
+122
+00:05:02,391 --> 00:05:05,074
+three over fourteen, and the sum of squares
+
+123
+00:05:05,074 --> 00:05:07,087
+grows to four point two one.
+
+124
+00:05:07,407 --> 00:05:09,511
+With the intercept, the error is only one.
+
+125
+00:05:09,831 --> 00:05:12,417
+Remember: no column of ones means no
+
+126
+00:05:12,417 --> 00:05:15,003
+intercept. Use it only when physics says
+
+127
+00:05:15,003 --> 00:05:16,850
+the line starts at zero.
+
+128
+00:05:17,700 --> 00:05:20,199
+Least squares is probably the most
+
+129
+00:05:20,199 --> 00:05:22,281
+used optimization method in engineering.
+
+130
+00:05:22,601 --> 00:05:25,483
+Your phone finds its position by fitting
+
+131
+00:05:25,483 --> 00:05:28,364
+distances from four or more satellites, a
+
+132
+00:05:28,364 --> 00:05:30,422
+small nonlinear least squares problem.
+
+133
+00:05:30,742 --> 00:05:34,089
+In wireless systems, the receiver estimates the channel
+
+134
+00:05:34,089 --> 00:05:37,436
+from known pilot symbols, again with least squares.
+
+135
+00:05:37,756 --> 00:05:39,857
+And every sensor in a factory
+
+136
+00:05:39,857 --> 00:05:41,958
+is calibrated by fitting its gain
+
+137
+00:05:41,958 --> 00:05:43,708
+and offset to reference readings.
+
+138
+00:05:44,558 --> 00:05:46,377
+In Python, one line does
+
+139
+00:05:46,377 --> 00:05:48,196
+it: numpy's least squares solver.
+
+140
+00:05:48,516 --> 00:05:49,909
+We build A with the column
+
+141
+00:05:49,909 --> 00:05:51,301
+of ones, and the vector y.
+
+142
+00:05:51,621 --> 00:05:54,805
+lstsq solves the problem stably, without forming
+
+143
+00:05:54,805 --> 00:05:57,988
+A transpose A, which is safer for
+
+144
+00:05:57,988 --> 00:06:00,261
+large or nearly dependent columns.
+
+145
+00:06:00,581 --> 00:06:02,612
+And it returns exactly our hand
+
+146
+00:06:02,612 --> 00:06:04,642
+answer: one point five, one, and
+
+147
+00:06:04,642 --> 00:06:06,673
+a sum of squares of one.
+
+148
+00:06:07,523 --> 00:06:10,238
+Your turn. You fit a degree seven polynomial
+
+149
+00:06:10,238 --> 00:06:12,613
+to eight points with different x values.
+
+150
+00:06:12,933 --> 00:06:14,158
+What is the training error?
+
+151
+00:06:14,478 --> 00:06:15,938
+Pause the video and decide.
+
+152
+00:06:16,258 --> 00:06:18,902
+The answer is A, zero. Eight
+
+153
+00:06:18,902 --> 00:06:21,546
+coefficients can pass through eight points
+
+154
+00:06:21,546 --> 00:06:23,749
+exactly, which usually means overfitting.
+
+155
+00:06:24,599 --> 00:06:26,376
+Now your challenge for this
+
+156
+00:06:26,376 --> 00:06:27,798
+episode: beat the algorithm.
+
+157
+00:06:28,118 --> 00:06:30,304
+Fit the line y equals a x,
+
+158
+00:06:30,304 --> 00:06:32,490
+through the origin, to the points one
+
+159
+00:06:32,490 --> 00:06:34,363
+two, two three, and three seven.
+
+160
+00:06:34,683 --> 00:06:36,627
+Find the value of a that
+
+161
+00:06:36,627 --> 00:06:38,570
+minimizes the sum of squared residuals.
+
+162
+00:06:38,890 --> 00:06:41,355
+Write your answer in the comments. The
+
+163
+00:06:41,355 --> 00:06:43,468
+algorithm reveals it in episode ten.
+
+164
+00:06:44,318 --> 00:06:45,265
+Let's recap.
+
+165
+00:06:45,585 --> 00:06:47,570
+One: least squares minimizes the
+
+166
+00:06:47,570 --> 00:06:49,158
+sum of squared residuals.
+
+167
+00:06:49,478 --> 00:06:52,726
+Two: the answer solves the normal equations, A
+
+168
+00:06:52,726 --> 00:06:55,569
+transpose A c equals A transpose y.
+
+169
+00:06:55,889 --> 00:06:58,720
+Three: more parameters always fit the training data
+
+170
+00:06:58,720 --> 00:07:01,198
+better, but they can overfit the noise.
+
+171
+00:07:02,048 --> 00:07:05,136
+Next episode: unit two solved problems, exam
+
+172
+00:07:05,136 --> 00:07:08,224
+style, from gradient descent to least squares.
+
+173
+00:07:08,544 --> 00:07:10,059
+If this helped you, subscribe to
+
+174
+00:07:10,059 --> 00:07:11,574
+the channel and tap the bell,
+
+175
+00:07:11,574 --> 00:07:12,836
+so you don't miss it.
+
+176
+00:07:13,156 --> 00:07:14,521
+See you in episode ten.

@@ -1,0 +1,583 @@
+1
+00:00:00,350 --> 00:00:02,591
+Last episode, we found the best
+
+2
+00:00:02,591 --> 00:00:04,832
+corner by drawing. But what if
+
+3
+00:00:04,832 --> 00:00:06,700
+there are a hundred variables?
+
+4
+00:00:07,020 --> 00:00:09,394
+With a hundred variables and fifty
+
+5
+00:00:09,394 --> 00:00:11,769
+constraints, there can be more than
+
+6
+00:00:11,769 --> 00:00:14,144
+ten to the power forty corners.
+
+7
+00:00:14,464 --> 00:00:17,937
+No computer can check them all. The
+
+8
+00:00:17,937 --> 00:00:20,915
+simplex method does not even try.
+
+9
+00:00:21,235 --> 00:00:23,688
+It walks from a corner to a
+
+10
+00:00:23,688 --> 00:00:26,140
+better corner, and stops at the top.
+
+11
+00:00:26,990 --> 00:00:29,775
+Welcome to Optimization for Engineering,
+
+12
+00:00:29,775 --> 00:00:32,560
+with Doctor Mohammad Al Bataineh.
+
+13
+00:00:32,880 --> 00:00:36,926
+This is episode thirteen: the simplex method.
+
+14
+00:00:37,776 --> 00:00:42,530
+First, last episode's challenge: maximize x plus y,
+
+15
+00:00:42,530 --> 00:00:47,283
+with x plus two y at most eight,
+
+16
+00:00:47,283 --> 00:00:52,037
+and three x plus y at most nine.
+
+17
+00:00:52,357 --> 00:00:54,646
+Draw both lines, and the
+
+18
+00:00:54,646 --> 00:00:56,935
+feasible region has four corners.
+
+19
+00:00:57,255 --> 00:00:59,350
+The corner where the two
+
+20
+00:00:59,350 --> 00:01:01,445
+lines meet is two, three.
+
+21
+00:01:01,765 --> 00:01:04,783
+The values at the corners are
+
+22
+00:01:04,783 --> 00:01:07,299
+zero, three, five, and four.
+
+23
+00:01:07,619 --> 00:01:10,711
+So the optimum is x equals two and
+
+24
+00:01:10,711 --> 00:01:13,804
+y equals three, with a value of five.
+
+25
+00:01:14,654 --> 00:01:17,934
+Here is the idea of the simplex method,
+
+26
+00:01:17,934 --> 00:01:21,213
+invented by George Dantzig in nineteen forty seven.
+
+27
+00:01:21,533 --> 00:01:24,107
+Start at a corner, usually the
+
+28
+00:01:24,107 --> 00:01:26,252
+origin, where nothing is produced.
+
+29
+00:01:26,572 --> 00:01:29,209
+Move along an edge to a neighboring
+
+30
+00:01:29,209 --> 00:01:31,847
+corner, but only if the objective improves.
+
+31
+00:01:32,167 --> 00:01:36,276
+When no neighbor is better, stop. In a
+
+32
+00:01:36,276 --> 00:01:40,386
+linear program, that corner is the global optimum.
+
+33
+00:01:41,236 --> 00:01:44,190
+To work with corners in algebra, we
+
+34
+00:01:44,190 --> 00:01:46,723
+first turn the inequalities into equations.
+
+35
+00:01:47,043 --> 00:01:49,846
+Add a slack variable, s one,
+
+36
+00:01:49,846 --> 00:01:52,650
+to the land constraint: x plus
+
+37
+00:01:52,650 --> 00:01:55,453
+y plus s one equals twelve.
+
+38
+00:01:55,773 --> 00:01:59,427
+And s two to the water constraint: two
+
+39
+00:01:59,427 --> 00:02:03,081
+x plus y plus s two equals sixteen.
+
+40
+00:02:03,401 --> 00:02:06,522
+A slack is simply what is
+
+41
+00:02:06,522 --> 00:02:09,643
+left over: unused land and unused
+
+42
+00:02:09,643 --> 00:02:12,763
+water. It can never be negative.
+
+43
+00:02:13,083 --> 00:02:15,923
+Now every corner is a solution in which
+
+44
+00:02:15,923 --> 00:02:18,408
+two of the four variables are zero.
+
+45
+00:02:19,258 --> 00:02:21,756
+Now write everything in a
+
+46
+00:02:21,756 --> 00:02:24,253
+table, called the simplex tableau.
+
+47
+00:02:24,573 --> 00:02:27,027
+Each row is a constraint, and the
+
+48
+00:02:27,027 --> 00:02:29,480
+last row holds the objective, with the
+
+49
+00:02:29,480 --> 00:02:31,233
+profits written as negative numbers.
+
+50
+00:02:31,553 --> 00:02:33,988
+We start at the origin: the slacks
+
+51
+00:02:33,988 --> 00:02:36,423
+are basic, x and y are zero,
+
+52
+00:02:36,423 --> 00:02:38,162
+and the profit is zero.
+
+53
+00:02:38,482 --> 00:02:41,819
+Entering rule: take the most negative number in
+
+54
+00:02:41,819 --> 00:02:45,155
+the objective row, minus forty, so x enters.
+
+55
+00:02:45,475 --> 00:02:49,361
+Leaving rule: the smallest ratio. Twelve over one
+
+56
+00:02:49,361 --> 00:02:53,247
+is twelve, sixteen over two is eight, so
+
+57
+00:02:53,247 --> 00:02:57,132
+s two leaves, and two is the pivot.
+
+58
+00:02:57,982 --> 00:03:01,112
+Pivot: divide the pivot row by two,
+
+59
+00:03:01,112 --> 00:03:04,241
+then clear x from the other rows.
+
+60
+00:03:04,561 --> 00:03:08,560
+Now x equals eight and y is zero:
+
+61
+00:03:08,560 --> 00:03:12,058
+we moved to the corner eight, zero.
+
+62
+00:03:12,378 --> 00:03:14,202
+The profit jumped from zero
+
+63
+00:03:14,202 --> 00:03:15,661
+to three hundred twenty.
+
+64
+00:03:15,981 --> 00:03:18,279
+But the objective row still has
+
+65
+00:03:18,279 --> 00:03:20,578
+minus ten under y, so y
+
+66
+00:03:20,578 --> 00:03:22,493
+can still raise the profit.
+
+67
+00:03:22,813 --> 00:03:26,697
+Ratios: four over one half is eight, and
+
+68
+00:03:26,697 --> 00:03:30,580
+eight over one half is sixteen. The smaller
+
+69
+00:03:30,580 --> 00:03:33,492
+one wins, so s one leaves.
+
+70
+00:03:34,342 --> 00:03:37,938
+Pivot again, and y enters the basis.
+
+71
+00:03:38,258 --> 00:03:41,478
+The objective row has no negative numbers
+
+72
+00:03:41,478 --> 00:03:44,237
+left. That is the stopping rule.
+
+73
+00:03:44,557 --> 00:03:47,278
+Read the answer from the right column:
+
+74
+00:03:47,278 --> 00:03:49,998
+y equals eight, x equals four, and
+
+75
+00:03:49,998 --> 00:03:51,941
+the profit is four hundred.
+
+76
+00:03:52,261 --> 00:03:55,019
+Exactly the corner we found by
+
+77
+00:03:55,019 --> 00:03:57,318
+drawing, in just two pivots.
+
+78
+00:03:58,168 --> 00:03:59,635
+Now see what the algebra
+
+79
+00:03:59,635 --> 00:04:00,809
+did on the picture.
+
+80
+00:04:01,129 --> 00:04:03,150
+Each tableau is a corner, and
+
+81
+00:04:03,150 --> 00:04:05,171
+each pivot is a walk along
+
+82
+00:04:05,171 --> 00:04:07,192
+one edge to a better neighbor.
+
+83
+00:04:07,512 --> 00:04:11,315
+Zero, then three hundred twenty, then four hundred.
+
+84
+00:04:11,315 --> 00:04:15,118
+The ball only climbs, it never goes back.
+
+85
+00:04:15,438 --> 00:04:19,112
+The corner zero, twelve was never visited.
+
+86
+00:04:19,112 --> 00:04:22,787
+Simplex skips corners it does not need.
+
+87
+00:04:23,637 --> 00:04:26,304
+So the whole method fits in three rules.
+
+88
+00:04:26,624 --> 00:04:28,413
+Enter: the most negative number
+
+89
+00:04:28,413 --> 00:04:29,844
+in the objective row.
+
+90
+00:04:30,164 --> 00:04:32,961
+Leave: the smallest ratio, using only
+
+91
+00:04:32,961 --> 00:04:35,758
+positive numbers in the pivot column.
+
+92
+00:04:36,078 --> 00:04:38,463
+Stop: when the objective row
+
+93
+00:04:38,463 --> 00:04:40,371
+has no negative numbers.
+
+94
+00:04:41,221 --> 00:04:44,038
+Now the exam trap: the ratio test.
+
+95
+00:04:44,358 --> 00:04:47,611
+If you let s one leave, using the
+
+96
+00:04:47,611 --> 00:04:50,863
+larger ratio twelve, then x becomes twelve, and
+
+97
+00:04:50,863 --> 00:04:53,303
+the water slack becomes minus eight.
+
+98
+00:04:53,623 --> 00:04:55,739
+Negative water is impossible: you
+
+99
+00:04:55,739 --> 00:04:57,432
+jumped outside the region.
+
+100
+00:04:57,752 --> 00:05:00,654
+Rule: the smallest ratio wins, because
+
+101
+00:05:00,654 --> 00:05:03,556
+it keeps every variable non negative.
+
+102
+00:05:04,406 --> 00:05:06,800
+Engineer's corner. Simplex is one of
+
+103
+00:05:06,800 --> 00:05:09,195
+the most used algorithms in history.
+
+104
+00:05:09,515 --> 00:05:12,356
+Airlines use it to schedule crews
+
+105
+00:05:12,356 --> 00:05:15,198
+and planes, with millions of variables.
+
+106
+00:05:15,518 --> 00:05:18,346
+Refineries use it for blending, and
+
+107
+00:05:18,346 --> 00:05:20,703
+power grids for daily dispatch.
+
+108
+00:05:21,023 --> 00:05:23,060
+In theory it could visit a huge
+
+109
+00:05:23,060 --> 00:05:25,096
+number of corners, but in practice it
+
+110
+00:05:25,096 --> 00:05:27,132
+needs only a few steps compared with
+
+111
+00:05:27,132 --> 00:05:28,587
+the size of the problem.
+
+112
+00:05:29,437 --> 00:05:32,713
+In Python, you never pivot by hand.
+
+113
+00:05:33,033 --> 00:05:36,706
+We call linprog with the HiGHS simplex solver,
+
+114
+00:05:36,706 --> 00:05:39,919
+again with a minus sign to maximize.
+
+115
+00:05:40,239 --> 00:05:42,433
+We also print the number of iterations.
+
+116
+00:05:42,753 --> 00:05:46,427
+Four and eight, profit four hundred, in
+
+117
+00:05:46,427 --> 00:05:50,101
+two iterations, just like our two pivots.
+
+118
+00:05:50,951 --> 00:05:54,432
+Your turn. The objective row shows minus
+
+119
+00:05:54,432 --> 00:05:57,913
+three under x, minus five under y,
+
+120
+00:05:57,913 --> 00:06:00,399
+and zeros under the slacks.
+
+121
+00:06:00,719 --> 00:06:02,676
+Which variable enters the basis?
+
+122
+00:06:02,996 --> 00:06:04,504
+Pause the video and decide.
+
+123
+00:06:04,824 --> 00:06:07,858
+The answer is B: minus five is
+
+124
+00:06:07,858 --> 00:06:10,459
+the most negative, so y enters.
+
+125
+00:06:11,309 --> 00:06:13,873
+Now your challenge: beat the
+
+126
+00:06:13,873 --> 00:06:16,436
+algorithm, by being the algorithm.
+
+127
+00:06:16,756 --> 00:06:20,148
+Maximize two x plus three y, subject to
+
+128
+00:06:20,148 --> 00:06:23,540
+x plus y at most four, and x
+
+129
+00:06:23,540 --> 00:06:26,084
+plus three y at most six.
+
+130
+00:06:26,404 --> 00:06:29,320
+Use the simplex tableau, count your pivots,
+
+131
+00:06:29,320 --> 00:06:32,236
+and check the corner with a drawing.
+
+132
+00:06:32,556 --> 00:06:35,576
+Write your answer in the comments. The
+
+133
+00:06:35,576 --> 00:06:38,165
+algorithm reveals it in episode fourteen.
+
+134
+00:06:39,015 --> 00:06:39,962
+Let's recap.
+
+135
+00:06:40,282 --> 00:06:44,836
+One: slack variables turn inequalities into equations.
+
+136
+00:06:45,156 --> 00:06:47,581
+Two: the most negative number enters,
+
+137
+00:06:47,581 --> 00:06:50,006
+the smallest ratio leaves, and we
+
+138
+00:06:50,006 --> 00:06:52,431
+stop when no negatives are left.
+
+139
+00:06:52,751 --> 00:06:54,894
+Three: every pivot is a
+
+140
+00:06:54,894 --> 00:06:57,036
+walk to a better corner.
+
+141
+00:06:57,886 --> 00:07:00,842
+Next episode: duality, the hidden
+
+142
+00:07:00,842 --> 00:07:03,208
+price behind every constraint.
+
+143
+00:07:03,528 --> 00:07:05,393
+If this helped you, subscribe to
+
+144
+00:07:05,393 --> 00:07:07,259
+the channel and tap the bell,
+
+145
+00:07:07,259 --> 00:07:08,813
+so you don't miss it.
+
+146
+00:07:09,133 --> 00:07:11,569
+See you in episode fourteen.

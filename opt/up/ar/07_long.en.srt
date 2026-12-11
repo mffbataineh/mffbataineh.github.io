@@ -1,0 +1,691 @@
+1
+00:00:00,350 --> 00:00:03,233
+Gradient descent zig-zags down this narrow
+
+2
+00:00:03,233 --> 00:00:05,635
+valley for forty six steps.
+
+3
+00:00:05,955 --> 00:00:08,455
+Same valley, same starting point,
+
+4
+00:00:08,455 --> 00:00:10,455
+but a different idea.
+
+5
+00:00:10,775 --> 00:00:13,048
+This ball reaches the bottom
+
+6
+00:00:13,048 --> 00:00:14,866
+in exactly one step.
+
+7
+00:00:15,186 --> 00:00:18,653
+Its secret is Newton's method, and today we
+
+8
+00:00:18,653 --> 00:00:22,120
+learn it, together with its clever cousin, BFGS.
+
+9
+00:00:22,970 --> 00:00:25,755
+Welcome to Optimization for Engineering,
+
+10
+00:00:25,755 --> 00:00:28,539
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:28,859 --> 00:00:32,855
+This is episode seven: Newton's method and
+
+12
+00:00:32,855 --> 00:00:36,280
+the quasi Newton method called BFGS.
+
+13
+00:00:37,130 --> 00:00:40,495
+First, last episode's challenge: gradient descent on
+
+14
+00:00:40,495 --> 00:00:43,859
+f of x equals five x squared.
+
+15
+00:00:44,179 --> 00:00:47,034
+The derivative is ten x, so every step
+
+16
+00:00:47,034 --> 00:00:49,533
+multiplies x by one minus ten alpha.
+
+17
+00:00:49,853 --> 00:00:52,853
+With alpha equal to zero point one, that
+
+18
+00:00:52,853 --> 00:00:55,852
+factor is zero, and the ball lands on
+
+19
+00:00:55,852 --> 00:00:58,102
+the minimum in one single step.
+
+20
+00:00:58,422 --> 00:01:01,450
+At exactly zero point two, the factor
+
+21
+00:01:01,450 --> 00:01:04,478
+is minus one, and the ball bounces
+
+22
+00:01:04,478 --> 00:01:07,073
+forever between one and minus one.
+
+23
+00:01:07,393 --> 00:01:10,324
+And any alpha larger than zero point two
+
+24
+00:01:10,324 --> 00:01:13,255
+makes the factor bigger than one in size,
+
+25
+00:01:13,255 --> 00:01:16,185
+so the ball flies away. That is divergence.
+
+26
+00:01:17,035 --> 00:01:19,086
+Here is the idea, on the
+
+27
+00:01:19,086 --> 00:01:21,136
+curve f of x equals x
+
+28
+00:01:21,136 --> 00:01:23,187
+minus the natural log of x.
+
+29
+00:01:23,507 --> 00:01:25,958
+We stand at x equals zero point five,
+
+30
+00:01:25,958 --> 00:01:28,409
+and we measure the slope and the curvature.
+
+31
+00:01:28,729 --> 00:01:31,033
+With these two numbers we build a
+
+32
+00:01:31,033 --> 00:01:33,336
+parabola that hugs the curve at our
+
+33
+00:01:33,336 --> 00:01:35,310
+point. This is the quadratic model.
+
+34
+00:01:35,630 --> 00:01:38,216
+A parabola is easy: we jump
+
+35
+00:01:38,216 --> 00:01:40,803
+straight to its bottom, at x
+
+36
+00:01:40,803 --> 00:01:42,958
+equals zero point seven five.
+
+37
+00:01:43,278 --> 00:01:46,724
+Then we build a new parabola there, and
+
+38
+00:01:46,724 --> 00:01:50,171
+jump again. Every jump is a Newton step.
+
+39
+00:01:51,021 --> 00:01:53,188
+Let's write this as a formula.
+
+40
+00:01:53,508 --> 00:01:56,718
+The model uses the value, the slope, and
+
+41
+00:01:56,718 --> 00:01:59,929
+half the second derivative times the squared distance.
+
+42
+00:02:00,249 --> 00:02:03,040
+Setting its derivative to zero gives the
+
+43
+00:02:03,040 --> 00:02:05,831
+Newton step: x new equals x minus
+
+44
+00:02:05,831 --> 00:02:08,223
+f prime over f double prime.
+
+45
+00:02:08,543 --> 00:02:12,644
+With many variables, the gradient replaces the slope,
+
+46
+00:02:12,644 --> 00:02:16,744
+and the Hessian matrix replaces the second derivative.
+
+47
+00:02:17,064 --> 00:02:19,908
+In practice we never invert the
+
+48
+00:02:19,908 --> 00:02:22,753
+Hessian. We solve one linear system
+
+49
+00:02:22,753 --> 00:02:25,597
+for the step d, then move.
+
+50
+00:02:26,447 --> 00:02:29,098
+Now watch how fast this is.
+
+51
+00:02:29,098 --> 00:02:31,749
+The minimum of x minus ln
+
+52
+00:02:31,749 --> 00:02:34,399
+x is at x equals one.
+
+53
+00:02:34,719 --> 00:02:38,111
+Starting from zero point five, the error is
+
+54
+00:02:38,111 --> 00:02:41,502
+one half, then one quarter, then one sixteenth.
+
+55
+00:02:41,822 --> 00:02:45,509
+Then four thousandths, then fifteen millionths.
+
+56
+00:02:45,829 --> 00:02:48,696
+After only five steps, the error is
+
+57
+00:02:48,696 --> 00:02:51,153
+about two parts in ten billion.
+
+58
+00:02:51,473 --> 00:02:54,719
+Each new error is the square of the
+
+59
+00:02:54,719 --> 00:02:57,965
+old one, so the number of correct digits
+
+60
+00:02:57,965 --> 00:03:00,806
+doubles every step. This is quadratic convergence.
+
+61
+00:03:01,656 --> 00:03:03,525
+Let's take one Newton step
+
+62
+00:03:03,525 --> 00:03:05,394
+by hand, in two variables.
+
+63
+00:03:05,714 --> 00:03:07,648
+At the origin, the gradient
+
+64
+00:03:07,648 --> 00:03:09,582
+is minus two and zero.
+
+65
+00:03:09,902 --> 00:03:13,954
+The Hessian is two, minus two, minus two,
+
+66
+00:03:13,954 --> 00:03:18,006
+four. Its determinant is four, and it is
+
+67
+00:03:18,006 --> 00:03:22,058
+positive definite, so the model is a bowl.
+
+68
+00:03:22,378 --> 00:03:24,589
+Solving the system gives the
+
+69
+00:03:24,589 --> 00:03:26,358
+step two and one.
+
+70
+00:03:26,678 --> 00:03:28,736
+So we jump from the origin
+
+71
+00:03:28,736 --> 00:03:30,451
+to the point two, one.
+
+72
+00:03:30,771 --> 00:03:33,900
+The gradient there is exactly zero, and
+
+73
+00:03:33,900 --> 00:03:37,029
+f equals minus two. A quadratic is
+
+74
+00:03:37,029 --> 00:03:40,158
+solved in one Newton step, every time.
+
+75
+00:03:41,008 --> 00:03:43,357
+So why doesn't everyone use Newton?
+
+76
+00:03:43,357 --> 00:03:45,706
+Because each step has a price.
+
+77
+00:03:46,026 --> 00:03:49,321
+With n variables, the Hessian has
+
+78
+00:03:49,321 --> 00:03:52,616
+n squared entries. A thousand variables
+
+79
+00:03:52,616 --> 00:03:55,362
+means a million second derivatives.
+
+80
+00:03:55,682 --> 00:03:57,831
+Solving the linear system costs on
+
+81
+00:03:57,831 --> 00:03:59,979
+the order of n cubed, about
+
+82
+00:03:59,979 --> 00:04:02,128
+a billion operations, at every step.
+
+83
+00:04:02,448 --> 00:04:04,932
+And far from the minimum, the Hessian
+
+84
+00:04:04,932 --> 00:04:07,416
+may not be positive definite, so the
+
+85
+00:04:07,416 --> 00:04:09,190
+step can even point uphill.
+
+86
+00:04:10,040 --> 00:04:12,425
+Quasi Newton methods keep the
+
+87
+00:04:12,425 --> 00:04:14,809
+speed and drop the price.
+
+88
+00:04:15,129 --> 00:04:18,289
+The most famous one is BFGS, named
+
+89
+00:04:18,289 --> 00:04:20,997
+after Broyden, Fletcher, Goldfarb and Shanno.
+
+90
+00:04:21,317 --> 00:04:24,043
+After each step, we record the step s
+
+91
+00:04:24,043 --> 00:04:26,428
+and how much the gradient changed, y.
+
+92
+00:04:26,748 --> 00:04:29,887
+The new matrix B must map s
+
+93
+00:04:29,887 --> 00:04:33,026
+to y. This is the secant condition:
+
+94
+00:04:33,026 --> 00:04:35,269
+curvature measured from gradients only.
+
+95
+00:04:35,589 --> 00:04:40,294
+BFGS fixes B with two small rank
+
+96
+00:04:40,294 --> 00:04:44,327
+one corrections. No second derivatives, ever.
+
+97
+00:04:44,647 --> 00:04:47,155
+And as long as y times s
+
+98
+00:04:47,155 --> 00:04:49,662
+is positive, B stays positive definite, so
+
+99
+00:04:49,662 --> 00:04:51,453
+the step always points downhill.
+
+100
+00:04:52,303 --> 00:04:55,426
+Now the race, on the most famous
+
+101
+00:04:55,426 --> 00:04:58,549
+test function in optimization: Rosenbrock's banana valley.
+
+102
+00:04:58,869 --> 00:05:02,430
+All three start at minus one point two,
+
+103
+00:05:02,430 --> 00:05:05,990
+one, and the minimum is at one, one.
+
+104
+00:05:06,310 --> 00:05:09,741
+Gradient descent with a safe fixed step
+
+105
+00:05:09,741 --> 00:05:13,172
+crawls along the curved floor. It needs
+
+106
+00:05:13,172 --> 00:05:16,113
+seventeen thousand and eighty two steps.
+
+107
+00:05:16,433 --> 00:05:19,680
+Newton, with a simple line search, bends with
+
+108
+00:05:19,680 --> 00:05:22,926
+the valley and arrives in twenty one steps.
+
+109
+00:05:23,246 --> 00:05:27,089
+BFGS needs thirty two steps, and it
+
+110
+00:05:27,089 --> 00:05:30,383
+never computed a single second derivative.
+
+111
+00:05:30,703 --> 00:05:33,499
+That is why BFGS is the
+
+112
+00:05:33,499 --> 00:05:35,830
+default choice in most solvers.
+
+113
+00:05:36,680 --> 00:05:40,197
+Now an exam trap. A student runs
+
+114
+00:05:40,197 --> 00:05:43,713
+Newton on x cubed minus three x,
+
+115
+00:05:43,713 --> 00:05:46,727
+starting at minus zero point five.
+
+116
+00:05:47,047 --> 00:05:50,148
+The iterates settle quickly at minus one,
+
+117
+00:05:50,148 --> 00:05:52,806
+and the student writes: minimum found.
+
+118
+00:05:53,126 --> 00:05:57,900
+But the second derivative there is minus six.
+
+119
+00:05:57,900 --> 00:06:02,076
+Newton walked happily to a local maximum.
+
+120
+00:06:02,396 --> 00:06:06,860
+Remember: Newton only looks for a zero gradient.
+
+121
+00:06:06,860 --> 00:06:11,323
+Always check that the Hessian is positive definite.
+
+122
+00:06:12,173 --> 00:06:14,846
+Where do engineers use these methods?
+
+123
+00:06:15,166 --> 00:06:17,916
+In power systems, the classic load flow
+
+124
+00:06:17,916 --> 00:06:20,666
+study uses Newton Raphson to find the
+
+125
+00:06:20,666 --> 00:06:23,416
+voltage at every bus of the grid.
+
+126
+00:06:23,736 --> 00:06:25,958
+In robotics, Newton type steps find
+
+127
+00:06:25,958 --> 00:06:28,179
+the joint angles that put a
+
+128
+00:06:28,179 --> 00:06:30,401
+robot hand exactly on its target.
+
+129
+00:06:30,721 --> 00:06:33,948
+And in machine learning, limited memory BFGS
+
+130
+00:06:33,948 --> 00:06:37,174
+fits models with millions of parameters, keeping
+
+131
+00:06:37,174 --> 00:06:39,940
+only a few vectors in memory.
+
+132
+00:06:40,790 --> 00:06:44,433
+In Python, SciPy already has the Rosenbrock
+
+133
+00:06:44,433 --> 00:06:47,556
+function, its gradient and its Hessian.
+
+134
+00:06:47,876 --> 00:06:50,395
+We call minimize with method
+
+135
+00:06:50,395 --> 00:06:52,914
+BFGS, giving only the gradient.
+
+136
+00:06:53,234 --> 00:06:56,146
+Then we try Newton CG,
+
+137
+00:06:56,146 --> 00:06:59,057
+which also uses the Hessian.
+
+138
+00:06:59,377 --> 00:07:03,361
+Both land on one, one. BFGS takes
+
+139
+00:07:03,361 --> 00:07:07,346
+thirty two iterations here, while this Newton
+
+140
+00:07:07,346 --> 00:07:11,330
+variant takes eighty three, because its inner
+
+141
+00:07:11,330 --> 00:07:14,745
+solver and line search are cautious.
+
+142
+00:07:15,595 --> 00:07:19,279
+Your turn. Newton converges quadratically, and right now
+
+143
+00:07:19,279 --> 00:07:22,964
+the error is ten to the minus two.
+
+144
+00:07:23,284 --> 00:07:25,448
+What will the error be two steps later?
+
+145
+00:07:25,768 --> 00:07:27,276
+Pause the video and decide.
+
+146
+00:07:27,596 --> 00:07:31,354
+The answer is C. Square once to get
+
+147
+00:07:31,354 --> 00:07:35,112
+ten to the minus four, square again to
+
+148
+00:07:35,112 --> 00:07:37,930
+get ten to the minus eight.
+
+149
+00:07:38,780 --> 00:07:41,276
+Now your challenge for this
+
+150
+00:07:41,276 --> 00:07:43,273
+episode: beat the algorithm.
+
+151
+00:07:43,593 --> 00:07:45,800
+Run Newton's method on f of
+
+152
+00:07:45,800 --> 00:07:48,006
+x equals x to the fourth,
+
+153
+00:07:48,006 --> 00:07:49,845
+starting from x equals one.
+
+154
+00:07:50,165 --> 00:07:52,375
+Find the rule that gives each
+
+155
+00:07:52,375 --> 00:07:54,585
+new x from the old one.
+
+156
+00:07:54,585 --> 00:07:56,427
+Do the digits still double?
+
+157
+00:07:56,747 --> 00:07:59,410
+Write your answer in the comments. The
+
+158
+00:07:59,410 --> 00:08:01,693
+algorithm reveals it in episode eight.
+
+159
+00:08:02,543 --> 00:08:03,491
+Let's recap.
+
+160
+00:08:03,811 --> 00:08:06,628
+One: Newton builds a quadratic model
+
+161
+00:08:06,628 --> 00:08:08,977
+and jumps to its bottom.
+
+162
+00:08:09,297 --> 00:08:12,824
+Two: near the minimum the correct digits
+
+163
+00:08:12,824 --> 00:08:16,352
+double every step, but Hessians are expensive
+
+164
+00:08:16,352 --> 00:08:18,872
+and must be positive definite.
+
+165
+00:08:19,192 --> 00:08:22,603
+Three: BFGS learns the curvature from gradients
+
+166
+00:08:22,603 --> 00:08:26,013
+alone, and it is the everyday workhorse.
+
+167
+00:08:26,863 --> 00:08:30,193
+Next episode: the conjugate gradient method, which
+
+168
+00:08:30,193 --> 00:08:33,523
+solves a quadratic in at most n
+
+169
+00:08:33,523 --> 00:08:35,901
+steps without any Hessian inverse.
+
+170
+00:08:36,221 --> 00:08:38,087
+If this helped you, subscribe to
+
+171
+00:08:38,087 --> 00:08:39,952
+the channel and tap the bell,
+
+172
+00:08:39,952 --> 00:08:41,507
+so you don't miss it.
+
+173
+00:08:41,827 --> 00:08:43,628
+See you in episode eight.

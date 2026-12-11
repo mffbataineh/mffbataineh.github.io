@@ -1,0 +1,623 @@
+1
+00:00:00,350 --> 00:00:03,862
+Airlines schedule crews with it. Power grids dispatch
+
+2
+00:00:03,862 --> 00:00:07,374
+generators with it. Refineries blend fuels with it.
+
+3
+00:00:07,694 --> 00:00:09,491
+It is a model made only
+
+4
+00:00:09,491 --> 00:00:11,288
+of straight lines and flat planes.
+
+5
+00:00:11,608 --> 00:00:12,906
+And the best plan always
+
+6
+00:00:12,906 --> 00:00:13,944
+hides at a corner.
+
+7
+00:00:14,264 --> 00:00:16,103
+This is linear programming, and today
+
+8
+00:00:16,103 --> 00:00:17,942
+we learn to write the models.
+
+9
+00:00:18,792 --> 00:00:21,324
+Welcome to Optimization for Engineering,
+
+10
+00:00:21,324 --> 00:00:23,855
+with Doctor Mohammad Al Bataineh.
+
+11
+00:00:24,175 --> 00:00:26,773
+This is episode eleven, and the start
+
+12
+00:00:26,773 --> 00:00:29,371
+of unit three: modeling with linear programming.
+
+13
+00:00:30,221 --> 00:00:33,775
+First, last episode's challenge: minimize x squared plus
+
+14
+00:00:33,775 --> 00:00:37,329
+x y plus y squared minus three x.
+
+15
+00:00:37,649 --> 00:00:39,725
+Set the gradient to zero: two
+
+16
+00:00:39,725 --> 00:00:41,802
+x plus y equals three, and
+
+17
+00:00:41,802 --> 00:00:43,878
+x plus two y equals zero.
+
+18
+00:00:44,198 --> 00:00:47,092
+So x equals two, y equals minus one,
+
+19
+00:00:47,092 --> 00:00:49,624
+and the minimum value is minus three.
+
+20
+00:00:49,944 --> 00:00:53,107
+The Hessian has eigenvalues one and three, so
+
+21
+00:00:53,107 --> 00:00:56,270
+f is a convex quadratic, and one Newton
+
+22
+00:00:56,270 --> 00:00:58,643
+step from anywhere lands exactly here.
+
+23
+00:00:59,493 --> 00:01:01,363
+A linear program has three parts.
+
+24
+00:01:01,683 --> 00:01:03,673
+A linear objective: each variable
+
+25
+00:01:03,673 --> 00:01:05,663
+times a constant, added up.
+
+26
+00:01:05,983 --> 00:01:07,915
+Linear constraints, collected in a matrix
+
+27
+00:01:07,915 --> 00:01:09,525
+A and a vector b.
+
+28
+00:01:09,845 --> 00:01:11,908
+And variables that cannot be negative.
+
+29
+00:01:12,228 --> 00:01:15,250
+No squares, no products of variables, no
+
+30
+00:01:15,250 --> 00:01:18,273
+sines. Only straight lines. That simplicity is
+
+31
+00:01:18,273 --> 00:01:21,296
+what lets solvers handle millions of variables.
+
+32
+00:01:22,146 --> 00:01:25,153
+Model one: production. A dates packing plant
+
+33
+00:01:25,153 --> 00:01:27,730
+makes premium boxes and standard boxes.
+
+34
+00:01:28,050 --> 00:01:30,314
+The decisions: P premium boxes and
+
+35
+00:01:30,314 --> 00:01:32,200
+S standard boxes per day.
+
+36
+00:01:32,520 --> 00:01:35,244
+Each premium box earns forty dirhams and
+
+37
+00:01:35,244 --> 00:01:37,969
+each standard box thirty, so we maximize
+
+38
+00:01:37,969 --> 00:01:39,916
+forty P plus thirty S.
+
+39
+00:01:40,236 --> 00:01:42,398
+Sorting takes two hours per premium
+
+40
+00:01:42,398 --> 00:01:44,560
+box and one per standard box,
+
+41
+00:01:44,560 --> 00:01:46,722
+with one hundred hours a day.
+
+42
+00:01:47,042 --> 00:01:49,266
+The packing line handles eighty boxes,
+
+43
+00:01:49,266 --> 00:01:51,489
+and the premium dates are enough
+
+44
+00:01:51,489 --> 00:01:53,342
+for only forty premium boxes.
+
+45
+00:01:53,662 --> 00:01:55,681
+And of course, no negative boxes.
+
+46
+00:01:56,531 --> 00:01:58,966
+Two variables means we can draw the model.
+
+47
+00:01:59,286 --> 00:02:01,149
+Each constraint is a line, and it
+
+48
+00:02:01,149 --> 00:02:02,745
+keeps only one side of it.
+
+49
+00:02:03,065 --> 00:02:05,565
+Together they cut out a polygon with
+
+50
+00:02:05,565 --> 00:02:08,064
+five corners. Every point inside is a
+
+51
+00:02:08,064 --> 00:02:10,206
+plan the plant can actually run.
+
+52
+00:02:10,526 --> 00:02:13,572
+Lines of equal profit are parallel. Push them
+
+53
+00:02:13,572 --> 00:02:16,236
+outward until they last touch the polygon.
+
+54
+00:02:16,556 --> 00:02:19,611
+The last touch is the corner twenty, sixty:
+
+55
+00:02:19,611 --> 00:02:22,666
+twenty premium and sixty standard boxes, for two
+
+56
+00:02:22,666 --> 00:02:24,958
+thousand six hundred dirhams a day.
+
+57
+00:02:25,808 --> 00:02:28,818
+Model two: blending. We need one thousand liters
+
+58
+00:02:28,818 --> 00:02:31,452
+of fuel with octane at least ninety.
+
+59
+00:02:31,772 --> 00:02:34,535
+Fuel A has octane ninety five and
+
+60
+00:02:34,535 --> 00:02:37,298
+costs three dirhams a liter. Fuel B
+
+61
+00:02:37,298 --> 00:02:40,061
+has octane eighty seven and costs two.
+
+62
+00:02:40,061 --> 00:02:42,429
+Minimize three a plus two b.
+
+63
+00:02:42,749 --> 00:02:44,882
+The volumes must add to one thousand.
+
+64
+00:02:45,202 --> 00:02:47,401
+Octane mixes by volume, so ninety
+
+65
+00:02:47,401 --> 00:02:49,600
+five a plus eighty seven b
+
+66
+00:02:49,600 --> 00:02:51,799
+must be at least ninety thousand.
+
+67
+00:02:52,119 --> 00:02:54,797
+The cheapest blend uses three hundred seventy
+
+68
+00:02:54,797 --> 00:02:57,476
+five liters of A and six hundred
+
+69
+00:02:57,476 --> 00:03:00,155
+twenty five of B, for two thousand
+
+70
+00:03:00,155 --> 00:03:02,834
+three hundred seventy five dirhams. The octane
+
+71
+00:03:02,834 --> 00:03:05,130
+is exactly ninety: no money wasted.
+
+72
+00:03:05,980 --> 00:03:09,535
+Model three: transportation. Two warehouses, one in Abu
+
+73
+00:03:09,535 --> 00:03:13,091
+Dhabi and one in Dubai, supply three stores.
+
+74
+00:03:13,411 --> 00:03:16,627
+The warehouses hold fifty and forty units. The
+
+75
+00:03:16,627 --> 00:03:19,844
+stores need thirty, thirty five and twenty five.
+
+76
+00:03:20,164 --> 00:03:22,996
+One variable per road: x i j
+
+77
+00:03:22,996 --> 00:03:25,828
+units from warehouse i to store j.
+
+78
+00:03:25,828 --> 00:03:27,851
+Minimize the total shipping cost.
+
+79
+00:03:28,171 --> 00:03:30,951
+Each warehouse ships out exactly what it has,
+
+80
+00:03:30,951 --> 00:03:33,732
+and each store receives exactly what it needs.
+
+81
+00:03:34,052 --> 00:03:37,031
+The solver uses only four of the six
+
+82
+00:03:37,031 --> 00:03:40,009
+roads: thirty, twenty, thirty five and five units.
+
+83
+00:03:40,329 --> 00:03:42,019
+The minimum total cost is
+
+84
+00:03:42,019 --> 00:03:43,372
+four hundred forty five.
+
+85
+00:03:44,222 --> 00:03:47,396
+Solvers like equations, so we turn every inequality
+
+86
+00:03:47,396 --> 00:03:50,174
+into an equation with a slack variable.
+
+87
+00:03:50,494 --> 00:03:53,502
+The slack s one is the unused sorting
+
+88
+00:03:53,502 --> 00:03:56,510
+time. s two and s three are the
+
+89
+00:03:56,510 --> 00:03:59,519
+unused packing capacity and the unused premium dates.
+
+90
+00:03:59,839 --> 00:04:01,676
+Slacks are never negative, just
+
+91
+00:04:01,676 --> 00:04:03,145
+like the real variables.
+
+92
+00:04:03,465 --> 00:04:05,813
+At the best plan, sorting and packing
+
+93
+00:04:05,813 --> 00:04:08,160
+are fully used, so their slacks are
+
+94
+00:04:08,160 --> 00:04:10,508
+zero, while twenty boxes worth of premium
+
+95
+00:04:10,508 --> 00:04:11,849
+dates are left over.
+
+96
+00:04:12,169 --> 00:04:15,334
+Zero slack means a bottleneck. That idea
+
+97
+00:04:15,334 --> 00:04:18,047
+becomes shadow prices in episode fourteen.
+
+98
+00:04:18,897 --> 00:04:21,496
+Now the exam trap. When the total
+
+99
+00:04:21,496 --> 00:04:24,096
+volume is not fixed, students write the
+
+100
+00:04:24,096 --> 00:04:25,952
+average octane as a fraction.
+
+101
+00:04:26,272 --> 00:04:29,464
+A variable in the denominator makes the constraint
+
+102
+00:04:29,464 --> 00:04:32,256
+nonlinear, and the LP solver refuses it.
+
+103
+00:04:32,576 --> 00:04:35,374
+Multiply both sides by a plus b, which
+
+104
+00:04:35,374 --> 00:04:38,172
+is positive, and you get five a minus
+
+105
+00:04:38,172 --> 00:04:40,621
+three b at least zero. Linear again.
+
+106
+00:04:40,941 --> 00:04:43,067
+Remember: clear the denominator before you
+
+107
+00:04:43,067 --> 00:04:44,839
+call it a linear program.
+
+108
+00:04:45,689 --> 00:04:48,090
+Where do engineers meet linear programs?
+
+109
+00:04:48,410 --> 00:04:51,297
+Grid operators decide every few minutes how
+
+110
+00:04:51,297 --> 00:04:54,183
+much power each generator should produce, at
+
+111
+00:04:54,183 --> 00:04:56,657
+the lowest cost, within line limits.
+
+112
+00:04:56,977 --> 00:05:00,205
+Logistics companies route thousands of trucks with transportation
+
+113
+00:05:00,205 --> 00:05:03,029
+models like the one we just built.
+
+114
+00:05:03,349 --> 00:05:05,814
+And network engineers share bandwidth among users
+
+115
+00:05:05,814 --> 00:05:07,928
+and links with the same tool.
+
+116
+00:05:08,778 --> 00:05:11,133
+In Python, SciPy's linprog solves the
+
+117
+00:05:11,133 --> 00:05:13,096
+dates plant in four lines.
+
+118
+00:05:13,416 --> 00:05:16,271
+linprog minimizes, so we pass the
+
+119
+00:05:16,271 --> 00:05:18,650
+negative profits. Remember episode one.
+
+120
+00:05:18,970 --> 00:05:20,954
+The constraint matrix, the limits,
+
+121
+00:05:20,954 --> 00:05:22,542
+and the non-negative bounds.
+
+122
+00:05:22,862 --> 00:05:25,417
+And the answer matches the picture: twenty
+
+123
+00:05:25,417 --> 00:05:27,972
+and sixty, two thousand six hundred dirhams.
+
+124
+00:05:28,822 --> 00:05:31,045
+Your turn. Which of these constraints is
+
+125
+00:05:31,045 --> 00:05:32,950
+not allowed in a linear program?
+
+126
+00:05:33,270 --> 00:05:34,524
+Look for anything that is
+
+127
+00:05:34,524 --> 00:05:35,527
+not a straight line.
+
+128
+00:05:35,847 --> 00:05:37,306
+Pause the video and decide.
+
+129
+00:05:37,626 --> 00:05:40,082
+The answer is C. x times y
+
+130
+00:05:40,082 --> 00:05:42,539
+multiplies two variables, so its boundary is
+
+131
+00:05:42,539 --> 00:05:44,293
+a curve, not a line.
+
+132
+00:05:45,143 --> 00:05:47,378
+Now your challenge for this episode:
+
+133
+00:05:47,378 --> 00:05:49,614
+beat the algorithm. A diet problem.
+
+134
+00:05:49,934 --> 00:05:52,234
+Food A costs two, and gives three
+
+135
+00:05:52,234 --> 00:05:54,535
+units of protein and one of fiber.
+
+136
+00:05:54,535 --> 00:05:56,836
+Food B costs three, and gives one
+
+137
+00:05:56,836 --> 00:05:58,808
+of protein and three of fiber.
+
+138
+00:05:59,128 --> 00:06:00,924
+You need at least nine units
+
+139
+00:06:00,924 --> 00:06:02,719
+of protein and nine of fiber.
+
+140
+00:06:03,039 --> 00:06:04,807
+Formulate the linear program, and
+
+141
+00:06:04,807 --> 00:06:06,221
+find the cheapest diet.
+
+142
+00:06:06,541 --> 00:06:09,088
+Write your answer in the comments. The
+
+143
+00:06:09,088 --> 00:06:11,271
+algorithm reveals it in episode twelve.
+
+144
+00:06:12,121 --> 00:06:13,068
+Let's recap.
+
+145
+00:06:13,388 --> 00:06:16,653
+One: a linear program has a linear
+
+146
+00:06:16,653 --> 00:06:19,452
+objective, linear constraints, and non-negative variables.
+
+147
+00:06:19,772 --> 00:06:23,170
+Two: production, blending and transportation all follow
+
+148
+00:06:23,170 --> 00:06:26,083
+the same template: decide, count, limit.
+
+149
+00:06:26,403 --> 00:06:29,479
+Three: slack variables turn inequalities into equations,
+
+150
+00:06:29,479 --> 00:06:32,555
+and a zero slack marks a bottleneck.
+
+151
+00:06:33,405 --> 00:06:36,110
+Next episode: the graphical method, and why the
+
+152
+00:06:36,110 --> 00:06:38,477
+best plan always sits at a corner.
+
+153
+00:06:38,797 --> 00:06:40,312
+If this helped you, subscribe to
+
+154
+00:06:40,312 --> 00:06:41,827
+the channel and tap the bell,
+
+155
+00:06:41,827 --> 00:06:43,089
+so you don't miss it.
+
+156
+00:06:43,409 --> 00:06:44,838
+See you in episode twelve.
