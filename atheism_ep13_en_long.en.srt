@@ -1,0 +1,403 @@
+1
+00:00:00,350 --> 00:00:02,200
+"The universe is perfect for life?
+
+2
+00:00:02,480 --> 00:00:03,198
+Of course.
+
+3
+00:00:03,478 --> 00:00:06,181
+Otherwise we wouldn't be here." Sounds unanswerable?
+
+4
+00:00:06,461 --> 00:00:07,358
+Let's test it.
+
+5
+00:00:08,258 --> 00:00:09,120
+I'm Dr.
+
+6
+00:00:09,400 --> 00:00:13,307
+Mohammad Al Bataineh, and this is Atheism Under the Microscope.
+
+7
+00:00:14,207 --> 00:00:15,539
+First, what is fine-tuning?
+
+8
+00:00:15,819 --> 00:00:18,091
+Imagine a control panel with many dials.
+
+9
+00:00:18,371 --> 00:00:22,872
+Each dial is a basic number of physics: the strength of gravity, the
+
+10
+00:00:22,872 --> 00:00:27,374
+force that holds atomic nuclei together, the energy of empty space, and others.
+
+11
+00:00:27,654 --> 00:00:31,808
+Many physicists, including some who are not believers, have pointed out that
+
+12
+00:00:31,808 --> 00:00:35,962
+if some of these numbers were only slightly different, the universe might
+
+13
+00:00:35,962 --> 00:00:40,116
+have no stable atoms, no long-lived stars, or no galaxies.
+
+14
+00:00:40,396 --> 00:00:41,835
+And without those, no life.
+
+15
+00:00:42,115 --> 00:00:45,092
+How fine the tuning is, and what it means, is debated.
+
+16
+00:00:45,372 --> 00:00:48,689
+But that there is something striking here is widely acknowledged.
+
+17
+00:00:48,969 --> 00:00:53,023
+Now the atheist's reply, at its strongest: there's nothing to explain.
+
+18
+00:00:53,303 --> 00:00:56,673
+Of course we find ourselves in a universe that allows life.
+
+19
+00:00:56,953 --> 00:00:59,202
+We couldn't find ourselves in any other kind.
+
+20
+00:00:59,482 --> 00:01:05,026
+Philosophers call this an observation selection effect, or the weak anthropic principle.
+
+21
+00:01:05,306 --> 00:01:07,294
+Fish can only find themselves in water.
+
+22
+00:01:07,574 --> 00:01:09,044
+So the "surprise" disappears.
+
+23
+00:01:09,324 --> 00:01:10,118
+Is that right?
+
+24
+00:01:10,398 --> 00:01:12,125
+Let's begin with a simple story.
+
+25
+00:01:13,025 --> 00:01:16,219
+This illustration comes from the philosopher John Leslie.
+
+26
+00:01:16,499 --> 00:01:21,458
+A man stands before a firing squad: fifty expert marksmen, at close range.
+
+27
+00:01:21,738 --> 00:01:22,781
+The order is given.
+
+28
+00:01:23,061 --> 00:01:24,294
+Fifty rifles fire.
+
+29
+00:01:24,574 --> 00:01:26,867
+And the man opens his eyes: he's alive.
+
+30
+00:01:27,147 --> 00:01:28,508
+Every single bullet missed.
+
+31
+00:01:28,788 --> 00:01:31,700
+Now he says to himself: well, of course they all missed.
+
+32
+00:01:31,980 --> 00:01:34,751
+If they hadn't, I wouldn't be alive to wonder about it.
+
+33
+00:01:35,031 --> 00:01:36,187
+Is his sentence true?
+
+34
+00:01:36,467 --> 00:01:37,466
+Yes, completely.
+
+35
+00:01:37,746 --> 00:01:38,961
+Does it explain anything?
+
+36
+00:01:39,241 --> 00:01:40,124
+Nothing at all.
+
+37
+00:01:40,404 --> 00:01:44,281
+Any sensible person would ask: why did fifty experts all miss?
+
+38
+00:01:44,561 --> 00:01:45,350
+Was it planned?
+
+39
+00:01:45,630 --> 00:01:46,519
+Was there a reason?
+
+40
+00:01:46,799 --> 00:01:49,216
+"I'm here, so it happened" tells you that it happened.
+
+41
+00:01:49,496 --> 00:01:50,662
+It never tells you why.
+
+42
+00:01:51,562 --> 00:01:52,649
+Here's a school version.
+
+43
+00:01:52,929 --> 00:01:56,463
+A student scores one hundred percent in every exam, all year.
+
+44
+00:01:56,743 --> 00:01:58,509
+The teacher asks: how did you do that?
+
+45
+00:01:58,789 --> 00:02:02,676
+He answers: if I hadn't scored one hundred, I wouldn't be top of the class.
+
+46
+00:02:02,956 --> 00:02:03,528
+True?
+
+47
+00:02:03,808 --> 00:02:04,336
+Yes.
+
+48
+00:02:04,616 --> 00:02:05,607
+An explanation?
+
+49
+00:02:05,887 --> 00:02:06,410
+No.
+
+50
+00:02:06,690 --> 00:02:11,759
+The teacher wants to hear: I studied every night, or my mother taught me, or I'm gifted.
+
+51
+00:02:12,039 --> 00:02:14,213
+Something that actually explains the result.
+
+52
+00:02:15,113 --> 00:02:17,760
+Even the fish example works against the reply.
+
+53
+00:02:18,040 --> 00:02:20,385
+Yes, a fish can only find itself in water.
+
+54
+00:02:20,665 --> 00:02:23,367
+That explains why the fish isn't surprised to be wet.
+
+55
+00:02:23,647 --> 00:02:26,681
+It doesn't explain why there is a tank, filled with
+
+56
+00:02:26,681 --> 00:02:29,716
+clean water, at the right temperature, with a filter running.
+
+57
+00:02:30,616 --> 00:02:35,618
+This is a tautology: a sentence that is true by definition, and therefore empty.
+
+58
+00:02:35,898 --> 00:02:39,597
+"If we exist, the universe allows us to exist" is true
+
+59
+00:02:39,597 --> 00:02:43,296
+in the same way that "all bachelors are unmarried" is true.
+
+60
+00:02:43,576 --> 00:02:44,783
+It tells you nothing new.
+
+61
+00:02:45,063 --> 00:02:47,156
+And here's exactly where the reply breaks.
+
+62
+00:02:47,436 --> 00:02:48,785
+It mixes two questions.
+
+63
+00:02:49,065 --> 00:02:53,694
+Question one: why should we not be surprised that we observe a life-friendly universe?
+
+64
+00:02:53,974 --> 00:02:56,373
+Answer: because we couldn't observe any other kind.
+
+65
+00:02:56,653 --> 00:02:57,185
+Fine.
+
+66
+00:02:57,465 --> 00:02:59,476
+That's the selection effect, and it's correct.
+
+67
+00:02:59,756 --> 00:03:03,110
+Question two: why does a life-friendly universe exist at
+
+68
+00:03:03,110 --> 00:03:06,464
+all, rather than one of the countless lifeless options?
+
+69
+00:03:06,744 --> 00:03:09,125
+The selection effect does not touch that question.
+
+70
+00:03:09,405 --> 00:03:11,708
+Being alive is the condition for noticing.
+
+71
+00:03:11,988 --> 00:03:14,255
+It is not the reason the conditions are there.
+
+72
+00:03:14,535 --> 00:03:17,473
+That's why the man in front of the firing squad
+
+73
+00:03:17,473 --> 00:03:20,411
+still deserves an explanation, and so does the universe.
+
+74
+00:03:21,311 --> 00:03:24,819
+The strongest comeback is sharper: we only have one universe.
+
+75
+00:03:25,099 --> 00:03:27,021
+Maybe the dials can't actually turn.
+
+76
+00:03:27,301 --> 00:03:31,896
+Maybe one day a deeper theory will show that these numbers had to be what they are.
+
+77
+00:03:32,176 --> 00:03:33,498
+Then there's no tuning at all.
+
+78
+00:03:33,778 --> 00:03:36,911
+That's a serious point, and physicists genuinely debate it.
+
+79
+00:03:37,191 --> 00:03:38,270
+Here's a calm answer.
+
+80
+00:03:38,550 --> 00:03:43,893
+First, in our current best theories, many of these numbers are not fixed by any known principle.
+
+81
+00:03:44,173 --> 00:03:45,536
+They're measured, not derived.
+
+82
+00:03:45,816 --> 00:03:47,832
+So the "deeper law" is, for now, a hope.
+
+83
+00:03:48,112 --> 00:03:49,501
+Second, suppose we found it.
+
+84
+00:03:49,781 --> 00:03:52,854
+Then we'd ask: out of all the possible deeper laws,
+
+85
+00:03:52,854 --> 00:03:55,927
+why is ours one that produces a life-friendly universe?
+
+86
+00:03:56,207 --> 00:03:57,762
+The question doesn't disappear.
+
+87
+00:03:58,042 --> 00:04:00,367
+It just moves up a level, to the master dial.
+
+88
+00:04:00,647 --> 00:04:04,101
+And many who accept fine-tuning as real reach for a
+
+89
+00:04:04,101 --> 00:04:07,556
+different answer: there are countless universes, and we got lucky.
+
+90
+00:04:07,836 --> 00:04:11,242
+That's a big idea, and it gets its own episode next time.
+
+91
+00:04:12,142 --> 00:04:15,141
+The Quran describes the universe as built with measure.
+
+92
+00:04:22,671 --> 00:04:25,659
+Its meaning: "Indeed, We created everything with a measure."
+
+93
+00:04:45,619 --> 00:04:49,771
+Its meaning: "He created everything and set it in precise
+
+94
+00:04:49,771 --> 00:04:53,923
+proportion." Fine-tuning is, in a way, scientists discovering that measure.
+
+95
+00:04:54,203 --> 00:04:57,847
+And notice: the Quran doesn't ask you to stop at "we're here, that's all".
+
+96
+00:04:58,127 --> 00:05:00,674
+It asks you to look up, and ask who set the measure.
+
+97
+00:05:01,574 --> 00:05:06,305
+Here's the takeaway: "we're here, so of course it worked" tells you that it happened, never why.
+
+98
+00:05:06,585 --> 00:05:11,461
+Now your turn: if you survived that firing squad, what explanation would you look for?
+
+99
+00:05:11,741 --> 00:05:12,883
+Write it in the comments.
+
+100
+00:05:13,163 --> 00:05:16,304
+And if you'd like to see the multiverse put under the microscope
+
+101
+00:05:16,304 --> 00:05:19,446
+next, subscribe and tap the bell, so you don't miss it.
