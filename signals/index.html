@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signals and Systems | Dr. Mohammad Al Bataineh</title>
+<meta name="description" content="Signals and Systems in 47 video lessons, English and Arabic, by Dr. Mohammad Al Bataineh: signals, LTI systems, convolution, Fourier series and transform, sampling, modulation, Laplace and Z-transform, with solved exam problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1b2350; --mid:#0b1026; --deep:#4c1d95; --gold:#e9a825; --ink:#e9eef8; --muted:#9fb0cf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         background: radial-gradient(1200px 700px at 70% -10%, #7c3aed 0%, transparent 60%),
+                     linear-gradient(160deg, var(--mid) 0%, var(--navy) 55%, var(--deep) 100%);
+         background-attachment: fixed; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+         background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+         background-size: 40px 40px; }
+  .wrap { position: relative; max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  .brand { color: var(--gold); letter-spacing: .14em; font-weight: 800; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 56px); margin: 8px 0 4px; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 6px; }
+  .ar { font-family: Amiri, "Times New Roman", serif; direction: rtl; }
+  .rule { height: 2px; width: 90px; background: var(--gold); margin: 22px 0; border-radius: 2px; }
+  .card { background: rgba(11,22,48,.55); border: 1px solid rgba(224,166,64,.35); border-radius: 18px;
+          padding: 28px; margin: 18px 0; backdrop-filter: blur(4px); }
+  .ep { color: var(--gold); font-weight: 800; letter-spacing: .1em; font-size: 13px; }
+  .t-en { font-size: 28px; font-weight: 800; margin: 8px 0 2px; }
+  .t-ar { font-size: 30px; font-weight: 700; margin: 2px 0 10px; }
+  .soon { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 999px;
+          background: rgba(224,166,64,.15); color: var(--gold); font-weight: 600; }
+  .soon .ar { font-size: 19px; margin-inline-start: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px;
+         font-weight: 700; text-decoration: none; color: var(--mid); background: var(--gold); }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.35); }
+  .btn .ar { font-size: 18px; font-weight: 700; }
+  .unit { margin-top: 26px; }
+  .unit h2 { font-size: 15px; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .unit h2 .ar { text-transform: none; letter-spacing: 0; font-size: 19px; float: right; }
+  .row { clear: both; display: grid; grid-template-columns: 46px 1fr 1fr auto; gap: 12px; align-items: center;
+         padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .row .n { color: var(--gold); font-weight: 800; }
+  .row .ar { text-align: right; font-size: 18px; }
+  .row .links a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 8px;
+                  padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); }
+  .row .links a.live { background: var(--gold); color: var(--mid); border-color: var(--gold); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 34px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 36px 1fr auto; } .row .ar { grid-column: 2 / 3; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// Video ids: fill "long" (and "short") with the YouTube id when an episode is published.
+// A lesson QR code in the booklets opens #enNN or #arNN; with a long id set the page redirects at once.
+/*VIDEOS-BEGIN*/
+const VIDEOS = {
+  "en00": {"long": "", "short": ""},
+  "ar00": {"long": "", "short": ""},
+  "en01": {"long": "", "short": ""},
+  "ar01": {"long": "", "short": ""},
+  "en02": {"long": "", "short": ""},
+  "ar02": {"long": "", "short": ""},
+  "en03": {"long": "", "short": ""},
+  "ar03": {"long": "", "short": ""},
+  "en04": {"long": "", "short": ""},
+  "ar04": {"long": "", "short": ""},
+  "en05": {"long": "", "short": ""},
+  "ar05": {"long": "", "short": ""},
+  "en06": {"long": "", "short": ""},
+  "ar06": {"long": "", "short": ""},
+  "en07": {"long": "", "short": ""},
+  "ar07": {"long": "", "short": ""},
+  "en08": {"long": "", "short": ""},
+  "ar08": {"long": "", "short": ""},
+  "en09": {"long": "", "short": ""},
+  "ar09": {"long": "", "short": ""},
+  "en10": {"long": "", "short": ""},
+  "ar10": {"long": "", "short": ""},
+  "en11": {"long": "", "short": ""},
+  "ar11": {"long": "", "short": ""},
+  "en12": {"long": "", "short": ""},
+  "ar12": {"long": "", "short": ""},
+  "en13": {"long": "", "short": ""},
+  "ar13": {"long": "", "short": ""},
+  "en14": {"long": "", "short": ""},
+  "ar14": {"long": "", "short": ""},
+  "en15": {"long": "", "short": ""},
+  "ar15": {"long": "", "short": ""},
+  "en16": {"long": "", "short": ""},
+  "ar16": {"long": "", "short": ""},
+  "en17": {"long": "", "short": ""},
+  "ar17": {"long": "", "short": ""},
+  "en18": {"long": "", "short": ""},
+  "ar18": {"long": "", "short": ""},
+  "en19": {"long": "", "short": ""},
+  "ar19": {"long": "", "short": ""},
+  "en20": {"long": "", "short": ""},
+  "ar20": {"long": "", "short": ""},
+  "en21": {"long": "", "short": ""},
+  "ar21": {"long": "", "short": ""},
+  "en22": {"long": "", "short": ""},
+  "ar22": {"long": "", "short": ""},
+  "en23": {"long": "", "short": ""},
+  "ar23": {"long": "", "short": ""},
+  "en24": {"long": "", "short": ""},
+  "ar24": {"long": "", "short": ""},
+  "en25": {"long": "", "short": ""},
+  "ar25": {"long": "", "short": ""},
+  "en26": {"long": "", "short": ""},
+  "ar26": {"long": "", "short": ""},
+  "en27": {"long": "", "short": ""},
+  "ar27": {"long": "", "short": ""},
+  "en28": {"long": "", "short": ""},
+  "ar28": {"long": "", "short": ""},
+  "en29": {"long": "", "short": ""},
+  "ar29": {"long": "", "short": ""},
+  "en30": {"long": "", "short": ""},
+  "ar30": {"long": "", "short": ""},
+  "en31": {"long": "", "short": ""},
+  "ar31": {"long": "", "short": ""},
+  "en32": {"long": "", "short": ""},
+  "ar32": {"long": "", "short": ""},
+  "en33": {"long": "", "short": ""},
+  "ar33": {"long": "", "short": ""},
+  "en34": {"long": "", "short": ""},
+  "ar34": {"long": "", "short": ""},
+  "en35": {"long": "", "short": ""},
+  "ar35": {"long": "", "short": ""},
+  "en36": {"long": "", "short": ""},
+  "ar36": {"long": "", "short": ""},
+  "en37": {"long": "", "short": ""},
+  "ar37": {"long": "", "short": ""},
+  "en38": {"long": "", "short": ""},
+  "ar38": {"long": "", "short": ""},
+  "en39": {"long": "", "short": ""},
+  "ar39": {"long": "", "short": ""},
+  "en40": {"long": "", "short": ""},
+  "ar40": {"long": "", "short": ""},
+  "en41": {"long": "", "short": ""},
+  "ar41": {"long": "", "short": ""},
+  "en42": {"long": "", "short": ""},
+  "ar42": {"long": "", "short": ""},
+  "en43": {"long": "", "short": ""},
+  "ar43": {"long": "", "short": ""},
+  "en44": {"long": "", "short": ""},
+  "ar44": {"long": "", "short": ""},
+  "en45": {"long": "", "short": ""},
+  "ar45": {"long": "", "short": ""},
+  "en46": {"long": "", "short": ""},
+  "ar46": {"long": "", "short": ""}
+};
+/*VIDEOS-END*/
+const EPISODES = {"0": {"en": "The hidden math inside every phone call", "ar": "الرياضيات المخفية داخل كل مكالمة"}, "1": {"en": "What is a signal? What is a system?", "ar": "ما الإشارة؟ وما النظام؟"}, "2": {"en": "Classification of signals", "ar": "تصنيف الإشارات"}, "3": {"en": "Energy and power of signals", "ar": "طاقة الإشارات وقدرتها"}, "4": {"en": "Transformations of the time axis", "ar": "تحويلات محور الزمن"}, "5": {"en": "Basic signals: step, impulse, exponential", "ar": "الإشارات الأساسية: الدرجة والنبضة والأسية"}, "6": {"en": "Unit 1 solved: eight exam problems", "ar": "حل الوحدة 1: ثماني مسائل امتحان"}, "7": {"en": "Linearity and Time Invariance", "ar": "الخطية والثبات الزمني"}, "8": {"en": "Memory, Causality, Stability, Invertibility", "ar": "الذاكرة والسببية والاستقرار وقابلية العكس"}, "9": {"en": "Impulse Response and Step Response", "ar": "الاستجابة النبضية واستجابة الدرجة"}, "10": {"en": "Solved Problems: Unit 2, Systems", "ar": "مسائل محلولة: الوحدة 2، الأنظمة"}, "11": {"en": "The Convolution Sum", "ar": "مجموع الالتفاف"}, "12": {"en": "The Convolution Integral", "ar": "تكامل الالتفاف"}, "13": {"en": "Graphical Convolution Step by Step", "ar": "الالتفاف البياني خطوة بخطوة"}, "14": {"en": "Convolution Properties and Block Diagrams", "ar": "خصائص الالتفاف والمخططات الصندوقية"}, "15": {"en": "Convolution: 8 Solved Exam Problems", "ar": "الالتفاف: 8 مسائل امتحان محلولة"}, "16": {"en": "Fourier Series: The Big Idea", "ar": "متسلسلة فورييه: الفكرة الكبرى"}, "17": {"en": "Complex Exponentials: Eigenfunctions of LTI Systems", "ar": "الأسيات المركبة: الدوال الذاتية للأنظمة"}, "18": {"en": "Continuous-Time Fourier Series", "ar": "متسلسلة فورييه للزمن المتصل"}, "19": {"en": "Fourier Series Properties and Gibbs", "ar": "خصائص متسلسلة فورييه وظاهرة غيبس"}, "20": {"en": "Discrete-Time Fourier Series", "ar": "متسلسلة فورييه للزمن المتقطع"}, "21": {"en": "Fourier Series: Solved Problems", "ar": "متسلسلة فورييه: مسائل محلولة"}, "22": {"en": "From Series to Transform", "ar": "من المتسلسلة إلى التحويل"}, "23": {"en": "Common Transform Pairs", "ar": "أزواج التحويل الشائعة"}, "24": {"en": "Fourier Transform of Periodic Signals", "ar": "تحويل فورييه للإشارات الدورية"}, "25": {"en": "Fourier Transform Properties, Part 1", "ar": "خصائص تحويل فورييه، الجزء 1"}, "26": {"en": "Fourier Transform Properties, Part 2", "ar": "خصائص تحويل فورييه، الجزء 2"}, "27": {"en": "Convolution, Multiplication and Parseval", "ar": "الالتفاف والضرب ونظرية بارسيفال"}, "28": {"en": "Frequency Response and Bode Plots", "ar": "الاستجابة الترددية ومخططات بودِه"}, "29": {"en": "Filters: Ideal and Real", "ar": "المرشّحات: المثالية والحقيقية"}, "30": {"en": "The DTFT and the Four Fourier Tools", "ar": "تحويل فورييه للزمن المتقطع وأدوات فورييه الأربع"}, "31": {"en": "Unit 5: Solved Problems", "ar": "الوحدة 5: مسائل محلولة"}, "32": {"en": "The Sampling Theorem", "ar": "نظرية التقطيع"}, "33": {"en": "Aliasing and Reconstruction", "ar": "التداخل الترددي والاسترجاع"}, "34": {"en": "Amplitude Modulation and FDM", "ar": "تضمين السعة وتقسيم التردد"}, "35": {"en": "Solved Problems: Sampling and Modulation", "ar": "مسائل محلولة: التقطيع والتضمين"}, "36": {"en": "The Laplace Transform and Its ROC", "ar": "تحويل لابلاس ومنطقة التقارب"}, "37": {"en": "Laplace Properties and Partial Fractions", "ar": "خصائص لابلاس والكسور الجزئية"}, "38": {"en": "Transfer Functions, Poles and Zeros", "ar": "دالة التحويل والأقطاب والأصفار"}, "39": {"en": "Stability and Circuits in the s Domain", "ar": "الاستقرار وتحليل الدارات في مجال s"}, "40": {"en": "Laplace Transform: 8 Solved Problems", "ar": "تحويل لابلاس: 8 مسائل محلولة"}, "41": {"en": "The Z-Transform and Its ROC", "ar": "تحويل Z ومنطقة التقارب"}, "42": {"en": "Z-Transform Properties and Inverse", "ar": "خصائص تحويل Z والتحويل العكسي"}, "43": {"en": "Transfer Functions, Poles and Stability in z", "ar": "دوال التحويل والأقطاب والاستقرار في z"}, "44": {"en": "Digital Filters: FIR, IIR and Realizations", "ar": "المرشحات الرقمية: FIR وIIR وطرق التنفيذ"}, "45": {"en": "Z-Transform: 8 Solved Exam Problems", "ar": "تحويل Z: ثماني مسائل محلولة"}, "46": {"en": "Final Review: Which Tool, When?", "ar": "المراجعة النهائية: أي أداة ومتى؟"}};
+const UNITS = [{"en": "Trailer", "ar": "المقدمة", "eps": [0]}, {"en": "Unit 1: Signals", "ar": "الوحدة الأولى: الإشارات", "eps": [1, 2, 3, 4, 5, 6]}, {"en": "Unit 2: Systems", "ar": "الوحدة الثانية: الأنظمة", "eps": [7, 8, 9, 10]}, {"en": "Unit 3: Convolution", "ar": "الوحدة الثالثة: الالتفاف", "eps": [11, 12, 13, 14, 15]}, {"en": "Unit 4: Fourier Series", "ar": "الوحدة الرابعة: متسلسلة فورييه", "eps": [16, 17, 18, 19, 20, 21]}, {"en": "Unit 5: Fourier Transform", "ar": "الوحدة الخامسة: تحويل فورييه", "eps": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31]}, {"en": "Unit 6: Sampling and Modulation", "ar": "الوحدة السادسة: التقطيع والتضمين", "eps": [32, 33, 34, 35]}, {"en": "Unit 7: Laplace Transform", "ar": "الوحدة السابعة: تحويل لابلاس", "eps": [36, 37, 38, 39, 40]}, {"en": "Unit 8: Z-Transform", "ar": "الوحدة الثامنة: تحويل Z", "eps": [41, 42, 43, 44, 45]}, {"en": "Final Review", "ar": "المراجعة النهائية", "eps": [46]}];
+const SUB = "https://www.youtube.com/@mffbataineh?sub_confirmation=1";
+const WA = "https://whatsapp.com/channel/0029Vb9OfTmH5JLti8KH480T";
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function buttons() {
+  return `<div class="btns">
+    <a class="btn" href="${SUB}" target="_blank" rel="noopener">Subscribe on YouTube <span class="ar">اشترك في القناة</span></a>
+    <a class="btn alt" href="${WA}" target="_blank" rel="noopener">WhatsApp channel <span class="ar">قناة واتساب</span></a>
+  </div>`;
+}
+
+function episodePage(lang, n) {
+  const e = EPISODES[n];
+  const v = VIDEOS[lang + pad(n)] || {};
+  if (v.long) { location.replace("https://youtu.be/" + v.long); return; }
+  document.title = `Signals and Systems, Episode ${pad(n)} | ${e.en}`;
+  const short = v.short ? `<a class="btn alt" href="https://youtube.com/shorts/${v.short}" target="_blank" rel="noopener">Watch the Short <span class="ar">شاهد المقطع القصير</span></a>` : "";
+  const other = lang === "en" ? "ar" : "en";
+  const ov = VIDEOS[other + pad(n)] || {};
+  const otherLink = ov.long ? `<a class="btn alt" href="https://youtu.be/${ov.long}">${other === "ar" ? "<span class='ar'>النسخة العربية</span>" : "English version"}</a>` : "";
+  const titles = lang === "ar"
+    ? `<div class="t-ar ar">${esc(e.ar)}</div><div class="t-en">${esc(e.en)}</div>`
+    : `<div class="t-en">${esc(e.en)}</div><div class="t-ar ar">${esc(e.ar)}</div>`;
+  document.getElementById("app").innerHTML = `
+    <div class="brand">Signals and Systems · Dr. Mohammad Al Bataineh</div>
+    <div class="card">
+      <div class="ep">EPISODE ${pad(n)} · <span class="ar">الحلقة ${pad(n)}</span></div>
+      ${titles}
+      <div class="soon">Coming soon on YouTube <span class="ar">قريبًا على يوتيوب</span></div>
+      <p class="sub" style="margin-top:16px">Subscribe so you do not miss it. <span class="ar" style="font-size:18px">اشترك حتى لا تفوتك الحلقة.</span></p>
+      ${buttons().replace('<div class="btns">', '<div class="btns">' + short + otherLink)}
+    </div>
+    <p><a href="./" style="color:var(--gold)">All 47 episodes · جميع الحلقات</a></p>`;
+}
+
+function indexPage() {
+  let html = `<div class="brand">Dr. Mohammad Al Bataineh · <span class="ar">د. محمد البطاينة</span></div>
+    <h1>Signals and Systems</h1>
+    <p class="sub">The Complete University Course: 47 Video Lessons, in English and Arabic</p>
+    <p class="ar" style="font-size:26px;margin:4px 0">الإشارات والأنظمة: المادة كاملة في 47 درسًا مصوّرًا</p>
+    <div class="rule"></div>${buttons()}`;
+  for (const u of UNITS) {
+    html += `<div class="unit"><h2>${esc(u.en)} <span class="ar">${esc(u.ar)}</span></h2>`;
+    for (const n of u.eps) {
+      const e = EPISODES[n];
+      const link = l => {
+        const v = VIDEOS[l + pad(n)] || {};
+        return v.long ? `<a class="live" href="https://youtu.be/${v.long}">${l.toUpperCase()}</a>` : `<a href="#${l}${pad(n)}">${l.toUpperCase()}</a>`;
+      };
+      html += `<div class="row"><span class="n">${pad(n)}</span><span>${esc(e.en)}</span><span class="ar">${esc(e.ar)}</span><span class="links">${link("en")}${link("ar")}</span></div>`;
+    }
+    html += `</div>`;
+  }
+  html += `<footer>© 2026 Dr. Mohammad Al Bataineh · <a style="color:var(--gold)" href="https://www.youtube.com/@mffbataineh">youtube.com/@mffbataineh</a></footer>`;
+  document.getElementById("app").innerHTML = html;
+  document.title = "Signals and Systems | Dr. Mohammad Al Bataineh";
+}
+
+function route() {
+  const m = /^#?(en|ar)(\d{2})$/.exec(location.hash);
+  if (m && EPISODES[+m[2]]) episodePage(m[1], +m[2]); else indexPage();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
