@@ -64,96 +64,118 @@ const VIDEOS = {
   "short": "M2SkQz8l74s"
  },
  "en02": {
-  "long": "",
-  "short": ""
+  "long": "kkPKQ2oAf8A",
+  "short": "qEmnxNlUQ-U",
+  "shortFrom": "2027-01-05T15:00:00Z"
  },
  "en03": {
-  "long": "",
-  "short": ""
+  "long": "Rlf0e7aaunI",
+  "short": "bFo0gSZkmvM",
+  "shortFrom": "2027-01-06T15:00:00Z"
  },
  "en04": {
-  "long": "",
-  "short": ""
+  "long": "6YLp3_39Yc0",
+  "short": "uSCaF6cqGlA",
+  "shortFrom": "2027-01-07T15:00:00Z"
  },
  "en05": {
-  "long": "",
-  "short": ""
+  "long": "eCKFDmqIcEM",
+  "short": "_nc5igHZ2yA",
+  "shortFrom": "2027-01-08T15:00:00Z"
  },
  "en06": {
-  "long": "",
-  "short": ""
+  "long": "7ost6EAjJRk",
+  "short": "c14hbXdYPNU",
+  "shortFrom": "2027-01-09T15:00:00Z"
  },
  "en07": {
-  "long": "",
-  "short": ""
+  "long": "WqE7rj6MsPE",
+  "short": "i3u6rUm3kvo",
+  "shortFrom": "2027-01-10T15:00:00Z"
  },
  "en08": {
-  "long": "",
-  "short": ""
+  "long": "7lmnlBDSn3I",
+  "short": "Wc_Oi96kbjU",
+  "shortFrom": "2027-01-11T15:00:00Z"
  },
  "en09": {
-  "long": "",
-  "short": ""
+  "long": "giRerTQhEBE",
+  "short": "aVX4ajJCKOY",
+  "shortFrom": "2027-01-12T15:00:00Z"
  },
  "en10": {
-  "long": "",
-  "short": ""
+  "long": "t9T8SdQka94",
+  "short": "Hly5fZrpGQ0",
+  "shortFrom": "2027-01-13T15:00:00Z"
  },
  "en11": {
-  "long": "",
-  "short": ""
+  "long": "hvAGWOvclUI",
+  "short": "tOTqcLrvW2g",
+  "shortFrom": "2027-01-14T15:00:00Z"
  },
  "en12": {
-  "long": "",
-  "short": ""
+  "long": "nt5c2FiNMHQ",
+  "short": "ruNvWNuTZmA",
+  "shortFrom": "2027-01-15T15:00:00Z"
  },
  "ar01": {
   "long": "UA6h8Y1aEkA",
   "short": "MQpEFkeWuzM"
  },
  "ar02": {
-  "long": "",
-  "short": ""
+  "long": "FuCxMVlEMQc",
+  "short": "eQltDQ8GDe0",
+  "shortFrom": "2027-01-05T15:00:00Z"
  },
  "ar03": {
-  "long": "",
-  "short": ""
+  "long": "2A2cT1RlvWw",
+  "short": "069QmJsChJg",
+  "shortFrom": "2027-01-06T15:00:00Z"
  },
  "ar04": {
-  "long": "",
-  "short": ""
+  "long": "juz2Pg6mtSQ",
+  "short": "hblkfThHs-Q",
+  "shortFrom": "2027-01-07T15:00:00Z"
  },
  "ar05": {
-  "long": "",
-  "short": ""
+  "long": "IkeCyNsdlmQ",
+  "short": "O_LiOfbHvKI",
+  "shortFrom": "2027-01-08T15:00:00Z"
  },
  "ar06": {
-  "long": "",
-  "short": ""
+  "long": "DiaxT1OmLNY",
+  "short": "B0JM1c-hYJo",
+  "shortFrom": "2027-01-09T15:00:00Z"
  },
  "ar07": {
-  "long": "",
-  "short": ""
+  "long": "_3jE6w5VS6w",
+  "short": "87B1C3e88zU",
+  "shortFrom": "2027-01-10T15:00:00Z"
  },
  "ar08": {
-  "long": "",
-  "short": ""
+  "long": "uuAF-8vueIA",
+  "short": "EpUjKsq45Jw",
+  "shortFrom": "2027-01-11T15:00:00Z"
  },
  "ar09": {
-  "long": "",
-  "short": ""
+  "long": "XF_381a3xsQ",
+  "short": "Dn4gInZNs7M",
+  "shortFrom": "2027-01-12T15:00:00Z"
  },
  "ar10": {
-  "long": "",
-  "short": ""
+  "long": "Z8UfMntpJCM",
+  "short": "swFVjGx3VLo",
+  "shortFrom": "2027-01-13T15:00:00Z"
  },
  "ar11": {
-  "long": "",
-  "short": ""
+  "long": "qLCKz_NWMDg",
+  "short": "fNGeYnrsbGs",
+  "shortFrom": "2027-01-14T15:00:00Z"
  },
  "ar12": {
-  "long": "",
-  "short": ""
+  "long": "wC0QL44jJdI",
+  "short": "wcyF_p9UH24",
+  "shortFrom": "2027-01-15T15:00:00Z"
  }
 };
 /*VIDEOS-END*/
@@ -176,7 +198,7 @@ function episodePage(lang, n) {
   const v = VIDEOS[lang + pad(n)] || {};
   if (v.long) { location.replace("https://youtu.be/" + v.long); return; }
   document.title = `Education in the Age of AI, Episode ${pad(n)} | ${e.en}`;
-  const short = v.short ? `<a class="btn alt" href="https://youtube.com/shorts/${v.short}" target="_blank" rel="noopener">Watch the Short <span class="ar">شاهد المقطع القصير</span></a>` : "";
+  const short = (v.short && (!v.shortFrom || Date.now() >= Date.parse(v.shortFrom))) ? `<a class="btn alt" href="https://youtube.com/shorts/${v.short}" target="_blank" rel="noopener">Watch the Short <span class="ar">شاهد المقطع القصير</span></a>` : "";
   const other = lang === "en" ? "ar" : "en";
   const ov = VIDEOS[other + pad(n)] || {};
   const otherLink = ov.long ? `<a class="btn alt" href="https://youtu.be/${ov.long}">${other === "ar" ? "<span class='ar'>النسخة العربية</span>" : "English version"}</a>` : "";
